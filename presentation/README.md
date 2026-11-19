@@ -1,6 +1,6 @@
-# Die eigene Software Factory: workshop slides
+# Your Own Software Factory: workshop slides
 
-The slides for the two-day workshop are an HTML deck for presenting in the browser.
+The slides for the two-day workshop "Your Own Software Factory" (Die eigene Software Factory) are an HTML deck for presenting in the browser.
 
 **Live deck:** https://claude.ai/artifact/8TrqVPFzjo9cz2XPGCUcVC
 

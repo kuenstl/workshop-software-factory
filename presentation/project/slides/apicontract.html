@@ -11,7 +11,7 @@
 <li>Generated code is git-ignored and never hand-edited, enforced by CI, not by trust</li>
 <li>Lesson: make the spec <b>mechanically</b> binding wherever you can</li>
 </ul>
-<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Beispiel für Spec-as-Source aus Zweitstift (ADR-0012): openapi.yaml ist die einzige Quelle für die HTTP-Schnittstelle. Backend-Contracts und Angular-Client werden beim Build generiert, sind git-ignoriert, und CI schlägt fehl, wenn jemand (Mensch oder Agent) generierten Code eincheckt.
 Lektion: Überall, wo eine Spec maschinell bindend sein kann, sollte sie es sein. Ein Agent kann dann die Schnittstelle nicht nebenbei ändern.
 Übertragbar auf C++/WPF? Zum Beispiel Protokoll-Definitionen, Konfigurationsschemata, XAML-Styles aus Tokens.</aside>

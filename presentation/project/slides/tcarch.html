@@ -9,7 +9,7 @@
 <div class="box ink" style="height:300px;display:flex;flex-direction:column;justify-content:center"><p>AI agent pool</p><p class="s">Copilot CLI headless, build and tests, only the Copilot token (masked)</p></div>
 </div>
 <div class="rule gr" style="margin-top:56px"><p>Results come back as <b>artifacts</b>: patch, test results, report, trajectory. The orchestrator polls and downloads them.</p></div>
-<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>TeamCity als zweiter Executor. Gleiches Context Bundle, aber echte Build-Agents mit echter Toolchain.
 Ablauf: Orchestrator triggert per REST einen Build in einer eigenen AI-Build-Konfiguration, übergibt eine einmalige, kurzlebige URL für das Bundle. Der Build bekommt nur den Copilot-Token als maskierten Passwort-Parameter. Keine Jira- oder Bitbucket-Tokens auf den Agents.
 Ergebnisse kommen als Artefakte zurück, der Orchestrator pollt und lädt sie.</aside>
