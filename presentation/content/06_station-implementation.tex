@@ -1,0 +1,250 @@
+% ============================================================
+%  Station 3: Implementation  (Day 1 · 16:00) + Day 1 wrap-up
+% ============================================================
+
+\sessiondivider{Day 1 · 16:00}{Station 3: Implementation}{Unattended runs on the Copilot SDK executor --- and tonight's prompt eval}{3}
+
+% ---- The run loop ------------------------------------------
+\begin{frame}{An Unattended Run\hfill\faRobot}
+  \vfill
+  \begin{center}
+  \begin{tikzpicture}[
+      b/.style={rectangle, rounded corners=3pt, fill=primary, text=white,
+                text width=1.85cm, minimum height=1.0cm, align=center, font=\scriptsize},
+      h/.style={b, fill=teal, text=primary},
+      ar/.style={->, >=stealth, line width=1.2pt, draw=teal}]
+    \node[b] (co) {\textbf{Clean checkout}\\{\tiny per-run workspace}};
+    \node[b, right=0.35cm of co] (se) {\textbf{SDK session}\\{\tiny bundle only}};
+    \node[h, right=0.35cm of se] (ed) {\textbf{Edit}\\{\tiny allowlisted tools}};
+    \node[h, right=0.35cm of ed] (te) {\textbf{Build \& test}\\{\tiny \texttt{run.json} cmd}};
+    \node[b, right=0.35cm of te] (pa) {\textbf{Patch}\\{\tiny unified diff}};
+    \node[b, right=0.35cm of pa] (re) {\textbf{Run report}\\{\tiny + trajectory}};
+    \draw[ar] (co) -- (se); \draw[ar] (se) -- (ed); \draw[ar] (ed) -- (te); \draw[ar] (te) -- (pa); \draw[ar] (pa) -- (re);
+    \draw[ar] (te.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\tiny, text=midgray] {red $\rightarrow$ fix, until budget} (ed.south);
+  \end{tikzpicture}
+  \end{center}
+  \vfill
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faBan\enspace The executor never gets}
+        Network tools · \texttt{git push} · Jira/Bitbucket/TeamCity tokens · hidden scenarios
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faCheck\enspace Definition of done}
+        Build green \textbf{and} the test command from \texttt{run.json} green. Not ``the agent says it's done''.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Ablauf eines unbeaufsichtigten Laufs: frischer Checkout, SDK-Session nur mit Bundle und Workspace,
+  Editieren mit erlaubten Tools, Build und Tests, Schleife bis grün oder Budget erschöpft, dann Patch und Run Report.
+  Definition of Done ist maschinell: Build und Testkommando grün. Nicht das Urteil des Agents.
+  Der Patch wird vom Orchestrator gepusht --- nicht vom Agent.
+}
+
+% ---- Budgets and stop conditions ---------------------------
+\begin{frame}[fragile]{Budgets \& Stop Conditions\hfill\faStopCircle}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+\begin{lstlisting}
+# factory/run-types.yaml
+implement-ticket:
+  prompt: implement-ticket/v2
+  allowedTools: [read, write, build, test]
+  deniedTools:  [shell(git push*), web]
+  protectedPaths:
+    - .teamcity/**
+    - factory/**
+    - AGENTS.md
+  maxPatchLines: 400
+  budget:
+    premiumRequests: 30
+    timeoutMinutes: 45
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Stop when \ldots}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item tests green $\rightarrow$ \textbf{success}
+          \item budget or timeout reached $\rightarrow$ \textbf{partial}
+          \item same test fails 3× with the same error $\rightarrow$ \textbf{stuck}
+          \item agent writes an open question $\rightarrow$ \textbf{blocked}
+          \item hook denies a protected action twice $\rightarrow$ \textbf{rejected}
+        \end{itemize}
+      \end{block}
+      \vskip4pt
+      {\color{midgray}\scriptsize Every outcome produces a report --- ``partial'' and ``blocked'' are useful results.}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Budgets in Premium Requests bzw. Tokens und Zeit. Stoppbedingungen sind explizit.
+  Wichtig: Auch "partial" und "blocked" sind wertvolle Ergebnisse --- sie zeigen morgen früh,
+  welche Station schwach war. Ein blockierter Lauf mit guter offener Frage ist besser als ein geratener grüner Lauf.
+  Die genauen YAML-Schlüssel sind im Framework dokumentiert --- hier vereinfacht.
+}
+
+% ---- Prohibited behaviour ----------------------------------
+\begin{frame}{Rules Every Implementer Gets\hfill\faGavel}
+  \framesubtitle{Taken from a real \texttt{AGENTS.md} --- each one learned the hard way}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{You must not \ldots}
+        \begin{itemize}\setlength{\itemsep}{2pt}\small
+          \item invent business rules
+          \item remove tests to make the build pass
+          \item weaken assertions without justification
+          \item bypass architecture rules
+          \item add dependencies without a reason
+          \item claim done while acceptance tests fail
+          \item use delays to hide race conditions
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Definition of done --- a checklist}
+        \begin{itemize}\setlength{\itemsep}{2pt}\small
+          \item Requirement IDs in docs, tags, commit, PR
+          \item All tests \& architecture tests pass
+          \item Traceability updated
+          \item Docs \& ADRs updated
+          \item Open questions recorded, not swallowed
+          \item No generated code committed
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\color{midgray}\small\faLightbulb\enspace Rules in \texttt{AGENTS.md} are the \emph{prompt}; the patch guard (Day 2) is the \emph{enforcement}.}
+\end{frame}
+\note{
+  Diese Regeln stammen aus Zweitstift. Jede einzelne ist entstanden, weil ein Agent es getan hat:
+  Tests gelöscht, Assertions abgeschwächt, Task.Delay gegen Race Conditions, "fertig" gemeldet bei roten Tests.
+  Die Regeln stehen in AGENTS.md (Prompt). Durchgesetzt werden sie durch Hooks und den Patch Guard --- Tag 2.
+}
+
+% ---- Run report ---------------------------------------------
+\begin{frame}{The Run Report\hfill\faClipboardList}
+  \framesubtitle{What you read tomorrow at 08:30 --- instead of the trajectory}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Contents}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Status: success · partial · stuck · blocked · rejected
+          \item Summary of the change (3--5 lines)
+          \item Steps taken, decisions made
+          \item \textbf{Open questions} for the team
+          \item Tests run, results
+          \item Tokens per context source, duration
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Open question (example)}
+        \small\itshape
+        ``AC 3 requires the column \texttt{unit}, but \texttt{Series} has no unit for imported legacy data. I exported an empty value. Should legacy series be excluded instead?''
+      \end{exampleblock}
+      \vskip4pt
+      {\small Becomes the PR description --- and feeds improvements to specs, skills and \texttt{AGENTS.md}.}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Der Run Report ist das, was man morgen früh liest --- nicht die komplette Trajectory.
+  Offene Fragen sind der wertvollste Teil: Sie zeigen Lücken im Refinement.
+  Der Report wird zur PR-Beschreibung.
+}
+
+% ---- A/B prompt eval tonight -------------------------------
+\begin{frame}{Tonight's Prompt Eval: A/B\hfill\faFlask}
+  \vfill
+  \begin{center}
+  \begin{tikzpicture}[
+      b/.style={rectangle, rounded corners=3pt, fill=primary, text=white,
+                text width=2.3cm, minimum height=0.95cm, align=center, font=\scriptsize},
+      h/.style={b, fill=teal, text=primary},
+      ar/.style={->, >=stealth, line width=1.2pt, draw=teal}]
+    \node[b] (t) {\textbf{Same ticket}\\{\tiny same bundle}};
+    \node[h, right=0.8cm of t, yshift=0.6cm]  (a) {\textbf{Run A}\\{\tiny implement-ticket/v1}};
+    \node[h, right=0.8cm of t, yshift=-0.6cm] (b2) {\textbf{Run B}\\{\tiny implement-ticket/v2}};
+    \node[b, right=0.8cm of a, yshift=-0.6cm] (m) {\textbf{Morning report}\\{\tiny scenario score, tokens, time}};
+    \draw[ar] (t) -- (a); \draw[ar] (t) -- (b2); \draw[ar] (a) -- (m); \draw[ar] (b2) -- (m);
+  \end{tikzpicture}
+  \end{center}
+  \vfill
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{What v2 might change}
+        Tests-first instruction · explicit ``read these files first'' · shorter prompt · a skill for your test framework
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Honest limits}
+        One night, 2--3 tickets: a \emph{signal}, not proof. Keep running A/B every night after the workshop.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Zwei Prompt-Versionen auf demselben Ticket = der Prompt-Eval dieser Nacht.
+  Jedes Team formuliert eine Hypothese für v2. Morgen früh vergleichen wir Szenario-Score, Tokens, Dauer.
+  Ehrlich: Mit 2--3 Tickets ist das ein Signal, kein Beweis. Nach dem Workshop jede Nacht weiterlaufen lassen.
+}
+
+% ---- Hands-on: start the overnight run ---------------------
+\begin{frame}{Hands-On: Start the Overnight Run\hfill\faMoon}
+  \framesubtitle{~40 min}
+  \begin{enumerate}\setlength{\itemsep}{6pt}
+    \item Configure \texttt{run-types.yaml}: allowed tools, protected paths, budget, timeout
+    \item Write \texttt{implement-ticket/v2.md} with \textbf{one} hypothesis against v1
+    \item Plan the runs: 2--3 tickets × v1/v2, executor = Copilot SDK
+    \item Check the budget against \texttt{budgets.yaml} --- the planner shows it
+    \item Smoke test: one run on the demo repo with the FakeExecutor, then the real one
+    \item Schedule for tonight's window
+  \end{enumerate}
+  \vfill
+  \begin{exampleblock}{Done when}
+    All planned runs show ``scheduled'' and the budget is within the nightly limit.
+  \end{exampleblock}
+\end{frame}
+\note{
+  Vor dem Start immer ein Smoke Test mit dem FakeExecutor --- sonst merkt man Konfigurationsfehler erst morgen früh.
+  Budget prüfen: Der Planer zeigt erwartete Kosten gegen das Nachtlimit.
+}
+
+\handsonslide{Exercise 5: Implementation Station \& Overnight Run}
+             {https://github.com/kuenstl/workshop-software-factory/tree/ex-05-implementation}
+             {ex-05-implementation}
+
+% ---- Day 1 wrap-up -----------------------------------------
+\sessiondivider{Day 1 · 16:45}{Day 1 Wrap-Up}{Which station is weakest --- and what do we watch tomorrow morning?}{0}
+
+\begin{frame}{Station Map Review\hfill\faClipboardCheck}
+  \vfill
+  \begin{center}\scalebox{0.92}{\stationmap{0}}\end{center}
+  \vfill
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faCheck\enspace What works}
+        Which station surprised you positively?
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{alertblock}{\faExclamationTriangle\enspace Weakest station}
+        Where do you expect tonight's failures to come from?
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faBinoculars\enspace Tomorrow 08:30}
+        Write down one prediction per ticket: success, partial, stuck, blocked?
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+\note{
+  Abschlussrunde Tag 1. Jedes Team schreibt pro Ticket eine Vorhersage auf (Zettel ans Whiteboard).
+  Morgen früh vergleichen wir Vorhersage und Ergebnis --- das schärft das Gefühl dafür, wo die Factory schwach ist.
+}

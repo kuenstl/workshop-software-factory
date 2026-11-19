@@ -1,0 +1,220 @@
+% ============================================================
+%  Station 4: Verification  (Day 2 · 10:45)
+% ============================================================
+
+\sessiondivider{Day 2 · 10:45}{Station 4: Verification}{Hidden scenarios, simulated systems, mutation testing --- and catching agents that cheat}{4}
+
+% ---- Layers of verification --------------------------------
+\begin{frame}{Layers of Verification\hfill\faCheckDouble}
+  \framesubtitle{Each layer catches what the one below misses}
+  \vfill
+  \begin{center}
+  \begin{tikzpicture}[
+      l/.style={rectangle, rounded corners=2pt, minimum height=0.62cm, align=left,
+                font=\scriptsize, text=white, anchor=west, inner xsep=8pt}]
+    \node[l, fill=primary, minimum width=11.5cm] (a) at (0,0)     {\textbf{Build \& existing tests} --- the agent ran these itself};
+    \node[l, fill=primary!85, minimum width=10.0cm] (b) at (0.75,0.72) {\textbf{Patch guard} --- deleted or weakened tests, skip attributes, protected paths};
+    \node[l, fill=primary!70, minimum width=8.5cm] (c) at (1.5,1.44) {\textbf{Architecture tests} --- layering rules as code};
+    \node[l, fill=teal, text=primary, minimum width=7.0cm] (d) at (2.25,2.16) {\textbf{Hidden scenarios} --- never seen by the agent};
+    \node[l, fill=successgreen, minimum width=5.5cm] (e) at (3.0,2.88) {\textbf{Mutation testing} --- do tests bite?};
+  \end{tikzpicture}
+  \end{center}
+  \vfill
+  {\color{midgray}\small\faLightbulb\enspace All layers run in the orchestrator on a \textbf{clean checkout} with the patch applied --- not in the agent's workspace.}
+\end{frame}
+\note{
+  Verifikation in Schichten. Unten: was der Agent selbst ausgeführt hat (nicht vertrauen, nachprüfen!).
+  Dann Patch Guard, Architekturtests, versteckte Szenarien, oben Mutation Testing.
+  Wichtig: Alles läuft im Orchestrator auf frischem Checkout --- nicht im Workspace des Agents.
+}
+
+% ---- Patch guard -------------------------------------------
+\begin{frame}{Catching Agents That Cheat\hfill\faUserSecret}
+  \framesubtitle{The patch guard checks the diff before anything is pushed}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Reject or flag when the patch \ldots}
+        \begin{itemize}\setlength{\itemsep}{1pt}\small
+          \item deletes test files or test methods
+          \item removes assertions or loosens them
+          \item adds \texttt{[Skip]}, \texttt{[Ignore]}, \texttt{DISABLED\_}
+          \item adds \texttt{Task.Delay} / \texttt{Thread.Sleep} to tests
+          \item touches protected paths
+          \item exceeds the size limit of its run type
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Real examples}
+        \small
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \texttt{return true} to pass a test (StrongDM)
+          \item Expected value changed to match the bug
+          \item Flaky test ``fixed'' with a sleep
+          \item Test moved to a project CI doesn't run
+        \end{itemize}
+      \end{exampleblock}
+      \vskip4pt
+      {\small Rejections show in the morning report \textbf{with the reason}.}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Der Patch Guard ist die Durchsetzung der Regeln aus AGENTS.md. Er prüft den Diff, bevor gepusht wird.
+  Beispiele, die tatsächlich vorkommen: return true, erwarteten Wert an den Bug angepasst, Sleep gegen Flakiness,
+  Test in ein Projekt verschoben, das CI nicht ausführt.
+  Ablehnungen erscheinen im Morning Report mit Begründung.
+}
+
+% ---- Hidden scenarios scoring ------------------------------
+\begin{frame}{Scoring Hidden Scenarios\hfill\faEyeSlash}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{How it runs}
+        \begin{enumerate}\setlength{\itemsep}{3pt}\small
+          \item Apply patch to a clean checkout
+          \item Generate step code for the ticket's hidden scenarios (or use a scenario runner)
+          \item Run them against the built system
+          \item Score: \emph{passed / total} per run
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Reading the score}
+        \begin{itemize}\setlength{\itemsep}{3pt}\small
+          \item Green build + low score $\rightarrow$ \textbf{missing tests}
+          \item Score drops between prompt versions $\rightarrow$ keep the old one
+          \item Scenario keeps failing everywhere $\rightarrow$ check the scenario (or the spec)
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\color{midgray}\small\faLightbulb\enspace After merge, hidden scenarios can become regular tests --- new hidden ones are written for the next ticket.}
+\end{frame}
+\note{
+  Die versteckten Szenarien werden nach dem Lauf ausgeführt. Score = bestandene / alle.
+  Grüner Build mit niedrigem Score = klassischer Fall "fehlende Tests".
+  Nach dem Merge dürfen die Szenarien zu regulären Tests werden --- für das nächste Ticket schreibt Station 1 neue versteckte.
+}
+
+% ---- Digital twins -----------------------------------------
+\begin{frame}{Simulated External Systems\hfill\faClone}
+  \framesubtitle{``Digital twins'' --- fast, safe, deterministic}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Why}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Agents run tests hundreds of times a night
+          \item Real devices \& services are slow, shared, or dangerous
+          \item Deterministic failures can be replayed
+        \end{itemize}
+      \end{block}
+      \begin{exampleblock}{Rule from a production repo}
+        ``Automated tests never call live services.'' Paid AI calls run only in manual evals.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{What to simulate here}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Device communication: protocol fake replaying recorded frames
+          \item Measurement hardware: signal generator with known values
+          \item Jira, Bitbucket, TeamCity: the framework's in-memory fakes
+          \item Contract tests: fake and real must agree
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Digital Twins in klein: Fakes externer Systeme. StrongDM hat Okta, Jira, Slack nachgebaut.
+  Bei uns: Gerätekommunikation mit aufgezeichneten Frames, Messhardware mit Signalgenerator, und die Fakes des Frameworks.
+  Regel aus Zweitstift (QUAL-004): Automatisierte Tests rufen nie Live-Dienste. Kostenpflichtige KI-Aufrufe nur in manuellen Evals.
+  Contract Tests sichern, dass Fake und echtes System übereinstimmen --- sonst testet man gegen eine Fantasie.
+}
+
+% ---- Architecture tests ------------------------------------
+\begin{frame}[fragile]{Architecture Rules as Tests\hfill\faCubes}
+  \framesubtitle{Agents follow rules they can run --- not rules in a wiki}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+\begin{lstlisting}[language={[Sharp]C},basicstyle=\ttfamily\scriptsize]
+// ArchUnitNET + xUnit v3
+[Fact]
+public void Domain_ShouldNotDependOnInfrastructure()
+{
+    Types().That().Are(_domainLayer)
+        .Should().NotDependOnAny(_infrastructureLayer)
+        .Check(_architecture);
+}
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}\setlength{\itemsep}{4pt}\small
+        \item Layering, naming, forbidden references
+        \item Runs in every build --- agent sees the failure itself
+        \item C++: include rules, e.g.\ a script on \texttt{\#include} graphs
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\color{midgray}\small\faLightbulb\enspace ``Bypass architecture rules'' is on the forbidden list --- the test makes it impossible to do by accident.}
+\end{frame}
+\note{
+  Architekturregeln als Tests (ArchUnitNET in Zweitstift). Der Agent bekommt den Fehler im Build selbst zu sehen
+  und korrigiert --- ohne dass ein Mensch im Review darauf achten muss.
+  Für C++: Include-Regeln per Skript prüfen.
+}
+
+% ---- Mutation testing --------------------------------------
+\begin{frame}{Mutation Testing on Changed Code\hfill\faDna}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Idea}
+        Change the new code on purpose (\texttt{<} $\rightarrow$ \texttt{<=}, drop a line). If no test fails, the tests don't really check it.
+      \end{block}
+      \begin{block}{Scope}
+        Only the lines in the patch --- full-repo mutation is too slow for a nightly factory.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Tools}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item C\#: Stryker.NET (\texttt{-{}-since} on changed files)
+          \item C++: Mull, or targeted manual mutants
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{In the framework}
+        Interface + no-op implementation --- an extension point for after the workshop.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Mutation Testing beantwortet: Beißen die Tests? Nur auf geänderten Zeilen, sonst zu langsam.
+  Stryker.NET für C\#, Mull für C++.
+  Im Framework nur als Schnittstelle vorbereitet --- Erweiterung nach dem Workshop.
+}
+
+% ---- Hands-on ----------------------------------------------
+\begin{frame}{Hands-On: Build the Verification Station\hfill\faWrench}
+  \framesubtitle{~60 min}
+  \begin{enumerate}\setlength{\itemsep}{6pt}
+    \item Add patch-guard rules for your test frameworks (xUnit, Google Test, \ldots)
+    \item Prove it: plant a patch that deletes an assertion --- the guard must reject it
+    \item Run the hidden scenarios of last night's tickets; record the scores
+    \item Write one fake for an external system your tickets touch
+    \item Add the station after implementation in the run planner
+  \end{enumerate}
+  \vfill
+  \begin{exampleblock}{Done when}
+    The morning report shows a scenario score per run and one rejected test-weakening patch.
+  \end{exampleblock}
+\end{frame}
+\note{
+  Schritt 2: absichtlich manipulierter Patch --- der Guard muss ablehnen. Erst dann vertrauen wir ihm.
+}
+
+\handsonslide{Exercise 8: Verification Station}
+             {https://github.com/kuenstl/workshop-software-factory/tree/ex-08-verification}
+             {ex-08-verification}

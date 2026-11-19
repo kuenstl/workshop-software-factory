@@ -1,0 +1,50 @@
+% ============================================================
+%  Die eigene Software Factory -- Workshop Presentation
+%  Main file: metadata + structure only. Edit content in content/*.tex
+%  Styling lives in style/workshop-theme.sty (same look as workshop 1)
+%
+%  Build into build/ folder:
+%    pdflatex -output-directory=build presentation.tex
+%    pdflatex -output-directory=build presentation.tex  % (run twice for refs)
+% ============================================================
+% build.sh defines \Handout to collapse overlays (handout mode, no animations)
+\ifdefined\Handout\PassOptionsToClass{handout}{beamer}\fi
+\documentclass[aspectratio=169,11pt,t]{beamer}
+
+\usepackage{style/workshop-theme}
+
+% ----- Speaker Notes ----------------------------------------
+% Enabled when \WithNotes is defined (present.sh passes \def\WithNotes{1}).
+\ifdefined\WithNotes
+  \usepackage{pgfpages}
+  \setbeameroption{show notes on second screen=right}
+\fi
+
+% ============================================================
+\title{Hands-On Workshop:\\Die eigene Software Factory}
+\subtitle{AI-Driven Software Development, Part 2}
+\author{Michael K\"unstl}
+\date{2-Day Workshop}
+% ============================================================
+
+\begin{document}
+%\includeonlyframes{current} % DEV: remove for full build
+
+% ---- Day 1: Build the factory -------------------------------
+\input{content/01_title}
+\input{content/02_software-factories}
+\input{content/03_copilot-sdk-stations}
+\input{content/04_station-refinement}
+\input{content/05_station-planning}
+\input{content/06_station-implementation}
+
+% ---- Day 2: Run and harden the factory ----------------------
+\input{content/07_morning-report}
+\input{content/08_teamcity-executor}
+\input{content/09_station-verification}
+\input{content/10_station-review}
+\input{content/11_end-to-end}
+\input{content/12_control-room}
+\input{content/closing}
+
+\end{document}

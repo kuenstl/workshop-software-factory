@@ -1,0 +1,322 @@
+% ============================================================
+%  Title, Welcome, Goals & Agenda  (Day 1 · 08:30)
+% ============================================================
+
+% ---- Title Slide -------------------------------------------
+{
+\setbeamercolor{background canvas}{bg=primary}
+\begin{frame}[plain]
+  \vfill\vfill\vfill
+  \begin{center}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\\[10pt]
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle}\\[20pt]
+    {\color{white!70}\small\insertauthor}\\[4pt]
+    {\color{white!50}\footnotesize\insertdate}
+  \end{center}
+  \vfill
+  \begin{center}
+    {\color{teal}\scriptsize
+      \href{https://github.com/kuenstl/workshop-software-factory}%
+           {\texttt{github.com/kuenstl/workshop-software-factory}}}
+  \end{center}
+  \vskip0pt
+\end{frame}
+}
+\note{
+  Willkommen zurück! Teil 2 nach dem Workshop "Agent-Based Software Development".
+  Diesmal kein Baukasten aus Einzelfeatures, sondern ein durchgängiger Ablauf:
+  die eigene Software Factory --- vom Jira-Ticket bis zum reviewten Pull Request.
+  Repository mit allen Übungen: github.com/kuenstl/workshop-software-factory
+}
+
+\sectiondivider{Welcome \& Goals}{Where we left off --- and where we are going}
+
+% ---- Recap Workshop 1 --------------------------------------
+\begin{frame}{Recap: Workshop 1\hfill\faHistory}
+  \framesubtitle{What we assume you already know}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faCheck\enspace Building Blocks}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Context windows, \texttt{@}-files, instruction files
+          \item MCP servers \& Skills (C++ / WPF review)
+          \item Custom agents (\texttt{branch-review})
+          \item Plan mode, Autopilot, \texttt{/fleet}, \texttt{/delegate}
+          \item Copilot CLI headless: \texttt{copilot -p \ldots}
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \pause
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faArrowRight\enspace What Is New Now}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item From \textbf{one developer + agent} to a \textbf{pipeline}
+          \item Agents run \textbf{unattended} --- overnight
+          \item ``Done'' is checked by machines, not by feeling
+          \item Review becomes a station with its own rules
+          \item Everything on your stack: Jira DC, Bitbucket DC, TeamCity
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Kurzer Rückblick: Kontext, Instruction Files, MCP, Skills, Custom Agents, Plan/Autopilot, CI/CD.
+  Das setzen wir voraus --- wird nicht wiederholt.
+  Neu: Wir verbinden die Bausteine zu einer Pipeline. Der Agent arbeitet nicht mehr
+  neben mir im Terminal, sondern nachts allein. Dadurch ändern sich die Fragen:
+  Wie weiß ich morgen früh, ob das Ergebnis taugt? Wer prüft? Wer hält die Tokens?
+}
+
+% ---- Survey -------------------------------------------------
+\begin{frame}[c]{Where Do We Lose Time Today?\hfill\faStopwatch}
+  \begin{enumerate}\setlength{\itemsep}{16pt}
+    \item What did you use from workshop 1 --- and what did you drop?
+    \item Where does a ticket wait longest: refinement, coding, build, review?
+    \item Which task would you happily hand to an agent \emph{tonight}?
+    \item Which part of the code would you \emph{never} let an agent touch alone?
+  \end{enumerate}
+  \vfill
+  {\color{midgray}\small\faClock\enspace ~10 min\enspace·\enspace dot voting on the whiteboard}
+\end{frame}
+\note{
+  Schnelle Umfrage, Antworten am Whiteboard sammeln (Klebepunkte).
+  Frage 2 ist die wichtigste: Wo wartet ein Ticket am längsten? Das ist der Engpass der Factory.
+  Frage 3 liefert Kandidaten für den Overnight-Lauf.
+  Frage 4 liefert die ersten Einträge für risk-zones.yaml (Tag 2, Review-Station).
+  Antworten fotografieren --- wir kommen am Ende von Tag 2 darauf zurück.
+}
+
+% ---- Goals --------------------------------------------------
+\begin{frame}{Workshop Goals\hfill\faBullseye}
+  \framesubtitle{What you take home after two days}
+  \vfill
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Day 1 --- Build the Factory}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Station map with a target \textbf{autonomy level} per station
+          \item Three working stations built with the \textbf{Copilot SDK}
+          \item An \textbf{overnight run} on 2--3 real Jira items
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Day 2 --- Run \& Harden the Factory}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item All five stations running \textbf{end to end}
+          \item TeamCity as a second executor
+          \item Security, metrics \& a \textbf{rollout plan}
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}\scalebox{0.82}{\stationmap{0}}\end{center}
+  \vfill
+\end{frame}
+\note{
+  Ziel Tag 1: Stationsplan mit Ziel-Autonomiestufe, drei Stationen (Refinement, Planung, Umsetzung),
+  am Abend startet ein echter Overnight-Lauf auf 2--3 Jira-Tickets.
+  Ziel Tag 2: Alle fünf Stationen laufen durchgängig, vom Ticket bis zum reviewten PR.
+  Dazu: wie betreibt man das sicher und misst man es nach dem Workshop?
+  Die Stationskette sehen wir ab jetzt bei jedem Abschnitt als Orientierung.
+}
+
+% ---- Agenda Day 1 -------------------------------------------
+\begin{frame}{Agenda --- Day 1: Build the Factory\hfill\faCalendarDay}
+  \vfill
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \textbf{Time} & \textbf{Session} & \textbf{Hands-on} \\
+    \midrule
+    08:30 & Welcome, goals, framework tour & Pick 3--5 Jira items \\
+    09:00 & Software factories 2026 & Draw the team's station map \\
+    10:45 & Building stations with the Copilot SDK & Station template, guardrail hook, prompt eval \\
+    13:00 & \textbf{Station 1:} Refinement & Grill a real Jira item, hidden scenarios \\
+    14:45 & \textbf{Station 2:} Planning & Spec, sub-tasks, context bundle \\
+    16:00 & \textbf{Station 3:} Implementation & \textcolor{teal}{\textbf{Start the overnight run}} \\
+    16:45 & Day 1 wrap-up & Which station is weakest? \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\color{midgray}\scriptsize Breaks 10:30 · 12:00--13:00 lunch · 14:30\quad|\quad ~30\,\% theory, ~70\,\% hands-on}
+\end{frame}
+\note{
+  Tag 1 durchgehen. Jede Session baut eine funktionierende Station --- keine isolierten Demos.
+  Wichtig: Um 16:00 starten wir den Overnight-Lauf. Alles davor dient dazu, dass
+  der Lauf gute Eingaben bekommt (Refinement, Spec).
+}
+
+% ---- Agenda Day 2 -------------------------------------------
+\begin{frame}{Agenda --- Day 2: Run \& Harden the Factory\hfill\faCalendarDay}
+  \vfill
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \textbf{Time} & \textbf{Session} & \textbf{Hands-on} \\
+    \midrule
+    08:30 & Factory morning report & Fix the weakest station \\
+    09:00 & Scaling implementation onto TeamCity & Wire the TeamCity executor \\
+    10:45 & \textbf{Station 4:} Verification & Hidden scenarios, twins, test guard \\
+    13:00 & \textbf{Station 5:} Risk-based AI review & Risk zones, review skills, Bitbucket \\
+    14:15 & End-to-end factory run & Time each station \\
+    15:30 & Factory control room & Threats, metrics, rollout plan \\
+    16:30 & Presentation \& feedback & Next autonomy level per station \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\color{midgray}\scriptsize Breaks 10:30 · 12:00--13:00 lunch · 15:15}
+\end{frame}
+\note{
+  Tag 2 beginnt mit dem, was über Nacht passiert ist. Ehrlich auswerten, auch Fehlschläge.
+  Dann TeamCity als zweiter Executor, Verifikation und Review als Stationen 4 und 5,
+  ein kompletter Durchlauf, und am Ende der "Kontrollraum": Security, Tokens, Metriken, Rollout.
+}
+
+% ---- The Thread Through Both Days --------------------------
+\begin{frame}{The Thread Through Both Days\hfill\faMoon}
+  \framesubtitle{One overnight run connects Day 1 and Day 2}
+  \vfill
+  \begin{center}
+  \begin{tikzpicture}[
+      dayblock/.style={rectangle, rounded corners=4pt, fill=primary, text=white,
+                       minimum height=1.6cm, text width=4.1cm, align=center, font=\scriptsize},
+      night/.style={rectangle, rounded corners=4pt, fill=teal, text=primary,
+                    minimum height=1.6cm, text width=2.6cm, align=center, font=\scriptsize\bfseries},
+      ar/.style={->, >=stealth, line width=1.5pt, draw=teal}]
+    \node[dayblock] (d1) {{\bfseries Day 1, 08:30--16:45}\\[3pt]Pick tickets $\rightarrow$ refine $\rightarrow$ spec $\rightarrow$ plan the run};
+    \node[night, right=0.7cm of d1] (n) {\faMoon\\[2pt]Overnight run\\{\normalfont\tiny Copilot SDK executor}};
+    \node[dayblock, right=0.7cm of n] (d2) {{\bfseries Day 2, 08:30}\\[3pt]Morning report: PRs, failures, scores, cost};
+    \draw[ar] (d1) -- (n);
+    \draw[ar] (n) -- (d2);
+  \end{tikzpicture}
+  \end{center}
+  \vfill
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faJira\enspace Real Jira Items}
+        3--5 items of the team, picked now. Small, testable, low risk --- not the hardest bug of the year.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faServer\enspace On-Prem Only}
+        Jira Data Center, Bitbucket Data Center, TeamCity. The workflow stays after the workshop.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Der rote Faden: Am Ende von Tag 1 läuft ein echter Overnight-Lauf auf realen Jira-Tickets,
+  Tag 2 beginnt mit der Auswertung.
+  Jetzt Tickets auswählen: 3--5 Stück. Kriterien: klein (1--2 Tage manuell), testbar,
+  kein Hochrisiko-Bereich (keine Messalgorithmen, keine Gerätekommunikation).
+  Mindestens ein Ticket mit guter Testabdeckung im betroffenen Code.
+}
+
+% ---- Ticket picking criteria -------------------------------
+\begin{frame}{Picking Good Factory Tickets\hfill\faFilter}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{\faThumbsUp\enspace Good Candidates}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item 0.5--2 days of manual work
+          \item Behaviour you can \textbf{describe from outside}
+          \item Existing tests around the affected code
+          \item One module, one repository
+          \item Examples: validation rule, small feature flag, mapping bug, missing test coverage
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{\faThumbsDown\enspace Not Tonight}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item ``Improve performance'' --- no measurable target
+          \item UI look \& feel without screenshots
+          \item Measurement algorithms, device protocols
+          \item Cross-repo refactorings
+          \item Tickets that need a meeting to understand
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Faustregel: Wenn ein neuer Kollege das Ticket ohne Rückfrage nicht umsetzen könnte,
+  kann es der Agent auch nicht --- genau dafür ist die Refinement-Station da.
+  Aber für den ersten Lauf wollen wir Erfolgserlebnisse und lernbare Fehlschläge,
+  keine unlösbaren Aufgaben.
+}
+
+% ---- Framework Tour ----------------------------------------
+\begin{frame}{The Workshop Framework\hfill\faIndustry}
+  \framesubtitle{Prepared beforehand, extended together, yours afterwards}
+  \vfill
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style={rectangle, rounded corners=3pt, draw=primary!60, fill=offwhite,
+                  text width=2.6cm, minimum height=1.0cm, align=center, font=\scriptsize},
+      core/.style={rectangle, rounded corners=4pt, fill=primary, text=white,
+                   text width=3.3cm, minimum height=2.3cm, align=center, font=\scriptsize},
+      ext/.style={rectangle, rounded corners=3pt, fill=teal, text=primary,
+                  text width=2.2cm, minimum height=0.7cm, align=center, font=\scriptsize\bfseries},
+      ar/.style={<->, >=stealth, thick, draw=midgray}]
+    \node[core] (orc) {{\bfseries Orchestrator}\\[3pt]holds \textbf{all} tokens\\run planner · scheduler\\patch guard · audit log};
+    \node[box, left=1.1cm of orc, yshift=0.75cm]  (ui1) {\faComments\enspace Refinement chat};
+    \node[box, left=1.1cm of orc, yshift=-0.75cm] (ui2) {\faColumns\enspace Review board\\{\tiny morning report}};
+    \node[ext, right=1.1cm of orc, yshift=1.0cm]  (j) {\faJira\enspace Jira DC};
+    \node[ext, right=1.1cm of orc]                (b) {\faBitbucket\enspace Bitbucket DC};
+    \node[ext, right=1.1cm of orc, yshift=-1.0cm] (t) {\faCogs\enspace TeamCity};
+    \node[box, below=0.55cm of orc, text width=6.2cm] (ex) {\textbf{Executors:} Copilot SDK (Day 1) · TeamCity + Copilot CLI (Day 2) · Fake (demo)};
+    \draw[ar] (ui1) -- (orc); \draw[ar] (ui2) -- (orc);
+    \draw[ar] (orc) -- (j); \draw[ar] (orc) -- (b); \draw[ar] (orc) -- (t);
+    \draw[->, >=stealth, thick, draw=teal] (orc) -- (ex);
+  \end{tikzpicture}
+  \end{center}
+  \vfill
+  {\color{midgray}\scriptsize .NET · ASP.NET Core · Blazor · EF Core / SQLite · demo mode with fakes runs on a laptop with \texttt{dotnet run}}
+\end{frame}
+\note{
+  15-Minuten-Tour durch das Framework. Web-Oberfläche: Refinement-Chat, Run-Planer, Review-Board, Morning Report.
+  Kernidee Security: NUR der Orchestrator hat Jira-, Bitbucket- und TeamCity-Tokens.
+  Executoren (Copilot SDK, TeamCity) bekommen nur das Context Bundle und den Workspace --- keine Tokens.
+  Demo-Modus mit Fakes: alles läuft auch ohne Kundensysteme auf dem Laptop.
+  Kurz live zeigen: Demo-Ticket, Refinement-Chat, Run-Planer.
+}
+
+% ---- Factory configuration ---------------------------------
+\begin{frame}[fragile]{You Change Files, Not Code\hfill\faFolderOpen}
+  \framesubtitle{The factory configuration lives in git, next to the product}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{\texttt{factory/}}
+        \ttfamily\scriptsize
+        \begin{tabular}{@{}l@{\hspace{0.8em}}l@{}}
+          prompts/          & {\color{midgray}\# run prompts, v1, v2, \ldots} \\
+          refinement/       & {\color{midgray}\# grilling + spec template} \\
+          review/skills/    & {\color{midgray}\# cpp-, wpf-review} \\
+          risk-zones.yaml   & {\color{midgray}\# path $\rightarrow$ tier} \\
+          run-types.yaml    & {\color{midgray}\# tools, paths, budgets} \\
+          budgets.yaml      & {\color{midgray}\# nightly limits} \\
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\setlength{\itemsep}{6pt}
+        \item Reloaded \textbf{per run}
+        \item Every run stores the \textbf{git commit} of \texttt{factory/}\\
+              $\rightarrow$ results are reproducible
+        \item Prompt change = pull request\\
+              $\rightarrow$ reviewed like code
+        \item The agents may \textbf{not} edit \texttt{factory/}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Teilnehmer ändern das Verhalten der Factory über Dateien in factory/, nicht über C\#-Code.
+  Jeder Lauf speichert den Commit von factory/ --- damit kann man jeden Lauf reproduzieren
+  und Prompt-Versionen vergleichen.
+  Wichtig: factory/ ist ein geschützter Pfad --- ein Agent darf seine eigenen Regeln nicht ändern.
+}

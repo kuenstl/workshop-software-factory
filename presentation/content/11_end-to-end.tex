@@ -1,0 +1,66 @@
+% ============================================================
+%  End-to-End Factory Run  (Day 2 · 14:15)
+% ============================================================
+
+\sessiondivider{Day 2 · 14:15}{End-to-End Factory Run}{All five stations on one real ticket --- where does work wait, where does it fail?}{0}
+
+\begin{frame}{One Ticket, Five Stations, One Stopwatch\hfill\faStopwatch}
+  \vfill
+  \begin{center}\scalebox{0.92}{\stationmap{0}}\end{center}
+  \vfill
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}l X X X X@{}}
+    \toprule
+    \textbf{Station} & \textbf{Working time} & \textbf{Waiting time} & \textbf{Human minutes} & \textbf{Result} \\
+    \midrule
+    1 Refinement & & & & \\
+    2 Planning & & & & \\
+    3 Implementation & & & & \\
+    4 Verification & & & & \\
+    5 Review & & & & \\
+    Merge (human) & & & & \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+\end{frame}
+\note{
+  Ein echtes, frisches Ticket durch alle fünf Stationen bis zum menschlichen Merge.
+  Pro Station messen: Arbeitszeit (Agent), Wartezeit (auf Menschen, auf Build), Menschenminuten, Ergebnis.
+  Tabelle auf Flipchart übertragen und live ausfüllen.
+}
+
+\begin{frame}{What to Look For\hfill\faSearch}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faHourglassHalf\enspace Waiting}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Where does the ticket sit idle?
+          \item Which human gate is the bottleneck?
+          \item Could the gate move upstream (spec instead of diff)?
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\faBug\enspace Failing}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Which station sent work back?
+          \item Did review find what verification missed?
+          \item Would you have merged it without the factory?
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{exampleblock}{\faLightbulb\enspace Typical result}
+    Agent time is minutes. Waiting for humans and builds is hours. The next improvement is rarely the model.
+  \end{exampleblock}
+\end{frame}
+\note{
+  Auswertung: Meist sind die Agent-Laufzeiten Minuten und die Wartezeiten Stunden.
+  Der nächste Hebel ist fast nie das Modell, sondern ein Gate, ein langsamer Build oder unklare Specs.
+  Ergebnis fließt in den Rollout-Plan ein.
+}
+
+\handsonslide{Exercise 10: End-to-End Factory Run}
+             {https://github.com/kuenstl/workshop-software-factory/tree/ex-10-end-to-end}
+             {ex-10-end-to-end}

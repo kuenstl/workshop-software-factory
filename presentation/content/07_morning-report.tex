@@ -1,0 +1,114 @@
+% ============================================================
+%  Factory Morning Report  (Day 2 · 08:30)
+% ============================================================
+
+\sessiondivider{Day 2 · 08:30}{Factory Morning Report}{What came back overnight --- per station, honestly}{0}
+
+% ---- Morning report anatomy --------------------------------
+\begin{frame}{Anatomy of the Morning Report\hfill\faNewspaper}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Per run}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Status \& PR link (Bitbucket)
+          \item Scenario score: passed / total
+          \item Patch-guard verdict \& reasons
+          \item Open questions from the run report
+          \item Tokens per context source, duration
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Per night}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item A/B comparison of prompt versions
+          \item Failures by \textbf{cause category}
+          \item Total cost vs.\ budget
+          \item Suggested changes to \texttt{AGENTS.md}, skills, prompts
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\color{midgray}\small\faLightbulb\enspace First compare with yesterday's predictions: where was the team wrong?}
+\end{frame}
+\note{
+  Morning Report im Framework zeigen. Zuerst Vorhersagen von gestern vergleichen.
+  Dann pro Lauf: Status, PR, Szenario-Score, Patch-Guard, offene Fragen, Kosten.
+  Pro Nacht: A/B-Vergleich, Fehler nach Ursache, Kosten gegen Budget, Verbesserungsvorschläge.
+}
+
+% ---- Failure categories ------------------------------------
+\begin{frame}{Every Failure Has a Station\hfill\faSitemap}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \textbf{Cause} & \textbf{Symptom} & \textbf{Fix at} \\
+    \midrule
+    Refinement & Agent asked a question the team could have answered & Grilling prompt, spec template \\
+    Planning / context & Wrong files changed, convention ignored & Impact analysis, \texttt{AGENTS.md}, skills \\
+    Prompt & Right info available, wrong approach & Prompt version (A/B) \\
+    Missing tests & Green build, but scenario score low & Test-first sub-tasks, verification \\
+    Infrastructure & Timeout, build agent, network & Executor config, budgets \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  \begin{alertblock}{\faExclamationTriangle\enspace Don't blame the model first}
+    In most failed runs the information was missing or ambiguous. Fix the station that should have provided it.
+  \end{alertblock}
+\end{frame}
+\note{
+  Jeder Fehlschlag wird einer Station zugeordnet. Das ist der Kern der Factory-Denkweise:
+  Nicht "das Modell ist schlecht", sondern "welche Station hat die Information nicht geliefert?".
+  Erfahrung: Meist fehlte Information im Refinement oder Kontext, selten liegt es am Modell.
+}
+
+% ---- Reading a trajectory ----------------------------------
+\begin{frame}{When the Report Isn't Enough: Read the Trace\hfill\faStream}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{What to look for}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item First file read --- did it start in the right place?
+          \item Repeated failing test with the same error
+          \item Tool calls denied by hooks
+          \item Long detours: reading unrelated folders
+          \item Where the tokens went
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Turn findings into config}
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item ``Started in the wrong project'' $\rightarrow$ \texttt{impact-files.txt}
+          \item ``Didn't know the test helper'' $\rightarrow$ skill
+          \item ``Broke a convention'' $\rightarrow$ \texttt{AGENTS.md}
+          \item ``Ran out of budget in tests'' $\rightarrow$ faster test command
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Trajectory nur lesen, wenn der Report nicht reicht. Muster: Wo hat der Agent angefangen? Wo hat er sich verlaufen?
+  Jeder Befund wird zu einer Konfigurationsänderung --- als Pull Request auf factory/ oder AGENTS.md.
+}
+
+% ---- Hands-on ----------------------------------------------
+\begin{frame}{Hands-On: Fix the Weakest Station\hfill\faWrench}
+  \framesubtitle{~25 min}
+  \begin{enumerate}\setlength{\itemsep}{6pt}
+    \item Classify every failed or partial run by cause category
+    \item Pick the station with the most failures
+    \item Make \textbf{one} change as a pull request on \texttt{factory/} or \texttt{AGENTS.md}
+    \item Keep the winning prompt version; archive the loser with a one-line reason
+    \item Replay one failed bundle with the fix (FakeExecutor first, then real)
+  \end{enumerate}
+\end{frame}
+\note{
+  Eine Änderung pro Team, als PR. Replay eines gespeicherten Bundles zeigt sofort, ob die Änderung hilft.
+}
+
+\handsonslide{Exercise 6: Morning Report \& Station Fix}
+             {https://github.com/kuenstl/workshop-software-factory/tree/ex-06-morning-report}
+             {ex-06-morning-report}

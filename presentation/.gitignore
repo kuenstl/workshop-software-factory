@@ -1,0 +1,6 @@
+*.toc
+build
+*.pdf
+*.fls
+*.aux
+!FinalPresentation*.pdf

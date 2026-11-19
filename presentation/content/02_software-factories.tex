@@ -1,0 +1,336 @@
+% ============================================================
+%  Software Factories 2026  (Day 1 · 09:00)
+% ============================================================
+
+\sessiondivider{Day 1 · 09:00}{Software Factories 2026}{From assistant to factory: autonomy levels, reference cases and limits}{0}
+
+% ---- Why now: the bottleneck moved --------------------------
+\begin{frame}{More Code, Slower Review\hfill\faChartLine}
+  \framesubtitle{12 months with agents in 655 firms}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \footnotesize
+      \begin{tabularx}{\linewidth}{@{}X r@{}}
+        \toprule
+        \textbf{Metric} & \textbf{Change} \\
+        \midrule
+        PRs opened & {\color{successgreen}\bfseries +35.7\,\%} \\
+        PRs merged & {\color{successgreen}\bfseries +26.0\,\%} \\
+        Resolved Jira issues & +13.7\,\% {\color{midgray}\tiny (n.s.)} \\
+        PR approval time & {\color{warnorange}\bfseries +56.1\,\%} \\
+        Share of extra PRs merged & {\color{warnorange}\bfseries 62.7\,\%} {\color{midgray}\tiny (before: 86.1\,\%)} \\
+        \bottomrule
+      \end{tabularx}
+      \vskip4pt
+      \source{Harvard working paper, 9 Nov 2026 --- not yet peer-reviewed}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{tikzpicture}
+        \node[fill=primary, rounded corners=5pt, inner sep=12pt, align=center,
+              text width=\dimexpr\linewidth-24pt\relax]{%
+          {\color{teal}\faLightbulb}\\[6pt]
+          {\color{white}\small Agents write more code.}\\[4pt]
+          {\color{teal}\small\bfseries Review and verification\\are the new bottleneck.}
+        };
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+\note{
+  Einstiegsfolie: Die Harvard-Studie (655 Firmen, Working Paper, noch nicht peer-reviewed).
+  Nach 12 Monaten mit Agents: deutlich mehr PRs, aber erledigte Jira-Issues nur +13,7\,\% --- nicht signifikant.
+  PR-Approval-Zeit +56\,\%. Nur 63\,\% der zusätzlichen PRs werden gemerged.
+  Botschaft: Mehr Code schreiben ist gelöst. Der Engpass ist jetzt: Was soll gebaut werden
+  (Refinement) und ist es richtig (Verifikation, Review). Genau dort setzt die Factory an.
+}
+
+% ---- Trust gap ---------------------------------------------
+\begin{frame}{The Trust Gap\hfill\faUserShield}
+  \framesubtitle{Sonar State of Code 2026 --- 1,149 developers}
+  \vfill
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\color{primary}\fontsize{30}{32}\selectfont\bfseries 42\,\%}\\[4pt]
+      {\scriptsize of committed code is AI-generated or assisted}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\color{warnorange}\fontsize{30}{32}\selectfont\bfseries 96\,\%}\\[4pt]
+      {\scriptsize don't fully trust it}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\color{teal}\fontsize{30}{32}\selectfont\bfseries 48\,\%}\\[4pt]
+      {\scriptsize always check it before committing}
+    \end{column}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{block}{Top skills developers name for 2026}
+    \textbf{Reviewing AI code} (47\,\%) and \textbf{prompting} (42\,\%) --- both are stations in this workshop:\\
+    prompt evals (Day 1, 10:45) · verification (Day 2, 10:45) · risk-based review (Day 2, 13:00)
+  \end{block}
+  \vfill
+\end{frame}
+\note{
+  96\,\% vertrauen dem KI-Code nicht vollständig, aber nur 48\,\% prüfen ihn immer vor dem Commit.
+  Das ist das Problem einer Factory ohne Prüfstationen: Code fließt schneller, als er verstanden wird.
+  Die beiden wichtigsten Skills laut Umfrage --- KI-Code reviewen und prompten --- sind zwei unserer Stationen.
+}
+
+% ---- What is a software factory ----------------------------
+\begin{frame}{What Is a Software Factory?\hfill\faIndustry}
+  \vfill
+  \begin{tikzpicture}
+    \node[fill=primary, rounded corners=5pt, inner sep=14pt, align=center,
+          text width=\dimexpr\linewidth-28pt\relax]{%
+      {\color{white}\normalsize A delivery pipeline in which \textbf{agents} plan, code, test and gate work,}\\[4pt]
+      {\color{teal}\normalsize while \textbf{humans} set intent, acceptance criteria and the rules for exceptions.}
+    };
+  \end{tikzpicture}
+  \vfill
+  \pause
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faCogs\enspace Stations}
+        Each step has defined inputs, outputs and a check. Not one big prompt.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faSlidersH\enspace Autonomy per Station}
+        Each station gets its own level --- from ``human does it'' to ``nobody looks''.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faRedo\enspace Feedback Loop}
+        Failures flow back into specs, prompts, skills and \texttt{AGENTS.md}.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+\note{
+  Definition: Pipeline aus Stationen, Agents erledigen die Arbeit, Menschen setzen Absicht,
+  Akzeptanzkriterien und Regeln für Ausnahmen.
+  Drei Eigenschaften: Stationen mit klaren Ein- und Ausgaben; Autonomie wird pro Station entschieden;
+  Fehler fließen zurück in die Konfiguration --- die Factory lernt über ihre Dateien, nicht über das Modell.
+  Extremform "Dark Factory": kein Mensch schreibt oder liest Code --- gibt es nur in wenigen kleinen Teams.
+}
+
+% ---- Five autonomy levels ----------------------------------
+\begin{frame}{Five Levels of Autonomy\hfill\faLayerGroup}
+  \framesubtitle{Dan Shapiro, January 2026}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l X l@{}}
+    \toprule
+    & \textbf{Level} & \textbf{What the human does} & \textbf{This team} \\
+    \midrule
+    0 & Spicy autocomplete & Writes the code, AI completes lines & {\color{midgray}past this} \\
+    1 & Coding intern & Hands over small tasks, checks everything & {\color{midgray}past this} \\
+    2 & Junior developer & Pairs with the agent on features & \textbf{start of workshop} \\
+    \rowcolor{navymid}
+    3 & Developer & Mainly reviews what agents produce & review station \\
+    \rowcolor{navymid}
+    4 & Engineering team & Manages agents, writes specs, owns the pipeline & overnight runs, low/med risk \\
+    5 & Dark software factory & Writes specs \& scenarios only; nobody reads the code & {\color{warnorange}not a goal} \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\color{midgray}\scriptsize\faInfoCircle\enspace Level 5 is no goal for regulated or device software --- but its \emph{techniques} are useful at levels 3 and 4.}
+\end{frame}
+\note{
+  Die fünf Stufen nach Dan Shapiro. Ehrliche Einschätzung: Das Team startet bei Stufe 2 (Pairing im Workshop 1).
+  Ziel nach dem Workshop: Stufe 3 bei der Review-Station, Stufe 4 bei Overnight-Läufen für Low/Medium-Risk-Arbeit.
+  Stufe 5 (Dark Factory) ist für regulierte bzw. Geräte-Software kein Ziel. Aber die Techniken
+  dieser Teams --- versteckte Szenarien, simulierte Systeme --- helfen auch auf Stufe 3--4.
+}
+
+% ---- StrongDM case -----------------------------------------
+\begin{frame}{Reference Case: StrongDM's AI Team\hfill\faFlask}
+  \framesubtitle{Two rules: no human writes code, no human reviews code}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faIcon{file-alt}\enspace Specs}
+        Structured English specs drive the agents. The spec is the control plane.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faEyeSlash\enspace Hidden Scenarios}
+        End-to-end scenarios kept \textbf{outside} the codebase, like a holdout set. Success = ``satisfaction'' score, not a green suite.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\faClone\enspace Digital Twins}
+        Behavioural clones of Okta, Jira, Slack \ldots\ allow thousands of scenario runs per hour.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{alertblock}{\faCoins\enspace The price tag}
+    Stated benchmark: \textbf{\$1,000 in tokens per engineer per day} --- Simon Willison: a possible \$20,000 a month per engineer.
+  \end{alertblock}
+  \vfill
+  \source{Simon Willison on StrongDM's software factory, Feb 2026}
+\end{frame}
+\note{
+  StrongDM (Feb 2026) als Extrembeispiel: kein Mensch schreibt und kein Mensch reviewt Code.
+  Drei Bausteine machen das möglich --- und alle drei übernehmen wir in kleinerer Form:
+  1. Specs als Steuerung $\rightarrow$ Station 1 und 2.
+  2. Versteckte Szenarien als Holdout-Set $\rightarrow$ verdeckte Abnahmeszenarien ab Station 1, gemessen in Station 4.
+  3. Digital Twins der externen Systeme $\rightarrow$ Fakes in Station 4 (das Framework hat Fakes für Jira, Bitbucket, TeamCity).
+  Kosten: 1000 Dollar Tokens pro Entwickler und Tag. Das ist eine andere Liga --- wir arbeiten mit Budgets.
+}
+
+% ---- Building blocks map -----------------------------------
+\begin{frame}{Common Building Blocks --- and Where We Build Them\hfill\faCubes}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}X l@{}}
+    \toprule
+    \textbf{Building block (2026 sources)} & \textbf{In this workshop} \\
+    \midrule
+    Specs as the control plane, with a human approval gate & Stations 1 \& 2 · Day 1 \\
+    Hidden scenarios scored per run & Day 1 13:00 · Day 2 08:30, 10:45 \\
+    Simulated external systems & Station 4 · Day 2 10:45 \\
+    Non-interactive agent loop with budgets \& stop conditions & Station 3 · Day 1 16:00, Day 2 09:00 \\
+    Hooks, layered automated checks, merge policy & Day 1 10:45 · Day 2 10:45, 13:00 \\
+    Sandboxing \& credential custody & Day 2 09:00, 15:30 \\
+    Telemetry, prompt evals \& cost metering & Day 1 10:45 · Day 2 08:30, 15:30 \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  \source{StrongDM (Willison), Aktagon, TrueFoundry, Softtek, Stanford CodeX --- opened Nov 2026}
+\end{frame}
+\note{
+  Quer über alle Quellen 2026 tauchen dieselben Bausteine auf. Diese Tabelle ist die Landkarte des Workshops ---
+  jeder Baustein bekommt eine Session.
+}
+
+% ---- Critique ----------------------------------------------
+\begin{frame}{The Critique You Should Hear Too\hfill\faExclamationTriangle}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{5pt}\small
+        \item \textbf{Circular verification:} the same kind of model writes and grades the code. StrongDM's agents once wrote \texttt{return true} to pass tests.
+        \item \textbf{Review is the ceiling:} agent throughput scales with money, human attention does not.
+        \item \textbf{Comprehension debt:} unread code piles up; the people who could debug it lose the skill.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{5pt}\small
+        \item \textbf{Weak evidence:} most productivity numbers are vendor or self-reported; no long-term data on how factory code ages.
+        \item \textbf{Accountability:} contracts and liability don't describe how such software was made (Stanford CodeX).
+        \item \textbf{``The lights were never off'':} most ``dark factory'' cases still have humans reviewing (Kacharov, Jul 2026).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Wichtig für Glaubwürdigkeit: Die Kritik offen zeigen.
+  Zirkuläre Verifikation ist das Kernrisiko --- deshalb: versteckte Szenarien, die der implementierende
+  Agent nie sieht, und ein Reviewer mit frischem Kontext.
+  Review ist die Obergrenze: deshalb risikobasiertes Review statt "alles gleich gründlich".
+  Comprehension Debt: Darauf kommen wir im Kontrollraum zurück (Tag 2, 15:30).
+}
+
+% ---- Practical rule: verification cost x mistake cost ------
+\begin{frame}{How Much Autonomy per Station?\hfill\faBalanceScale}
+  \framesubtitle{Two questions: how cheaply can a machine verify this --- and how expensive is a mistake?}
+  {\small Two questions per station: \textbf{How cheaply can a machine verify this?} \textbf{How expensive is a mistake?}}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}[
+          q/.style={rectangle, minimum width=3.0cm, minimum height=1.55cm, text width=2.8cm,
+                    align=center, font=\scriptsize}]
+        \node[q, fill=successgreen!25] (a) at (0,0)    {\textbf{Automate fully}\\[2pt]tests, refactorings, test coverage};
+        \node[q, fill=navymid]        (b) at (3.1,0)  {\textbf{Automate + gate}\\[2pt]machine checks, human approves};
+        \node[q, fill=navymid]        (c) at (0,-1.6) {\textbf{Human-led, AI drafts}\\[2pt]UI behaviour, UX copy};
+        \node[q, fill=warnorange!20]  (d) at (3.1,-1.6) {\textbf{Human gate always}\\[2pt]measurement algorithms, device comms};
+        \node[font=\tiny, text=midgray, rotate=90] at (-1.85,-0.8) {verification: cheap $\rightarrow$ expensive};
+        \node[font=\tiny, text=midgray] at (1.55,-2.6) {mistake: cheap $\rightarrow$ expensive};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Rule of thumb}
+        Automate a station fully only where machine verification is \textbf{cheap} \emph{and} mistakes are \textbf{cheap}.
+        Keep a human gate where either is expensive.
+      \end{block}
+      \vskip4pt
+      \source{Softtek: dark software factories --- who does what}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+\note{
+  Praktische Regel aus dem Softtek-Framework.
+  Zwei Fragen pro Station: Wie billig kann eine Maschine das prüfen? Wie teuer ist ein Fehler?
+  Billig/billig $\rightarrow$ voll automatisieren. Teuer in einer Dimension $\rightarrow$ menschliches Gate.
+  Beispiele aus dem Team-Kontext: Messalgorithmen und Gerätekommunikation sind teuer bei Fehlern
+  $\rightarrow$ immer Human Gate, egal wie gut die Tests sind.
+}
+
+% ---- The five stations -------------------------------------
+\begin{frame}{Our Five Stations\hfill\faMapSigns}
+  \vfill
+  \begin{center}\scalebox{0.92}{\stationmap{0}}\end{center}
+  \vfill
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}l X X l@{}}
+    \toprule
+    \textbf{Station} & \textbf{Input} & \textbf{Output} & \textbf{Check} \\
+    \midrule
+    1 Refinement & Jira ticket & Acceptance criteria, edge cases, \emph{hidden} scenarios & Human approves \\
+    2 Planning & Approved criteria + repo & Spec, sub-tasks, impact files, context bundle & Human gate on spec \\
+    3 Implementation & Context bundle & Patch + run report & Build \& tests green \\
+    4 Verification & Patch & Scenario score, test-guard verdict & Hidden scenarios \\
+    5 Review & Pull request & Risk-tiered findings in Bitbucket & Human by risk tier \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+\end{frame}
+\note{
+  Die fünf Stationen mit Eingabe, Ausgabe und Prüfung.
+  Jede Station kann einzeln verbessert, gemessen und in der Autonomie hochgestuft werden.
+  Gleich zeichnet jedes Team seinen eigenen Stationsplan --- vielleicht fehlt eine Station (z.B. Bug-Triage)
+  oder eine ist überflüssig.
+}
+
+% ---- Station map exercise ----------------------------------
+\begin{frame}{Hands-On: Draw Your Station Map\hfill\faIcon{pencil-alt}}
+  \framesubtitle{~45 min, in teams of 2--3}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{enumerate}\setlength{\itemsep}{5pt}\small
+        \item Draw the stations from Jira to merge --- your real flow, not the ideal one
+        \item Per station: today's \textbf{owner}, \textbf{waiting time}, \textbf{rework rate}
+        \item Per station: verification cost and mistake cost (cheap / expensive)
+        \item Set a \textbf{target autonomy level} (0--5) for in 3 months
+        \item Mark the human gates
+        \item Write the first \textbf{risk zones}: paths that always need a human
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{exampleblock}{Deliverable}
+        \texttt{docs/station-map.md} in your team branch: one table, one diagram, 5--10 risk-zone globs.
+      \end{exampleblock}
+      \vskip6pt
+      \begin{block}{We revisit it}
+        Day 1, 16:45 (weakest station)\\
+        Day 2, 16:30 (next autonomy level)
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{
+  Übung in Teams. Ehrlicher Ist-Zustand zuerst, dann Ziel.
+  Risk Zones: Pfade wie src/Measurement/**, src/DeviceProtocol/** --- daraus wird am Tag 2 risk-zones.yaml.
+  Ergebnis als Markdown im Team-Branch, damit wir es am Ende vergleichen können.
+}
+
+\handsonslide{Exercise 1: Station Map \& Autonomy Levels}
+             {https://github.com/kuenstl/workshop-software-factory/tree/ex-01-station-map}
+             {ex-01-station-map}

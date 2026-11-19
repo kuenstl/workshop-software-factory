@@ -1,0 +1,308 @@
+% ============================================================
+%  Workshop Theme -- Die eigene Software Factory
+%  All visual styling in one place. Content lives in content/*.tex
+% ============================================================
+\ProvidesPackage{style/workshop-theme}
+
+% ----- Packages ---------------------------------------------
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[english]{babel}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+\RequirePackage{tabularx}
+\RequirePackage{fontawesome5}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,calc}
+\RequirePackage{hyperref}
+\RequirePackage{multicol}
+\RequirePackage{listings}
+\RequirePackage{pmboxdraw}
+
+% ----- Code listing style -----------------------------------
+\lstdefinestyle{workshop}{%
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  backgroundcolor=\color{offwhite},
+  frame=none,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=0pt,
+  belowskip=0pt,
+  commentstyle=\color{midgray},
+  stringstyle=\color{successgreen!70!black},
+  keywordstyle=\color{primary}\bfseries,
+  emphstyle=\color{teal}\bfseries,
+}
+\lstset{style=workshop}
+
+% ----- Font: Roboto (loaded before metropolis) --------------
+\RequirePackage[sfdefault]{roboto}
+\RequirePackage{sfmath}
+
+% ----- Metropolis Theme -------------------------------------
+\usetheme[
+  progressbar=none,
+  block=fill,
+  numbering=fraction,
+  sectionpage=simple,
+]{metropolis}
+\usefonttheme{professionalfonts}
+
+% ----- Colors -----------------------------------------------
+\definecolor{primary}{HTML}{1A3A5C}      % dark navy  (text, dark backgrounds)
+\definecolor{navymid}{HTML}{FFF3D6}      % light amber tint  (block bodies, fills)
+\definecolor{offwhite}{HTML}{E8EDF5}     % near-white (unused; kept for compat)
+\definecolor{teal}{HTML}{E8A020}         % amber/gold  (the accent color)
+\definecolor{accent}{HTML}{FFF3D6}       % alias navymid
+\definecolor{lightgray}{HTML}{FFF8ED}    % very light amber (alert/example bodies)
+\definecolor{midgray}{HTML}{647A95}      % muted blue-gray  (secondary text)
+\definecolor{darkgray}{HTML}{1E2D4A}     % dark navy  (body text on white slides)
+\definecolor{successgreen}{HTML}{27AE60}
+\definecolor{warnorange}{HTML}{C0392B}
+
+% ----- Wire palette into Metropolis -------------------------
+% Background and normal text
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=darkgray,bg=white}
+
+% Frame title bar  (dark navy bg, white text)
+\setbeamercolor{frametitle}{bg=primary,fg=white}
+
+% Title slide  (dark navy bg, white text)
+\setbeamercolor{palette primary}{bg=primary,fg=white}
+\setbeamercolor{title separator}{fg=teal}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=teal}
+
+% Structure / alerted text
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{alerted text}{fg=teal}
+
+% Body text elements
+\setbeamercolor{itemize item}{fg=teal}
+\setbeamercolor{itemize subitem}{fg=teal}
+\setbeamercolor{enumerate item}{fg=teal}
+
+% Blocks  (dark navy title, light amber body, dark text throughout)
+\setbeamercolor{block title}{fg=white,bg=primary}
+\setbeamercolor{block body}{fg=darkgray,bg=offwhite}
+\setbeamercolor{block title alerted}{fg=white,bg=warnorange}
+\setbeamercolor{block body alerted}{fg=darkgray,bg=lightgray}
+\setbeamercolor{block title example}{fg=white,bg=successgreen}
+\setbeamercolor{block body example}{fg=darkgray,bg=lightgray}
+
+% Footer
+\setbeamercolor{footline}{fg=midgray}
+
+% ----- Font sizes -------------------------------------------
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamerfont{note page}{size=\small}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{block body}{size=\footnotesize}
+
+% ----- Custom footer (author | title | page) ----------------
+\setbeamertemplate{footline}{%
+  \nointerlineskip%
+  {\color{teal}\hrule height 0.5pt}%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.33\paperwidth,ht=2.5ex,dp=1ex,leftskip=2em]{footline}%
+      Michael K\"unstl%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.34\paperwidth,ht=2.5ex,dp=1ex,center]{footline}%
+      Die eigene Software Factory%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.33\paperwidth,ht=2.5ex,dp=1ex,rightskip=2em]{footline}%
+      \hfill\insertframenumber\,/\,\inserttotalframenumber%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ----- Itemize Markers --------------------------------------
+\setbeamertemplate{itemize item}{\color{teal}\textbullet}
+\setbeamertemplate{itemize subitem}{\color{teal}\textendash}
+
+% ----- Consistent frame body top margin --------------------
+\addtobeamertemplate{frametitle}{}{\vspace*{-0.3cm}}
+
+% ----- Hyperlink style (underlined, accent color) -----------
+% Usage: \weblink{https://...}{Link text}
+\newcommand{\weblink}[2]{%
+  \href{#1}{{\color{primary}\underline{#2}}}%
+}
+
+% ----- Plain Itemize (no bullet symbol) ---------------------
+\newenvironment{plainitemize}{%
+  \setbeamertemplate{itemize item}{}%
+  \setbeamertemplate{itemize subitem}{}%
+  \begin{itemize}\setlength{\itemsep}{10pt}%
+}{%
+  \end{itemize}%
+}
+
+% ----- Item Spacing -----------------------------------------
+\let\olditemize\itemize
+\renewcommand{\itemize}{\olditemize\setlength{\itemsep}{6pt}}
+
+% ----- Hands-on Slide Helper --------------------------------
+% Usage: \handsonslide{Exercise 1: Title}{https://github.com/…/tree/branch-name}
+\newcommand{\handsonslide}[3]{%
+  {%
+    \begin{frame}[plain,noframenumbering]%
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[primary]
+          (current page.north west)
+          rectangle ([yshift=-2.6cm]current page.north east);
+        \fill[teal]
+          (current page.north west)
+          rectangle ([xshift=4pt]current page.south west);
+      \end{tikzpicture}%
+      \vspace*{0.5cm}
+      \hspace*{0.5cm}{\color{teal}\small\bfseries HANDS-ON}\\[6pt]
+      \hspace*{0.5cm}{\color{white}\Large\bfseries #1}
+      \vfill
+      \begin{center}
+        {\color{midgray}Open the README on the exercise branch for instructions:}\\[14pt]
+        \href{#2}{%
+          \fcolorbox{primary}{accent}{%
+            \parbox{0.55\textwidth}{\centering\vspace{6pt}
+              {\color{primary}\large\faGithub}\\[4pt]
+              {\color{primary}\ttfamily\normalsize #3}%
+              \vspace{6pt}
+            }%
+          }%
+        }
+      \end{center}
+      \vfill
+    \end{frame}%
+  }%
+}
+
+% ----- Section Divider Helper -------------------------------
+% Usage: \sectiondivider{Section Name}{Subtitle text}
+\newcommand{\sectiondivider}[2]{%
+  {%
+    \setbeamercolor{background canvas}{bg=primary}%
+    \setbeamercolor{palette primary}{bg=primary,fg=white}%
+    \begin{frame}[plain,noframenumbering]%
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[teal]
+          (current page.north west)
+          rectangle ([xshift=4pt]current page.south west);
+      \end{tikzpicture}%
+      \vfill%
+      \hspace{0.5cm}%
+      \begin{minipage}{0.82\textwidth}%
+        {\color{white}\Large\textbf{#1}}\\[8pt]%
+        {\color{teal}\small #2}%
+      \end{minipage}%
+      \vfill%
+    \end{frame}%
+  }%
+}
+
+% Global overlay-animation helpers.
+% visible on=<n-> keeps layout space but hides the node before overlay n.
+% In handout mode (\Handout defined) all nodes are always visible.
+\tikzset{invisible/.style={opacity=0, text opacity=0}}
+\ifdefined\Handout
+  \tikzset{visible on/.style={}}
+\else
+  \tikzset{visible on/.code={\alt#1{}{\pgfkeysalso{invisible}}}}
+\fi
+
+\colorlet{maplabel}{primary}
+% ----- Factory Station Map ----------------------------------
+% Usage: \stationmap{n}   (n = 0..5; highlights station n, 0 = none)
+% Draws the five factory stations as a pipeline. Used as the
+% recurring "you are here" orientation on every station section.
+\tikzset{
+  station/.style = {rectangle, rounded corners=3pt,
+                    minimum width=2.05cm, minimum height=0.95cm,
+                    text width=2.05cm, align=center,
+                    fill=primary, draw=white!35, text=white, font=\scriptsize\bfseries},
+  stationon/.style = {station, fill=teal, text=primary},
+  stationarrow/.style = {->, >=stealth, line width=1.3pt, draw=teal},
+}
+\newcommand{\stationnode}[4]{% #1 index, #2 name, #3 icon, #4 current
+  \ifnum#1=#4\relax
+    \node[stationon] (s#1) at ({(#1-1)*2.55},0) {#3\\[1pt]#1\,·\,#2};
+  \else
+    \node[station] (s#1) at ({(#1-1)*2.55},0) {#3\\[1pt]#1\,·\,#2};
+  \fi
+}
+\newcommand{\stationmap}[1]{%
+  \begin{tikzpicture}
+    \node[font=\scriptsize\bfseries, text=maplabel, align=center] (jira) at (-2.1,0) {\faJira\\[1pt]Jira};
+    \stationnode{1}{Refinement}{\faComments}{#1}
+    \stationnode{2}{Planning}{\faProjectDiagram}{#1}
+    \stationnode{3}{Implement}{\faRobot}{#1}
+    \stationnode{4}{Verify}{\faCheckDouble}{#1}
+    \stationnode{5}{Review}{\faSearch}{#1}
+    \node[font=\scriptsize\bfseries, text=maplabel, align=center] (pr) at (12.3,0) {\faCodeBranch\\[1pt]Merge};
+    \draw[stationarrow] (jira) -- (s1);
+    \draw[stationarrow] (s1) -- (s2);
+    \draw[stationarrow] (s2) -- (s3);
+    \draw[stationarrow] (s3) -- (s4);
+    \draw[stationarrow] (s4) -- (s5);
+    \draw[stationarrow] (s5) -- (pr);
+  \end{tikzpicture}%
+}
+
+% ----- Agenda-time label for section dividers ---------------
+% Usage: \sessiondivider{Day 1 · 13:00}{Station 1: Refinement}{Subtitle}{n}
+\newcommand{\sessiondivider}[4]{%
+  {%
+    \setbeamercolor{background canvas}{bg=primary}%
+    \colorlet{maplabel}{white}%
+    \ifnum#4>0\relax
+      \def\sessionmap{\begin{center}\scalebox{0.82}{\stationmap{#4}}\end{center}}%
+    \else
+      \def\sessionmap{}%
+    \fi
+    \begin{frame}[plain,noframenumbering]%
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[teal]
+          (current page.north west)
+          rectangle ([xshift=4pt]current page.south west);
+      \end{tikzpicture}%
+      \vfill%
+      \hspace{0.5cm}%
+      \begin{minipage}{0.86\textwidth}%
+        {\color{teal}\footnotesize\bfseries #1}\\[6pt]%
+        {\color{white}\Large\textbf{#2}}\\[8pt]%
+        {\color{white!75}\small #3}%
+      \end{minipage}%
+      \vfill%
+      \sessionmap%
+      \vspace{0.6cm}%
+    \end{frame}%
+  }%
+}
+
+% ----- Small "source" line ----------------------------------
+\newcommand{\source}[1]{{\color{midgray}\tiny Source: #1}}
+
+% ----- Visible frame subtitles ------------------------------
+% Metropolis drops \framesubtitle; show it as a small amber line
+% inside the title bar so context lines are visible to the audience.
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.3cm,rightskip=0.3cm,sep=0.3cm]{frametitle}%
+    \usebeamerfont{frametitle}\strut\insertframetitle\strut%
+    \ifx\insertframesubtitle\@empty\else%
+      \par\vspace{-1pt}{\usebeamerfont{framesubtitle}\color{teal}\insertframesubtitle\strut}%
+    \fi%
+  \end{beamercolorbox}%
+}
+\makeatother
