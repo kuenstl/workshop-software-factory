@@ -1,0 +1,15 @@
+<section id="promptcode">
+<p class="eyebrow">Copilot SDK · Versioned, reviewed, rendered with placeholders</p>
+<h2>The system prompt is code</h2>
+<div style="display:grid;grid-template-columns:960px 1fr;gap:64px">
+<p class="code" style="font-size:24px"><span class="c"># factory/prompts/implement-ticket/v2.md</span><br><span class="k">## Goal</span><br>Implement {{ticket.key}} as described in the spec.<br><span class="k">## Spec</span><br>{{spec}}<br><span class="k">## Constraints</span><br>- Only change files under src/ and tests/.<br>- Do not delete or weaken tests.<br><span class="k">## Definition of done</span><br>{{definitionOfDone}}<br><span class="k">## When blocked</span><br>Write an open question into the run report. Do not guess.</p>
+<div>
+<div class="rule"><p class="label">Every template states</p><ol class="tight"><li>Goal</li><li>Constraints</li><li>Definition of done</li><li>What to do when blocked</li></ol></div>
+<div class="rule gr" style="margin-top:32px"><p style="color:var(--ink)">“Ask, or record the open question. Never guess.”</p><p class="small" style="margin-top:8px">from Zweitstift’s AGENTS.md</p></div>
+</div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Prompts sind Dateien im Repo, mit Versionen (v1, v2), Platzhaltern und Review per Pull Request.
+Pflichtabschnitte: Ziel, Einschränkungen, Definition of Done, Verhalten bei Blockade.
+Der wichtigste Satz: „Wenn blockiert: offene Frage in den Run Report schreiben, nicht raten.“ Das stammt direkt aus Zweitstift: „Do not silently resolve ambiguous business requirements. Ask, or record the open question, never guess.“ Offene Fragen sind morgen früh Gold wert.</aside>
+</section>

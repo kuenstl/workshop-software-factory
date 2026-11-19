@@ -1,0 +1,18 @@
+<section id="twins">
+<p class="eyebrow">Station 4 · “Digital twins”: fast, safe, deterministic</p>
+<h2>Simulated external systems</h2>
+<div class="cols2">
+<div>
+<div class="rule"><p class="label">Why</p>
+<ul class="tight"><li>Agents run tests hundreds of times a night</li><li>Real devices and services are slow, shared or dangerous</li><li>Deterministic failures can be replayed</li></ul></div>
+<div class="greenbox" style="margin-top:40px"><p style="font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:0.14em;text-transform:uppercase">Rule from a production repo</p><p style="margin-top:12px;font-size:30px">“Automated tests never call live services.” Paid AI calls run only in manual evals.</p></div>
+</div>
+<div class="rule"><p class="label">What to simulate here</p>
+<ul class="tight"><li>Device communication: a protocol fake replaying recorded frames</li><li>Measurement hardware: a signal generator with known values</li><li>Jira, Bitbucket, TeamCity: the framework’s in-memory fakes</li><li>Contract tests: fake and real must agree</li></ul></div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Digital Twins in klein: Fakes externer Systeme. StrongDM hat Okta, Jira, Slack nachgebaut.
+Bei uns: Gerätekommunikation mit aufgezeichneten Frames, Messhardware mit Signalgenerator, und die Fakes des Frameworks.
+Regel aus Zweitstift (QUAL-004): Automatisierte Tests rufen nie Live-Dienste. Kostenpflichtige KI-Aufrufe nur in manuellen Evals.
+Contract Tests sichern, dass Fake und echtes System übereinstimmen. Sonst testet man gegen eine Fantasie.</aside>
+</section>

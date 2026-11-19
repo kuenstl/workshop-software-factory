@@ -1,0 +1,14 @@
+<section id="parallel">
+<p class="eyebrow">TeamCity · Night and day</p>
+<h2>Parallel runs</h2>
+<div class="cols2">
+<div class="rule gr"><p class="label g">On TeamCity</p>
+<ul class="tight"><li>Dedicated agent pool for AI builds</li><li>One build = one run = one clean checkout</li><li>Max parallel runs in budgets.yaml</li><li>Real toolchain: C++ compilers, WPF, signing</li></ul></div>
+<div class="rule"><p class="label">On a developer machine</p>
+<ul class="tight"><li>One git <b>worktree</b> per task</li><li>Several CLI sessions in parallel</li><li>/fleet for many small tasks</li><li>Good for daytime, not for the night</li></ul></div>
+</div>
+<div class="greenbox" style="margin-top:auto"><p style="font-size:30px"><b>Never:</b> Jira or Bitbucket tokens on build agents · git push from the agent · auto-merge</p></div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Parallelität: Auf TeamCity ein eigener Agent-Pool, jeder Lauf ein eigener Build. Lokal: Git Worktrees und /fleet aus Workshop 1, gut für tagsüber.
+Die drei „Nie“-Regeln wiederholen: keine Tokens auf Agents, kein Push durch den Agent, kein Auto-Merge.</aside>
+</section>

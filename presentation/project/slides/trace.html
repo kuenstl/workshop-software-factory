@@ -1,0 +1,20 @@
+<section id="trace">
+<p class="eyebrow">Station 2 · Every link is a versioned file</p>
+<h2>Traceability from ticket to test</h2>
+<div class="flow" style="justify-content:space-between">
+<div class="box on" style="width:236px"><p>Requirement</p><p class="s">REQ-042.md</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape>
+<div class="box" style="width:236px"><p>Gherkin tag</p><p class="s">@REQ-042</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape>
+<div class="box" style="width:236px"><p>Scenario</p><p class="s">executable</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape>
+<div class="box" style="width:236px"><p>Step definition</p><p class="s">tests/…</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape>
+<div class="box" style="width:236px"><p>Code</p><p class="s">src/…</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape>
+<div class="box ink" style="width:236px"><p>CI result</p><p class="s">green</p></div>
+</div>
+<div class="cols2" style="margin-top:64px">
+<div class="rule"><h3>Traceability matrix</h3><p>One row per requirement: feature, scenarios, implementation files, tests, status. Updated in every PR.</p></div>
+<div class="rule gr"><h3>Definition of “Implemented”</h3><p>Only when the whole chain exists and the acceptance scenario passes in CI.</p></div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Rückverfolgbarkeit als Kette: Anforderung, Gherkin-Tag, Szenario, Step Definition, Implementierung, CI-Ergebnis. Jedes Glied ist eine versionierte Datei.
+Für die Factory heißt das: Der Run Report und die PR-Beschreibung nennen die IDs. Die Review-Station kann prüfen, ob der Diff zur Spec passt, weil die Verbindung explizit ist.
+Für regulierte Software ist das ohnehin Pflicht. Der Agent pflegt die Matrix mit.</aside>
+</section>

@@ -1,0 +1,16 @@
+<section id="failures">
+<p class="eyebrow">Morning report · Don’t blame the model first</p>
+<h2>Every failure has a station</h2>
+<table>
+<tr><th style="width:22%">Cause</th><th style="width:42%">Symptom</th><th>Fix at</th></tr>
+<tr><td>Refinement</td><td>Agent asked a question the team could have answered</td><td>Grilling prompt, spec template</td></tr>
+<tr><td>Planning / context</td><td>Wrong files changed, convention ignored</td><td>Impact analysis, AGENTS.md, skills</td></tr>
+<tr><td>Prompt</td><td>Right information available, wrong approach</td><td>Prompt version (A/B)</td></tr>
+<tr><td>Missing tests</td><td>Green build, but scenario score low</td><td>Test-first sub-tasks, verification</td></tr>
+<tr><td>Infrastructure</td><td>Timeout, build agent, network</td><td>Executor config, budgets</td></tr>
+</table>
+<p class="note">In most failed runs the information was missing or ambiguous. Fix the station that should have provided it.</p>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Jeder Fehlschlag wird einer Station zugeordnet. Das ist der Kern der Factory-Denkweise: Nicht „das Modell ist schlecht“, sondern „welche Station hat die Information nicht geliefert?“.
+Erfahrung: Meist fehlte Information im Refinement oder Kontext, selten liegt es am Modell.</aside>
+</section>

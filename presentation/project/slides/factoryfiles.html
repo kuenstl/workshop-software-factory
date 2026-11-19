@@ -1,0 +1,17 @@
+<section id="factoryfiles">
+<p class="eyebrow">Day 1 · 08:30 · Framework tour</p>
+<h2>You change files, not code</h2>
+<div style="display:grid;grid-template-columns:860px 1fr;gap:64px">
+<p class="code"><span class="k">factory/</span><br>&#160;&#160;prompts/ <span class="c">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;# run prompts v1, v2, …</span><br>&#160;&#160;refinement/ <span class="c">&#160;&#160;&#160;&#160;&#160;# grilling + spec template</span><br>&#160;&#160;review/skills/ <span class="c">&#160;&#160;# cpp-, wpf-review</span><br>&#160;&#160;risk-zones.yaml <span class="c"># path → tier</span><br>&#160;&#160;run-types.yaml <span class="c">&#160;# tools, paths, budgets</span><br>&#160;&#160;budgets.yaml <span class="c">&#160;&#160;&#160;# nightly limits</span></p>
+<div>
+<div class="rule"><p>Reloaded <b>per run</b></p></div>
+<div class="rule" style="margin-top:24px"><p>Every run stores the <b>git commit</b> of factory/, so results are reproducible</p></div>
+<div class="rule" style="margin-top:24px"><p>A prompt change is a <b>pull request</b>, reviewed like code</p></div>
+<div class="rule" style="margin-top:24px"><p>Agents may <b>not</b> edit factory/</p></div>
+</div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Teilnehmer ändern das Verhalten der Factory über Dateien in factory/, nicht über C#-Code.
+Jeder Lauf speichert den Commit von factory/. Damit kann man jeden Lauf reproduzieren und Prompt-Versionen vergleichen.
+Wichtig: factory/ ist ein geschützter Pfad. Ein Agent darf seine eigenen Regeln nicht ändern.</aside>
+</section>

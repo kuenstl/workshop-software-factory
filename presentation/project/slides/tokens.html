@@ -1,0 +1,15 @@
+<section id="tokens">
+<p class="eyebrow">Control room · Scoped, expiring, one holder</p>
+<h2>Token handling on Windows Server</h2>
+<div class="cols2">
+<div class="rule"><p class="label">Principles</p>
+<ul class="tight"><li><b>Scoped</b>: Jira browse and comment; Bitbucket branches and PR comments</li><li><b>Expiring</b>: max lifetime enforced by the admin</li><li><b>One holder</b>: the orchestrator</li><li>Never in appsettings.json, never logged</li></ul></div>
+<div class="rule"><p class="label">Storage options</p>
+<ul class="tight"><li>Service runs as a <b>gMSA</b></li><li>Data Protection keys with <b>DPAPI-NG</b>, bound to the gMSA SID</li><li>Or an external vault (HashiCorp, CyberArk)</li><li>Health page warns 14 days before expiry</li></ul></div>
+</div>
+<p class="note">Every outbound write (Jira comment, push, PR, Bitbucket comment) goes through one place in the code, and into the audit log.</p>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Token-Handling: begrenzte Rechte, Ablaufdatum, ein einziger Halter.
+Auf Windows Server: Dienst läuft als gMSA, Schlüssel mit DPAPI-NG an die gMSA-SID gebunden, oder externer Vault, falls vorhanden.
+Jeder schreibende Zugriff nach außen läuft über eine Stelle im Code und landet im Audit Log.</aside>
+</section>

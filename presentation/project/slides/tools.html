@@ -1,0 +1,18 @@
+<section id="tools">
+<p class="eyebrow">Copilot SDK · Least privilege per station</p>
+<h2>Custom tools: exactly what the station needs</h2>
+<table>
+<tr><th style="width:20%">Station</th><th style="width:46%">Allowed tools</th><th>Never</th></tr>
+<tr><td>Refinement</td><td>Read Jira ticket and linked tickets, search repo (read-only)</td><td>Write files, shell</td></tr>
+<tr><td>Planning</td><td>Search repo, read files, list tests, git log</td><td>Write outside bundle/</td></tr>
+<tr><td>Implementation</td><td>Read and write files in the workspace, build, run tests</td><td>Network, git push, Jira or Bitbucket</td></tr>
+<tr><td>Review</td><td>Read diff hunk, read spec section, read file at revision</td><td>Write anything</td></tr>
+</table>
+<div class="cols2" style="margin-top:44px">
+<div class="rule"><h3>Tool design</h3><p>Small, typed, with clear errors. A tool returns data, never instructions.</p></div>
+<div class="rule gr"><h3>Credential custody</h3><p>Tools that touch Jira or Bitbucket run in the orchestrator. The agent never sees a token.</p></div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Pro Station eine Allowlist an Tools. Least Privilege, wie schon in Workshop 1 bei den CLI-Permissions.
+Tools, die Jira oder Bitbucket ansprechen, laufen im Orchestrator. Der Agent ruft ein Tool auf, der Orchestrator führt es mit seinem Token aus. Der Agent sieht nie einen Token.</aside>
+</section>

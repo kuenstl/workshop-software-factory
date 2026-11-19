@@ -1,0 +1,14 @@
+<section id="mutation">
+<p class="eyebrow">Station 4 · Do the tests bite?</p>
+<h2>Mutation testing on changed code</h2>
+<div class="cols2" style="row-gap:40px">
+<div class="rule"><h3>Idea</h3><p>Change the new code on purpose (&lt; becomes &lt;=, drop a line). If no test fails, the tests don’t really check it.</p></div>
+<div class="rule"><h3>Scope</h3><p>Only the lines in the patch. Full-repo mutation is too slow for a nightly factory.</p></div>
+<div class="rule"><h3>Tools</h3><p>C#: Stryker.NET with --since on changed files. C++: Mull, or targeted manual mutants.</p></div>
+<div class="rule gr"><h3>In the framework</h3><p>An interface and a no-op implementation: an extension point for after the workshop.</p></div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Mutation Testing beantwortet: Beißen die Tests? Nur auf geänderten Zeilen, sonst zu langsam.
+Stryker.NET für C#, Mull für C++.
+Im Framework nur als Schnittstelle vorbereitet, Erweiterung nach dem Workshop.</aside>
+</section>

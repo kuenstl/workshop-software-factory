@@ -1,0 +1,23 @@
+<section id="evals">
+<p class="eyebrow">Copilot SDK · Prompt evals</p>
+<h2>Measure prompt versions, don’t argue about them</h2>
+<div class="flow" style="justify-content:center">
+<div class="box tint" style="width:290px"><p>Sample set</p><p class="s">10–30 tickets or inputs</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="box on" style="width:230px"><p>Prompt v1</p></div><div class="box on" style="width:230px"><p>Prompt v2</p></div></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="box" style="width:260px"><p>3+ repeats</p><p class="s">per sample</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="box" style="width:290px"><p>Score</p><p class="s">against hidden scenarios</p></div><x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="box ink" style="width:230px"><p>Keep the winner</p></div>
+</div>
+<div class="cols3" style="margin-top:64px">
+<div class="rule"><h3>Measure</h3><p>Recall, precision, scenario score, tokens, latency</p></div>
+<div class="rule"><h3>Repeat</h3><p>At least 3 runs, otherwise you can’t see run-to-run scatter</p></div>
+<div class="rule"><h3>Be honest</h3><p>No ground truth? Compare versions, don’t claim quality.</p></div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Prompt-Änderungen werden gemessen statt diskutiert.
+Praxisbeispiel Zweitstift: drei Eval-Tools (Grammatik, OCR, Rubrik-Bewertung) als manuell gestartete Workflows. Lessons learned:
+1. Mindestens 3 Wiederholungen, sonst ist Selbstkonsistenz nicht messbar.
+2. Kosten = Modelle × Efforts × Wiederholungen × Samples. Anzahl der Calls vor dem Start ausgeben.
+3. Evals rufen bezahlte Live-Dienste: nie bei jedem Push, nur manuell bzw. nachts.
+4. Ehrlich bleiben: Wo es keine objektive Wahrheit gibt (Rubrik-Bewertung), vergleicht man Versionen untereinander, behauptet aber keine absolute Qualität.</aside>
+</section>

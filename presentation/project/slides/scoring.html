@@ -1,0 +1,19 @@
+<section id="scoring">
+<p class="eyebrow">Station 4 · The scenarios the agent never saw</p>
+<h2>Scoring hidden scenarios</h2>
+<div class="cols2">
+<div class="rule"><p class="label">How it runs</p>
+<ol class="tight" style="font-size:28px"><li>Apply the patch to a clean checkout</li><li>Generate step code for the ticket’s hidden scenarios, or use a scenario runner</li><li>Run them against the built system</li><li>Score: <b>passed / total</b> per run</li></ol></div>
+<div class="rule"><p class="label">Reading the score</p>
+<table style="font-size:26px;margin-top:8px">
+<tr><td>Green build, low score</td><td class="g"><b>missing tests</b></td></tr>
+<tr><td>Score drops between prompt versions</td><td class="g"><b>keep the old one</b></td></tr>
+<tr><td>Scenario fails everywhere</td><td class="g"><b>check the scenario or spec</b></td></tr>
+</table></div>
+</div>
+<p class="note">After merge, hidden scenarios can become regular tests; Station 1 writes new hidden ones for the next ticket.</p>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Die versteckten Szenarien werden nach dem Lauf ausgeführt. Score = bestandene durch alle.
+Grüner Build mit niedrigem Score ist der klassische Fall „fehlende Tests“.
+Nach dem Merge dürfen die Szenarien zu regulären Tests werden. Für das nächste Ticket schreibt Station 1 neue versteckte.</aside>
+</section>

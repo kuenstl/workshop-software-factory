@@ -1,0 +1,11 @@
+<section id="zones">
+<p class="eyebrow">Station 5 · Deterministic paths first</p>
+<h2>Risk zones: the zone always wins</h2>
+<div style="display:grid;grid-template-columns:640px 1fr;gap:72px">
+<p class="code"><span class="c"># factory/risk-zones.yaml</span><br><span class="k">high:</span><br>&#160;&#160;- src/Measurement/**<br>&#160;&#160;- src/DeviceProtocol/**<br>&#160;&#160;- src/**/Persistence/**<br>&#160;&#160;- '**/*Crypto*'<br><span class="k">medium:</span><br>&#160;&#160;- src/**/Services/**<br>&#160;&#160;- src/**/Api/**<br><span class="k">low:</span><br>&#160;&#160;- tests/**<br>&#160;&#160;- docs/**<br>&#160;&#160;- '**/*.resx'</p>
+<div class="rule"><p class="label">Tier decision</p>
+<ol class="tight"><li>Path in risk-zones.yaml? Then that tier</li><li>Else AI classification: bug risk, missing tests, spec deviation</li><li>Signals: change size, were tests changed?</li><li>AI may <b>raise</b> a tier, never lower a zone</li></ol></div>
+</div>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Die Risk Zones kommen aus dem Stationsplan von gestern früh. Pfade sind deterministisch. Die KI darf eine Stufe anheben, aber nie eine Zone herabstufen.</aside>
+</section>

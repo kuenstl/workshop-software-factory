@@ -1,0 +1,15 @@
+<section id="hooks">
+<p class="eyebrow">Copilot SDK · Hard guardrails</p>
+<h2>A prompt asks politely. A hook enforces.</h2>
+<div class="cols2">
+<div class="rule"><p class="label">Before each tool call</p>
+<ul class="tight"><li>Deny git push, curl, package installs</li><li>Deny writes to protected paths: .teamcity/, factory/, AGENTS.md</li><li>Deny deleting test files</li><li>Count tokens and time, stop at the budget</li></ul></div>
+<div class="rule"><p class="label">After each tool call</p>
+<ul class="tight"><li>Log every call to the trace</li><li>Mask secrets in tool output</li><li>Detect [Skip], [Ignore], removed asserts</li><li>Run a quick build after edits</li></ul></div>
+</div>
+<p class="note">Same idea as the PreToolUse hook in the Zweitstift repo that runs the frontend build before every git push.</p>
+<div class="foot"><p>Die eigene Software Factory</p><p class="pg"></p></div>
+<aside>Ein Prompt bittet höflich, ein Hook erzwingt. Alles, was nie passieren darf, gehört in einen Hook.
+Beispiel aus Zweitstift (eigenes Projekt): Ein PreToolUse-Hook lässt vor jedem git push den Frontend-Build und die Tests laufen. Der Agent kann das nicht „vergessen“.
+In der Übung bauen wir einen Hook: Schreibzugriff auf geschützte Pfade verweigern.</aside>
+</section>
