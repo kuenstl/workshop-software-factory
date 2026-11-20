@@ -1,10 +1,10 @@
 <section id="budgets">
 <p class="eyebrow">Station 3 · Explicit limits, explicit outcomes</p>
 <h2>Budgets and stop conditions</h2>
-<div style="display:grid;grid-template-columns:780px 1fr;gap:72px">
+<div style="display:grid;grid-template-columns:880px 1fr;gap:64px">
 <p class="code"><span class="c"># factory/run-types.yaml</span><br><span class="k">implement-ticket:</span><br>&#160;&#160;prompt: implement-ticket/v2<br>&#160;&#160;allowedTools: [read, write, build, test]<br>&#160;&#160;deniedTools:&#160; [shell(git push*), web]<br>&#160;&#160;protectedPaths:<br>&#160;&#160;&#160;&#160;- .teamcity/**<br>&#160;&#160;&#160;&#160;- factory/**<br>&#160;&#160;&#160;&#160;- AGENTS.md<br>&#160;&#160;maxPatchLines: 400<br>&#160;&#160;budget:<br>&#160;&#160;&#160;&#160;premiumRequests: 30<br>&#160;&#160;&#160;&#160;timeoutMinutes: 45</p>
 <div class="rule"><p class="label">Stop when …</p>
-<table style="font-size:26px;margin-top:8px">
+<table style="font-size:30px;margin-top:8px">
 <tr><td>Tests green</td><td class="g"><b>success</b></td></tr>
 <tr><td>Budget or timeout reached</td><td class="g"><b>partial</b></td></tr>
 <tr><td>Same test fails 3× with the same error</td><td class="g"><b>stuck</b></td></tr>
