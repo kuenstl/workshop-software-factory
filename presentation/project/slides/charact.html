@@ -1,0 +1,8 @@
+<section id="charact">
+<p class="eyebrow">Station 4 · Characterisation tests</p>
+<h2>Pin the behaviour before you refactor</h2>
+<div class="cols2"><div class="rule gr"><ul class="tight"><li>Record what the code does today, odd behaviour included</li><li>The refactoring must keep them green</li><li>The agent may generate them; a human approves the snapshots</li><li>Gives legacy code the feedback loop it lacks</li></ul></div><p class="code"><span class="c">// approval test</span><br>[Fact]<br><span class="k">public void</span> Export_KeepsLegacyFormat()<br>{<br>&#160;&#160;var csv = Exporter.Write(Sample.Series);<br>&#160;&#160;Approvals.Verify(csv);<br>}</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Charakterisierungstests (Michael Feathers) oder Approval Tests: Vor dem Refactoring festhalten, was der Code heute tut, auch Fehler. Das Refactoring muss sie grün halten.
+Der Agent darf sie erzeugen, aber ein Mensch genehmigt die Snapshots. Code-Beispiel ist illustrativ.</aside>
+</section>

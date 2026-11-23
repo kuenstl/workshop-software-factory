@@ -1,16 +1,8 @@
 <section id="tcarch">
-<p class="eyebrow">TeamCity · Same bundle, real toolchain</p>
-<h2>TeamCity as a second executor</h2>
-<div style="display:grid;grid-template-columns:380px 64px 440px 64px 480px;align-items:center;gap:0;margin-top:16px">
-<div class="box on" style="height:300px;display:flex;flex-direction:column;justify-content:center"><p>Orchestrator</p><p class="s">holds Jira, Bitbucket and TeamCity tokens</p></div>
-<x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape>
-<div style="display:flex;flex-direction:column;gap:24px"><div class="box tint"><p>TeamCity</p><p class="s">AI build configuration, REST trigger</p></div><div class="box"><p>One-time URL</p><p class="s">short-lived bundle link</p></div></div>
-<x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape>
-<div class="box ink" style="height:300px;display:flex;flex-direction:column;justify-content:center"><p>AI agent pool</p><p class="s">Copilot CLI headless, build and tests, only the Copilot token (masked)</p></div>
-</div>
-<div class="rule gr" style="margin-top:56px"><p>Results come back as <b>artifacts</b>: patch, test results, report, trajectory. The orchestrator polls and downloads them.</p></div>
+<p class="eyebrow">Scale out · TeamCity agents</p>
+<h2>Same bundle, real builds, no Jira tokens on agents</h2>
+<div style="display:grid;grid-template-columns:380px 64px 440px 64px 480px;align-items:center"><div class="box on" style="height:280px;display:flex;flex-direction:column;justify-content:center"><p>Orchestrator</p><p class="s">prepares the bundle, triggers the build</p></div><x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape><div style="display:flex;flex-direction:column;gap:24px"><div class="box tint"><p>TeamCity build</p><p class="s">one run = one build</p></div><div class="box"><p>One-time URL</p><p class="s">short-lived bundle link</p></div></div><x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape><div class="box ink" style="height:280px;display:flex;flex-direction:column;justify-content:center"><p>Agent pool</p><p class="s">Copilot CLI headless, credentials injected per build, never stored</p></div></div><div class="rule gr" style="margin-top:56px"><p>Steps, token use and results come back as <b>build artifacts</b>.</p></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>TeamCity als zweiter Executor. Gleiches Context Bundle, aber echte Build-Agents mit echter Toolchain.
-Ablauf: Orchestrator triggert per REST einen Build in einer eigenen AI-Build-Konfiguration, übergibt eine einmalige, kurzlebige URL für das Bundle. Der Build bekommt nur den Copilot-Token als maskierten Passwort-Parameter. Keine Jira- oder Bitbucket-Tokens auf den Agents.
-Ergebnisse kommen als Artefakte zurück, der Orchestrator pollt und lädt sie.</aside>
+<aside>Jeder Agent-Lauf wird ein TeamCity-Build. Der Orchestrator bereitet weiter das Bundle vor und triggert den Build, Build-Agents brauchen nie Jira-Zugriff. Zugangsdaten werden pro Build injiziert und nicht auf dem Agent gespeichert. Der Build legt Schritte, Tokenverbrauch und Ergebnisse als Artefakte ab.
+Vorher prüfen: TeamCity-Version, Erreichbarkeit des Copilot-Dienstes über den Proxy.</aside>
 </section>

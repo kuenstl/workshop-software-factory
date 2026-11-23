@@ -1,0 +1,15 @@
+<section id="ex-setup" class="handson">
+<p class="eyebrow">Hands-on · Framework setup · 60 min</p>
+<h2>Set up the framework and test the allowlist</h2>
+<div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
+<ol class="tight"><li>Clone the framework on the prepared VM; check proxy and certificates</li><li>Configure the service account; connect one Jira project and one Bitbucket repository</li><li>Run the smoke test on your running example</li><li>Create an empty station from the template</li><li><b>Allowlist test:</b> write the station’s allowed tools, then try to make the agent fetch an external URL</li><li>Record what was actually blocked</li></ol>
+<div>
+<p class="branch">ex-01-setup</p>
+<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>A run is visible in the web UI and your allowlist test result is written down.</p></div>
+</div>
+</div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Setup-Risiko im Konzernnetz ist hoch. Deshalb eine Woche vorher Checkliste verschicken: CLI installiert und authentifiziert über den Proxy (HTTPS_PROXY, Firmen-CA), fein granulares Token für den Service-Account, Test-Repo geklont, ein „Hello Agent“-Lauf. Das verkürzt das Setup auf etwa 30 Minuten.
+Fallback: Aufnahme eines funktionierenden Laufs bereithalten.
+Der Allowlist-Test ist der wichtigste Schritt: nicht annehmen, sondern ausprobieren, was das SDK wirklich blockiert.</aside>
+</section>

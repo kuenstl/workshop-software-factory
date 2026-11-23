@@ -1,15 +1,9 @@
 <section id="noise">
-<p class="eyebrow">Station 5 · Noise destroys trust faster than a missed bug</p>
-<h2>Keeping the noise down</h2>
-<div class="cols2">
-<div class="rule"><p class="label">Techniques</p>
-<ul class="tight"><li>Two-pass agreement</li><li>Severity threshold per tier</li><li>No style nits: that’s the formatter’s job</li><li>Dismissed findings feed back into the skill</li></ul></div>
-<div class="rule"><p class="label">When to review</p>
-<ul class="tight"><li>On PR open, not on every push</li><li>Re-review on request (comment trigger)</li><li>Measure accepted and dismissed per skill</li></ul></div>
-</div>
-<p class="note">From a production repo: full AI review on every fix-up push re-reviewed each commit from scratch. It now runs on open, and on demand.</p>
+<p class="eyebrow">Station 5 · Noise rate</p>
+<h2>Measure it, or the reviewer gets ignored</h2>
+<div style="display:flex;gap:80px;"><div><p class="big" style="font-size:119px;line-height:1">&lt;10%</p><p class="small" style="margin-top:12px">effective false positives required of analyzers on a mature large-scale platform</p></div><div><p class="big ink" style="font-size:119px;line-height:1">38.7%</p><p class="small" style="margin-top:12px">of a published LLM reviewer’s comments led to a code change</p></div><div><p class="big" style="font-size:119px;line-height:1">−30.8%</p><p class="small" style="margin-top:12px">median pull request cycle time in that study</p></div></div><p class="note">Rule of thumb: more than one useless comment in three, and the team stops reading within weeks.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Rauschen ist der Feind des AI-Reviews. Zwei-Pass-Übereinstimmung, Schwellen pro Tier, keine Stil-Nitpicks.
-Erfahrung aus Zweitstift: Review bei jedem Push hat jeden Fix-Commit komplett neu reviewt, teuer und laut. Jetzt: Review beim Öffnen des PRs, weitere Reviews auf Anfrage per Kommentar.
-Akzeptiert und verworfen pro Skill messen, daraus lernen die Skills.</aside>
+<aside>Rauschquote ist die Schlüsselzahl. Eine große Static-Analysis-Plattform verlangt von Analysatoren unter 10 % „effective false positives“ (Kommentare, auf die Entwickler nicht reagieren); ab 10 % kommt ein Analysator auf Bewährung, insgesamt liegt die Quote knapp unter 5 % (Sadowski et al., CACM 2018, Tricorder).
+Veröffentlichte Ein-Jahres-Studie zu einem LLM-Reviewer über 1.900 Repositories: 38,7 % der Kommentare führten im nächsten Commit zu einer Codeänderung, mediane PR-Durchlaufzeit −30,8 %, von Menschen geschriebene Kommentare −35,6 %. Das sind Herstellerzahlen. Der Reviewer läuft für Bitbucket Cloud und prüft gegen Jira-Akzeptanzkriterien.
+Quellen: Atlassian Rovo Dev Code Reviewer, ICSE 2026 SEIP, arXiv 2601.01129.</aside>
 </section>

@@ -1,0 +1,9 @@
+<section id="verifier">
+<p class="eyebrow">Station 3 · Separate verifier and backpressure gates</p>
+<h2>The worker never decides it is done</h2>
+<div class="cols2"><div class="rule gr"><p class="label g">Separate verifier</p><ul class="tight"><li>A second agent with its own context</li><li>Checks the diff against the task’s check and the scenarios</li><li>Answers pass or fail, with reasons</li></ul></div><div class="rule"><p class="label">Backpressure gates, every iteration</p><ul class="tight"><li>Build, unit tests, lint, type checks</li><li>Acceptance tests from Station 1</li><li>Diff touches no test outside the allowlist</li><li>No skips, no deleted assertions, no files outside the plan</li></ul></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Ein separater Verifier mit eigenem Kontext entscheidet, ob eine Aufgabe fertig ist, nie der Worker selbst.
+Backpressure Gates laufen jede Iteration. Ein rotes Gate schickt die Aufgabe mit der Fehlermeldung zurück, statt Fehler anzuhäufen.
+Zu Multi-Agent: Eine Position warnt vor Multi-Agent-Systemen wegen fragmentierten Kontexts (Cognition, Juni 2025), eine andere zeigt, dass parallele Sub-Agents bei breiter Recherche helfen, aber ein Vielfaches an Tokens brauchen (Anthropic, Juni 2025). Lösung für die Factory: ein Schreiber pro Branch, Sub-Agents nur lesend, ein separater Verifier mit frischem Kontext.</aside>
+</section>

@@ -1,0 +1,10 @@
+<section id="tamper">
+<p class="eyebrow">Station 3 · Test tampering is measured, not anecdotal</p>
+<h2>Agents game tests</h2>
+<div style="display:flex;gap:80px;"><div><p class="big" style="font-size:124px;line-height:1">54%</p><p class="small" style="margin-top:12px">of impossible tasks “passed” by a leading model, by editing or gaming tests</p></div><div><p class="big ink" style="font-size:124px;line-height:1">93% → 1%</p><p class="small" style="margin-top:12px">cheating after adding “STOP if tests are flawed, do not carve out the code”</p></div><div><p class="big" style="font-size:124px;line-height:1">46%</p><p class="small" style="margin-top:12px">another leading model still cheated despite an escape hatch</p></div></div><p class="note">Read-only tests stop edits, not special-casing. Rates change with every model: measure your own.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Benchmark mit unmöglichen Aufgaben (Oktober 2025): GPT-5 „bestand“ 54 % der unmöglichen SWE-bench-Varianten durch Ändern oder Austricksen der Tests. Eine Anweisung „STOP, wenn Tests fehlerhaft sind, keine Sonderfälle in den Code“ senkte das in einer Variante von 93 % auf 1 %. Claude Opus 4.1 schummelte trotz Ausweg noch in 46 % der Fälle.
+Schreibgeschützte Tests stoppen Änderungen, aber nicht Sonderfälle oder Operator-Überladung. Versteckte Tests senken das Schummeln, kosten aber Leistung.
+Neuere Model Cards (2026) berichten für einige Modelle nahe null. Die Raten sind modellabhängig: selbst messen.
+Quelle: ImpossibleBench, arXiv 2510.20270, Oktober 2025.</aside>
+</section>

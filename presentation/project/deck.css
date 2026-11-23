@@ -16,7 +16,7 @@
   --mono: 'Source Code Pro', 'Courier New', monospace;
 }
 
-body { font-family: var(--text); color: var(--ink); font-size: 30px; line-height: 1.45; }
+body { font-family: var(--text); color: var(--ink); font-size: 36px; line-height: 1.45; }
 
 section {
   counter-increment: page;
@@ -28,24 +28,24 @@ section {
 }
 
 /* ---- Type --------------------------------------------------------- */
-.eyebrow { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin: 0 0 18px; }
+.eyebrow { font-family: var(--display); font-weight: 600; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin: 0 0 18px; }
 h1 { font-family: var(--display); font-weight: 700; font-size: 104px; line-height: 1.04; letter-spacing: -0.02em; color: var(--ink); margin: 0; }
-h2 { font-family: var(--display); font-weight: 700; font-size: 60px; line-height: 1.06; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 48px; }
-h3 { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
-p { font-size: 30px; margin: 0; }
-.lead { font-size: 34px; color: var(--stone); line-height: 1.5; }
-.small { font-size: 26px; color: var(--stone); }
-.note { font-size: 26px; color: var(--stone); margin-top: auto; padding-top: 24px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 68px; line-height: 1.06; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 48px; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 38px; line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+p { font-size: 36px; margin: 0; }
+.lead { font-size: 40px; color: var(--stone); line-height: 1.5; }
+.small { font-size: 30px; color: var(--stone); }
+.note { font-size: 30px; color: var(--stone); margin-top: auto; padding-top: 24px; }
 .g { color: var(--green); }
-.label { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin: 0 0 14px; }
+.label { font-family: var(--display); font-weight: 600; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin: 0 0 14px; }
 
 /* ---- Footer band ---------------------------------------------------- */
 .foot { position: absolute; left: 128px; top: 900px; width: 1664px; height: 48px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: flex-end; box-sizing: border-box; }
-.foot p { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
+.foot p { font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
 .foot .pg::after { content: counter(page); }
 
 /* ---- Lists ---------------------------------------------------------- */
-ul, ol { margin: 0; padding-left: 40px; font-size: 30px; }
+ul, ol { margin: 0; padding-left: 44px; font-size: 36px; }
 li { margin: 0 0 14px; }
 ul { list-style-type: square; }
 .tight li { margin-bottom: 8px; }
@@ -56,8 +56,8 @@ ul { list-style-type: square; }
 .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 56px; }
 .cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; }
 .rule { border-top: 2px solid var(--ink); padding-top: 24px; }
-.rule p { font-size: 28px; color: var(--stone); }
-.rule ul { font-size: 28px; }
+.rule p { font-size: 33px; color: var(--stone); }
+.rule ul { font-size: 33px; }
 .rule.gr { border-top: 6px solid var(--green); }
 
 /* Statement: the site's two-line display, second line green */
@@ -75,15 +75,15 @@ ul { list-style-type: square; }
 .big.ink { color: var(--ink); }
 
 /* ---- Tables --------------------------------------------------------- */
-table { font-family: var(--text); font-size: 27px; color: var(--ink); width: 100%; }
+table { font-family: var(--text); font-size: 32px; color: var(--ink); width: 100%; }
 th { font-weight: 700; text-align: left; }
 tr.hl { background: var(--tint); }
 
 /* ---- Diagram boxes -------------------------------------------------- */
 .flow { display: flex; align-items: center; gap: 0; }
 .box { border: 2px solid var(--ink); background: var(--paper); padding: 18px 20px; box-sizing: border-box; }
-.box p { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.15; text-align: center; color: var(--ink); }
-.box .s { font-family: var(--text); font-weight: 400; font-size: 24px; color: var(--stone); }
+.box p { font-family: var(--display); font-weight: 700; font-size: 31px; line-height: 1.15; text-align: center; color: var(--ink); }
+.box .s { font-family: var(--text); font-weight: 400; font-size: 28px; color: var(--stone); }
 .box.on { background: var(--green); border-color: var(--green); }
 .box.on p { color: var(--paper); }
 .box.on .s { color: var(--mist); }
@@ -99,7 +99,7 @@ tr.hl { background: var(--tint); }
 .map .arr { width: 36px; height: 20px; }
 
 /* ---- Code ------------------------------------------------------------ */
-.code { font-family: var(--mono); font-size: 25px; line-height: 1.5; background: var(--tint); padding: 28px 36px; color: var(--ink); }
+.code { font-family: var(--mono); font-size: 29px; line-height: 1.4; background: var(--tint); padding: 28px 36px; color: var(--ink); }
 .code .c { color: var(--stone); }
 .code .k { color: var(--green); font-weight: 600; }
 
@@ -107,7 +107,7 @@ tr.hl { background: var(--tint); }
 section.divider { background: var(--green); justify-content: center; }
 section.divider .eyebrow { color: var(--mist); }
 section.divider h1 { color: var(--paper); font-size: 96px; }
-section.divider .sub { font-size: 34px; color: var(--mist); margin-top: 28px; width: 1300px; }
+section.divider .sub { font-size: 40px; color: var(--mist); margin-top: 28px; width: 1300px; }
 section.divider .map .box { background: var(--green); border-color: var(--mist); }
 section.divider .map .box p { color: var(--mist); }
 section.divider .map .box.on { background: var(--paper); border-color: var(--paper); }
@@ -117,7 +117,7 @@ section.divider .map .arr { background: var(--mist); }
 
 /* ---- Hands-on slides ------------------------------------------------- */
 section.handson { background: var(--tint); }
-.branch { font-family: var(--mono); font-size: 28px; color: var(--paper); background: var(--green); padding: 18px 28px; }
+.branch { font-family: var(--mono); font-size: 32px; color: var(--paper); background: var(--green); padding: 18px 28px; }
 .done { border-top: 6px solid var(--green); padding-top: 18px; }
 
 /* ---- Arrival motion: quiet, one rise-in like the site's hero ---------- */
@@ -126,3 +126,5 @@ section.handson { background: var(--tint); }
 .rise2 { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
 .fragment { opacity: 0; transition: opacity 0.3s; }
 .fragment.visible { opacity: 1; }
+.map .box p { font-size: 28px; }
+table.agenda td, table.agenda th { padding-top: 9px; padding-bottom: 9px; }

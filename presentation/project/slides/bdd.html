@@ -1,0 +1,9 @@
+<section id="bdd">
+<p class="eyebrow">Station 1 · Behaviour-driven development</p>
+<h2>Examples first, then code</h2>
+<div class="cols2"><div class="rule"><ul class="tight"><li>Describe behaviour from the user’s view, in concrete examples</li><li>Developer, tester and product owner agree on the examples</li><li>The examples become the tests</li><li>For agents, an example is unambiguous where prose is not</li></ul></div><div><p class="code"><span class="k">Scenario:</span> Remove the last item<br>&#160;&#160;<span class="k">Given</span> an order with 3 items<br>&#160;&#160;<span class="k">When</span> the user removes the last item<br>&#160;&#160;<span class="k">Then</span> the order is deleted<br>&#160;&#160;<span class="k">And</span> the user sees an empty cart</p><ul class="tight" style="margin-top:24px;font-size:33px"><li>One behaviour per scenario</li><li>Concrete values, not “some”</li><li>Edge and error cases</li><li>No implementation details</li></ul></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Behaviour-Driven Development: Verhalten aus Sicht des Nutzers in Beispielen beschreiben, bevor Code entsteht. Die Beispiele werden zu Tests.
+Given/When/Then: Ausgangszustand, Aktion, beobachtbares Ergebnis. Regeln: ein Verhalten pro Szenario, konkrete Werte, Rand- und Fehlerfälle, keine Implementierungsdetails.
+Häufigste Schwäche in der Übung: nur der Happy Path. Jedes Team muss seine Fehlerfälle zeigen.</aside>
+</section>

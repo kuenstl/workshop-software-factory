@@ -1,0 +1,9 @@
+<section id="techdebt">
+<p class="eyebrow">Scale out · Nightly tech-debt scan</p>
+<h2>Small, low-risk changes, every night</h2>
+<div class="cols2"><div class="rule gr"><p class="label g">The scan</p><ul class="tight"><li>A scheduled build with a fixed prompt</li><li>Outdated dependencies, missing tests, dead code, warnings</li><li>Opens small pull requests or Jira items, never large changes</li><li>Bounded retries, a batch summary in the morning</li></ul></div><div class="rule"><p class="label">What large migrations showed</p><ul class="tight"><li>80% of code changes AI-authored, total migration time estimated 50% lower</li><li>3,500 test files migrated in 6 weeks against an 18-month estimate</li><li>Pattern: deterministic validation, retries, humans review the batch</li></ul></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Nächtlicher Tech-Debt-Scan: geplanter Build, fester Prompt, kleine risikoarme PRs.
+Belege aus großen Migrationen: Ein Suchmaschinenkonzern migrierte IDs von int32 auf int64 in einer Werbeplattform mit über 500 Millionen Zeilen Code, 80 % der Änderungen in gelandeten Changes waren vollständig KI-geschrieben, die Gesamtzeit nach Schätzung der Ingenieure halbiert (arXiv 2501.06972). Eine Reiseplattform migrierte fast 3.500 Testdateien von Enzyme auf React Testing Library mit sechs Ingenieuren in sechs Wochen statt geschätzten 18 Monaten; 75 % im ersten vierstündigen Lauf, 97 % nach vier Tagen Prompt-Tuning, der Rest per Hand (Airbnb 2025).
+Ein Musikstreaming-Dienst hat einen Hintergrund-Agent in seine bestehende Flottenautomatisierung eingebaut, über 1.500 gemergte PRs (Spotify Honk, November 2025). Lehre: bestehende Schienen nutzen, enge Prüfschleife, wenige Tools.</aside>
+</section>

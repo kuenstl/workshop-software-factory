@@ -1,0 +1,9 @@
+<section id="cithreats">
+<p class="eyebrow">Scale out · Threats specific to CI</p>
+<h2>These attacks already happened</h2>
+<div class="cols2"><div class="rule"><p class="label">Dec 2025: injection through issue text</p><ul class="tight"><li>Issue or PR text fed into AI agents in CI with privileged tools and tokens</li><li>Attackers ran commands and leaked secrets</li><li>Confirmed at five very large companies; one repository patched within four days</li></ul></div><div class="rule gr"><p class="label g">Aug 2025: AI command-line tools as malware helpers</p><ul class="tight"><li>A CI injection stole a package-publishing token</li><li>Malicious packages ran local AI tools with permissions skipped, to search for secrets</li><li>2,349 credentials from 1,079 systems</li></ul></div></div><p class="note">For TeamCity: never put a Jira description into a prompt that runs with write tokens and network egress.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Zwei echte Vorfälle.
+PromptPwnd (Aikido, 4. Dezember 2025): Issue- oder PR-Texte wurden in KI-Agents in GitHub Actions oder GitLab CI mit privilegierten Tools und Tokens gegeben. Angreifer konnten Befehle ausführen und Secrets abziehen. Bestätigt bei fünf Fortune-500-Firmen und im Repository der Gemini CLI, dort innerhalb von vier Tagen gepatcht.
+Nx „s1ngularity“ (26. August 2025): Eine GitHub-Actions-Injection (pull_request_target mit PR-Titeln) stahl ein npm-Token. Die bösartigen Pakete waren etwa vier Stunden live. Das Post-Install-Skript rief claude --dangerously-skip-permissions, gemini --yolo und Amazon q auf, um nach Geheimnissen zu suchen. GitGuardian zählte 2.349 Zugangsdaten von 1.079 Systemen, auf 33 % der kompromittierten Systeme war ein LLM-Client installiert.</aside>
+</section>
