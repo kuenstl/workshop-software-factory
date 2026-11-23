@@ -4,7 +4,7 @@
 <p class="code"><span class="k">while</span> open tasks in progress.md:<br>&#160;&#160;start a <b>new</b> agent session<br>&#160;&#160;read spec, plan, progress file, git log<br>&#160;&#160;do exactly one task<br>&#160;&#160;run the gates<br>&#160;&#160;verifier says pass? commit, tick the task<br>&#160;&#160;else: note the failure for the next iteration</p><p class="note">State lives in files and git, not in a long chat.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Frische Session pro Iteration: liest Spec, Plan, Fortschrittsdatei, macht genau eine Aufgabe und endet. Zustand in Dateien und Git.
-Die einfachste Form ist eine Endlosschleife, die denselben Prompt-Datei immer wieder an einen Agent gibt (der „Ralph-Loop“, Geoffrey Huntley 2025). Brutal einfach, und sie zeigt, warum die Fortschrittsdatei zählt.
+Die einfachste Form ist eine Endlosschleife, die dieselbe Prompt-Datei immer wieder an einen Agent gibt (der „Ralph-Loop“, Geoffrey Huntley 2025). Brutal einfach, und sie zeigt, warum die Fortschrittsdatei zählt.
 Ein bekanntes Harness für lange Läufe trennt einen Initialisierungs-Agent (legt Init-Skript, Fortschrittsdatei, JSON-Feature-Liste und den ersten Commit an) vom Coding-Agent (liest Fortschritt und Git-Log, wählt ein Feature, setzt um, testet End-to-End, committet, aktualisiert den Fortschritt).
 Quelle: Anthropic, Effective harnesses for long-running agents (November 2025).</aside>
 </section>
