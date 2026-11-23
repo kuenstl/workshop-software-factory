@@ -25,7 +25,7 @@ The slides are in English, as the course materials are. The notes are in German.
 
 ## Style rules
 
-- The canvas is 1920 × 1080, and text is 24px or larger.
+- The canvas is 1920 × 1080, sized for a large TV: body text is 36px, and no text is smaller than 26px.
 - Content slides use: eyebrow, `h2`, content, footer (`.foot`), then `<aside>`.
 - Session dividers (`section.divider`) open with a lattice band; give each band's SVG pattern a unique id.
 - Hands-on slides (`section.handson`) hold the steps, the exercise branch (`.branch`) and a "Done when" box (`.done`).
