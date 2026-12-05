@@ -1,0 +1,7 @@
+<section id="weakening">
+<p class="eyebrow">Station 4 · Test-weakening checks</p>
+<h2>The gate reads the diff before anything is pushed</h2>
+<div class="cols2"><div class="rule"><p class="label">Flag when the diff</p><ul class="tight"><li>deletes tests or assertions</li><li>widens tolerances or changes expected values</li><li>adds skip, ignore or DISABLED_</li><li>adds sleeps or delays to tests</li><li>lowers coverage or mutation score on touched files</li></ul></div><div class="rule gr"><p class="label g">Then</p><p style="font-size:45px;color:var(--ink)">A human approves, with the reason shown in the morning report.</p></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Test-Weakening-Checks als Gate: Diffs markieren, die Tests löschen, Assertions entfernen, Toleranzen weiten, Skips hinzufügen oder erwartete Werte ändern. Dazu: Mutation Score darf auf berührten Dateien nicht sinken. Jede solche Änderung braucht eine menschliche Freigabe.</aside>
+</section>

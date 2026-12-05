@@ -1,0 +1,10 @@
+<section id="tcarch">
+<p class="eyebrow">Overnight run · One laptop, one night</p>
+<h2>One laptop overnight, no tokens in agent runs</h2>
+<div style="display:grid;grid-template-columns:380px 64px 440px 64px 480px;align-items:center"><div class="box on" style="height:280px;display:flex;flex-direction:column;justify-content:center"><p>Orchestrator</p><p class="s">on the laptop, holds the tokens, starts the night window</p></div><x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape><div style="display:flex;flex-direction:column;gap:24px"><div class="box tint"><p>Pre-flight check</p><p class="s">power, network, disk</p></div><div class="box"><p>One worktree per run</p><p class="s">clean checkout, own branch</p></div></div><x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape><div class="box ink" style="height:280px;display:flex;flex-direction:column;justify-content:center"><p>Agent runs</p><p class="s">Copilot SDK, tool allowlist, budget and timeout, no tokens</p></div></div><div class="rule gr" style="margin-top:56px"><p>Patch, test results and run report come back to the orchestrator: <b>pull requests are ready in the morning</b>.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Die Factory läuft auf dem Laptop eines Entwicklers pro Team. Tagsüber plant das Team die Läufe in der Web-UI, abends bleibt der Laptop am Strom und im Firmennetz, und im Nachtfenster arbeitet die Factory die geplanten Tickets ab.
+Beim Start des Nachtfensters prüft der Orchestrator Strom, Netz, Erreichbarkeit von Jira, Bitbucket und Copilot sowie den freien Platz. Fällt etwas durch, fällt die Nacht aus, mit Begründung im Morgenbericht. Während der Läufe hält er den Laptop wach.
+Jeder Lauf bekommt einen eigenen Git-Worktree. Die Agent-Läufe bekommen nie Jira- oder Bitbucket-Tokens, gepusht wird nur vom Orchestrator.
+Vorher klären: Darf der Laptop über Nacht laufen? Keine erzwungenen Update-Neustarts, VPN trennt nicht.</aside>
+</section>

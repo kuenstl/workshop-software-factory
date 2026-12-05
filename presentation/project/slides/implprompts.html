@@ -1,0 +1,7 @@
+<section id="implprompts">
+<p class="eyebrow">Station 3 · Implementation prompts</p>
+<h2>Three prompts, three roles</h2>
+<table style="font-size:37px"><tr><th style="width:18%">Prompt</th><th>Instruction</th></tr><tr><td>worker</td><td>Do the next open task in the plan, nothing else. It is unacceptable to remove or edit tests. If a test looks wrong, stop and report.</td></tr><tr><td>verifier</td><td>Check this diff against the task’s check and the scenarios. Answer pass or fail, with reasons.</td></tr><tr><td>handover</td><td>Summarise what was done, what failed, and what needs a human.</td></tr></table>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Drei Prompts: Worker, Verifier, Handover. Die deutliche Formulierung im Worker-Prompt stammt aus einem publizierten Harness für lange Läufe. Zusätzlich die Stopp-Anweisung bei fehlerhaften Tests (siehe Test-Tampering).</aside>
+</section>

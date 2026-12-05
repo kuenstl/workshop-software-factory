@@ -1,0 +1,211 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-19T18:11:04Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Your Own Software Factory",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "goals",
+  "agenda1",
+  "agenda2",
+  "thread",
+  "d-review1",
+  "recap",
+  "survey",
+  "predict",
+  "gap",
+  "mirror",
+  "sailboat",
+  "d-factory",
+  "whatfactory",
+  "levels",
+  "modes",
+  "darklight",
+  "horizon",
+  "bottleneck",
+  "constraint",
+  "amplifier",
+  "stations",
+  "limits",
+  "keymsg",
+  "vsm",
+  "ex-process",
+  "d-framework",
+  "arch",
+  "sdk",
+  "context",
+  "trifecta",
+  "template",
+  "ex-setup",
+  "d-refine",
+  "garbage",
+  "speclevels",
+  "truthorder",
+  "trace",
+  "sddcritique",
+  "bdd",
+  "ears",
+  "exmap",
+  "dor",
+  "spec2test",
+  "refprompts",
+  "ex-refine",
+  "d-plan",
+  "rpi",
+  "ctxbudget",
+  "planreview",
+  "sizing",
+  "planautonomy",
+  "planprompts",
+  "ex-plan",
+  "d-impl",
+  "loop",
+  "verifier",
+  "tamper",
+  "canary",
+  "stops",
+  "progress",
+  "implprompts",
+  "ex-impl",
+  "wrapup",
+  "d-morning",
+  "evidence",
+  "scorecard",
+  "failures",
+  "ex-morning",
+  "d-verify",
+  "hiddenscen",
+  "charact",
+  "mutation",
+  "pbt",
+  "weakening",
+  "ex-verify",
+  "d-scale",
+  "tcarch",
+  "cithreats",
+  "creds",
+  "parallel",
+  "techdebt",
+  "ex-scale",
+  "d-review",
+  "freshrev",
+  "passes",
+  "secpass",
+  "zones",
+  "noise",
+  "revprompts",
+  "ex-review",
+  "d-e2e",
+  "flowsheet",
+  "flowread",
+  "ex-e2e",
+  "d-control",
+  "paradox",
+  "metrics",
+  "estimates",
+  "agentic10",
+  "leastagency",
+  "theater",
+  "ex-control",
+  "d-discuss",
+  "discuss",
+  "d-close",
+  "presentations",
+  "keepgoing",
+  "takeaways",
+  "trends",
+  "sources",
+  "contact"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Day 1, 08:30: intro and goals of the two days",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Day 1, 08:40: review of workshop 1, survey and the perception gap",
+   "start": "d-review1"
+  },
+  "s2": {
+   "description": "Day 1, 09:15: software factory input, 30 minutes",
+   "start": "d-factory"
+  },
+  "s3": {
+   "description": "Day 1, 09:45: group work, mapping our current dev process",
+   "start": "vsm"
+  },
+  "s4": {
+   "description": "Day 1, 10:45: framework input and setup",
+   "start": "d-framework"
+  },
+  "s5": {
+   "description": "Day 1, 13:00: Station 1, refinement",
+   "start": "d-refine"
+  },
+  "s6": {
+   "description": "Day 1, 14:45: Station 2, planning",
+   "start": "d-plan"
+  },
+  "s7": {
+   "description": "Day 1, 15:45: Station 3, implementation and the overnight start",
+   "start": "d-impl"
+  },
+  "s8": {
+   "description": "Day 2, 08:30: morning review of the overnight run",
+   "start": "d-morning"
+  },
+  "s9": {
+   "description": "Day 2, 09:15: Station 4, verification",
+   "start": "d-verify"
+  },
+  "s10": {
+   "description": "Day 2, 10:45: the overnight factory run on a developer laptop",
+   "start": "d-scale"
+  },
+  "s11": {
+   "description": "Day 2, 13:00: Station 5, review and critic",
+   "start": "d-review"
+  },
+  "s12": {
+   "description": "Day 2, 14:15: end-to-end factory run",
+   "start": "d-e2e"
+  },
+  "s13": {
+   "description": "Day 2, 15:15: strategy and control room",
+   "start": "d-control"
+  },
+  "s13b": {
+   "description": "Day 2, 15:45: discussion on culture, code review, the developer role and other teams",
+   "start": "d-discuss"
+  },
+  "s14": {
+   "description": "Day 2, 16:30: lessons learned and closing",
+   "start": "d-close"
+  }
+ },
+ "faces": {
+  "josefin-sans": {
+   "family": "Josefin Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..700&display=swap"
+  },
+  "source-sans-3": {
+   "family": "Source Sans 3",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+  },
+  "source-code-pro": {
+   "family": "Source Code Pro",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

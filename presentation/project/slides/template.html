@@ -1,0 +1,10 @@
+<section id="template">
+<p class="eyebrow">Framework · Station template and tracing</p>
+<h2>A station is a folder, a run is a trace</h2>
+<div class="cols2"><div class="rule gr"><p class="label g">The station template</p><ol class="tight"><li>Prompt file</li><li>Context rules: what goes into the bundle</li><li>Allowed tools</li><li>Output artifact and its JSON schema</li><li>Gate: machine checks plus optional human approval</li></ol></div><div class="rule"><p class="label">Every run is traced</p><ul class="tight"><li>Prompt version and bundle hash</li><li>Tool calls, tokens, cost, duration</li><li>Gate result</li><li>OpenTelemetry conventions, so existing monitoring can read it</li></ul></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Jede Station ist ein Ordner mit denselben Teilen: Prompt-Datei, Kontextregeln, erlaubte Tools, Ausgabe-Artefakt mit JSON-Schema (damit das Gate maschinell prüfen kann), Gate.
+Jeder Lauf ist ein Trace: Prompt-Version, Hash des Context Bundles, Tool-Aufrufe, Tokens, Kosten, Dauer, Gate-Ergebnis. Mit den OpenTelemetry-Konventionen für generative KI passen die Traces in bestehendes Monitoring.
+Praxisbeispiel: Ein großer Musikstreaming-Dienst loggt seinen Hintergrund-Coding-Agent mit Tracing und bewertet Diffs mit einem LLM (über 1.500 gemergte Agent-PRs bis November 2025, laut Sekundärquellen mit bewusst wenigen Tools).
+Quellen: Spotify Engineering, Honk (November 2025); OpenTelemetry GenAI semantic conventions.</aside>
+</section>

@@ -1,0 +1,32 @@
+# Your Own Software Factory: workshop slides
+
+The slides for the two-day workshop "Your Own Software Factory" (Die eigene Software Factory) are an HTML deck for presenting in the browser.
+
+**Live deck:** https://claude.ai/artifact/8TrqVPFzjo9cz2XPGCUcVC
+
+The deck is private until it is shared from the page's Share menu.
+
+## Presenting
+
+- Open the link and start the presentation. Arrow keys move between slides.
+- The speaker notes (German) live in each slide's `<aside>`. They show in the presenter view, not on the slides.
+- There are 15 sections, one per agenda block, so you can jump straight to a session.
+- Study results appear on the slides without company names. The sources, with names, are in the notes and on the trainer appendix slide "Sources".
+
+## Source
+
+The files in `project/` are the published source:
+
+- `deck.json`: the slide order, the sections and the fonts
+- `deck.css`: the visual style, taken from kuenstl.net (Josefin Sans and Source Sans 3, green #1F4D3A, square corners, the lattice band)
+- `slides/<id>.html`: one slide per file, a single `<section>` with an `<aside>` for the notes
+
+The slides are in English, as the course materials are. The notes are in German.
+
+## Style rules
+
+- The canvas is 1920 × 1080, sized for a large TV: body text is 36px, and no text is smaller than 26px.
+- Content slides use: eyebrow, `h2`, content, footer (`.foot`), then `<aside>`.
+- Session dividers (`section.divider`) open with a lattice band; give each band's SVG pattern a unique id.
+- Hands-on slides (`section.handson`) hold the steps, the exercise branch (`.branch`) and a "Done when" box (`.done`).
+- The station map (`.map`) marks the current station with `.box.on`.

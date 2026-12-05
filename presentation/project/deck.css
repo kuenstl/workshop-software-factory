@@ -1,0 +1,131 @@
+/* Die eigene Software Factory — look taken from kuenstl.net (DESIGN.md):
+   paper ground, ink type, one Werkstätte green that owns regions,
+   Josefin Sans speaks, Source Sans 3 reads, square corners, no shadows,
+   ruled lists hung from 2px ink rules, Hoffmann lattice as the only ornament. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #141414;
+  --stone: #575C58;
+  --green: #1F4D3A;
+  --green-deep: #163A2B;
+  --tint: #E9EFEB;
+  --mist: #CFE0D6;
+  --ash: #C9CDCA;
+  --display: 'Josefin Sans', Arial, sans-serif;
+  --text: 'Source Sans 3', Arial, sans-serif;
+  --mono: 'Source Code Pro', 'Courier New', monospace;
+}
+
+body { font-family: var(--text); color: var(--ink); font-size: 40px; line-height: 1.4; }
+
+section {
+  counter-increment: page;
+  background: var(--paper);
+  padding: 96px 128px 200px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* ---- Type --------------------------------------------------------- */
+.eyebrow { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin: 0 0 18px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 104px; line-height: 1.04; letter-spacing: -0.02em; color: var(--ink); margin: 0; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1.06; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 40px; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 42px; line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
+p { font-size: 40px; margin: 0; }
+.lead { font-size: 44px; color: var(--stone); line-height: 1.5; }
+.small { font-size: 34px; color: var(--stone); }
+.note { font-size: 34px; color: var(--stone); margin-top: auto; padding-top: 24px; }
+.g { color: var(--green); }
+.label { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin: 0 0 14px; }
+
+/* ---- Footer band ---------------------------------------------------- */
+.foot { position: absolute; left: 128px; top: 900px; width: 1664px; height: 48px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: flex-end; box-sizing: border-box; }
+.foot p { font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
+.foot .pg::after { content: counter(page); }
+
+/* ---- Lists ---------------------------------------------------------- */
+ul, ol { margin: 0; padding-left: 52px; font-size: 40px; }
+li { margin: 0 0 14px; }
+ul { list-style: none; padding-left: 0; }
+.tight li { margin-bottom: 8px; }
+.ol-g li { color: var(--ink); }
+
+/* Ruled items: each hangs from a 2px ink rule, no boxes */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 56px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; }
+.rule { border-top: 2px solid var(--ink); padding-top: 24px; }
+.rule p { font-size: 38px; color: var(--stone); }
+.rule ul { font-size: 38px; }
+.rule.gr { border-top: 6px solid var(--green); }
+
+/* Statement: the site's two-line display, second line green */
+.statement { font-family: var(--display); font-weight: 700; font-size: 68px; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink); }
+.statement .g { color: var(--green); }
+
+/* Green region (one per statement slide) */
+.greenbox { background: var(--green); padding: 48px 56px; }
+.greenbox p { color: var(--paper); }
+.greenbox .m { color: var(--mist); }
+.tintbox { background: var(--tint); padding: 36px 44px; }
+
+/* ---- Big numbers ---------------------------------------------------- */
+.big { font-family: var(--display); font-weight: 700; font-size: 150px; line-height: 1; color: var(--green); letter-spacing: -0.02em; }
+.big.ink { color: var(--ink); }
+
+/* ---- Tables --------------------------------------------------------- */
+table { font-family: var(--text); font-size: 36px; color: var(--ink); width: 100%; }
+th { font-weight: 700; text-align: left; }
+tr.hl { background: var(--tint); }
+
+/* ---- Diagram boxes -------------------------------------------------- */
+.flow { display: flex; align-items: center; gap: 0; }
+.box { border: 2px solid var(--ink); background: var(--paper); padding: 18px 20px; box-sizing: border-box; }
+.box p { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.15; text-align: center; color: var(--ink); }
+.box .s { font-family: var(--text); font-weight: 400; font-size: 31px; color: var(--stone); }
+.box.on { background: var(--green); border-color: var(--green); }
+.box.on p { color: var(--paper); }
+.box.on .s { color: var(--mist); }
+.box.ink { background: var(--ink); }
+.box.ink p { color: var(--paper); }
+.box.ink .s { color: var(--ash); }
+.box.tint { background: var(--tint); border-color: var(--tint); }
+.arr { width: 56px; height: 24px; background: var(--ink); flex: none; }
+
+/* Station map */
+.map { display: flex; align-items: center; justify-content: space-between; }
+.map .box { width: 300px; padding-left: 12px; padding-right: 12px; }
+.map .arr { width: 36px; height: 20px; }
+
+/* ---- Code ------------------------------------------------------------ */
+.code { font-family: var(--mono); font-size: 32px; line-height: 1.4; background: var(--tint); padding: 28px 36px; color: var(--ink); }
+.code .c { color: var(--stone); }
+.code .k { color: var(--green); font-weight: 600; }
+
+/* ---- Divider slides: a green region opened by a lattice band --------- */
+section.divider { background: var(--green); justify-content: center; }
+section.divider .eyebrow { color: var(--mist); }
+section.divider h1 { color: var(--paper); font-size: 96px; }
+section.divider .sub { font-size: 40px; color: var(--mist); margin-top: 28px; width: 1300px; }
+section.divider .map .box { background: var(--green); border-color: var(--mist); }
+section.divider .map .box p { color: var(--mist); }
+section.divider .map .box.on { background: var(--paper); border-color: var(--paper); }
+section.divider .map .box.on p { color: var(--green); }
+section.divider .map .arr { background: var(--mist); }
+.band { position: absolute; left: 0; top: 0; width: 1920px; height: 75px; }
+
+/* ---- Hands-on slides ------------------------------------------------- */
+section.handson { background: var(--tint); }
+.branch { font-family: var(--mono); font-size: 34px; color: var(--paper); background: var(--green); padding: 18px 28px; }
+.done { border-top: 6px solid var(--green); padding-top: 18px; }
+
+/* ---- Arrival motion: quiet, one rise-in like the site's hero ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.rise2 { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.fragment { opacity: 0; transition: opacity 0.3s; }
+.fragment.visible { opacity: 1; }
+.map .box p { font-size: 30px; }
+table.agenda td, table.agenda th { padding-top: 9px; padding-bottom: 9px; }
+ul > li { margin-bottom: 18px; } ul.tight > li { margin-bottom: 12px; }

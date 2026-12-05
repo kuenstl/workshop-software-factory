@@ -1,0 +1,8 @@
+<section id="creds">
+<p class="eyebrow">Overnight run · Credentials and egress</p>
+<h2>Short-lived tokens, allowlisted network</h2>
+<div class="cols2"><div class="rule gr"><p class="label g">Short-lived tokens</p><ul class="tight"><li>Expiry date enforced; health page warns 14 days ahead</li><li>Stored encrypted for the developer’s Windows account, never in config files</li><li>Scoped to one repository and one branch prefix</li><li>Held by the orchestrator only; agent runs get none</li></ul></div><div class="rule"><p class="label">Egress allowlist</p><ul class="tight"><li>Outbound traffic only through the proxy</li><li>Only the Copilot service and package mirrors</li><li>Agents push only to agent/* branches</li><li>Merging stays human or gated</li></ul></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Tokens mit erzwungenem Ablaufdatum, verschlüsselt für das Windows-Konto des Entwicklers gespeichert (DPAPI), nie in Konfigurationsdateien. Fein granular, ein Repo, ein Branch-Präfix. Nur der Orchestrator hält sie, die Agent-Läufe bekommen keine. BitLocker auf dem Laptop ist Pflicht.
+Egress-Allowlist über den Proxy. Agents pushen nur auf agent/*-Branches. Merge bleibt menschlich oder gated.</aside>
+</section>
