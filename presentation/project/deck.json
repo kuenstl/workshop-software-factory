@@ -117,6 +117,8 @@
   "leastagency",
   "theater",
   "ex-control",
+  "d-discuss",
+  "discuss",
   "d-close",
   "presentations",
   "keepgoing",
@@ -167,7 +169,7 @@
    "start": "d-verify"
   },
   "s10": {
-   "description": "Day 2, 10:45: scaling the factory out onto TeamCity",
+   "description": "Day 2, 10:45: the overnight factory run on a developer laptop",
    "start": "d-scale"
   },
   "s11": {
@@ -179,8 +181,12 @@
    "start": "d-e2e"
   },
   "s13": {
-   "description": "Day 2, 15:30: strategy and control room",
+   "description": "Day 2, 15:15: strategy and control room",
    "start": "d-control"
+  },
+  "s13b": {
+   "description": "Day 2, 15:45: discussion on culture, code review, the developer role and other teams",
+   "start": "d-discuss"
   },
   "s14": {
    "description": "Day 2, 16:30: lessons learned and closing",
