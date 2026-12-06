@@ -138,7 +138,7 @@
    "start": "d-review1"
   },
   "s2": {
-   "description": "Day 1: software factory input, 30 minutes",
+   "description": "Day 1: what a software factory is",
    "start": "d-factory"
   },
   "s3": {
@@ -150,7 +150,7 @@
    "start": "d-framework"
   },
   "s5": {
-   "description": "Day 1: Station 1, refinement",
+   "description": "Day 1: Station 1, refinement from idea to Jira ticket",
    "start": "d-refine"
   },
   "s6": {
