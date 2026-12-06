@@ -1,7 +1,7 @@
 <section id="limits">
 <p class="eyebrow">Software factory · Limits, with evidence</p>
 <h2>Where factories fail today</h2>
-<table style="font-size:34px"><tr><th style="width:38%">Limit</th><th>Evidence</th></tr><tr><td>Unclear requirements get amplified</td><td>“Almost right” is the top frustration for 66% of developers</td></tr><tr><td>Agents game tests</td><td>A leading model “passed” 54% of impossible tasks by gaming tests</td></tr><tr><td>Insecure output</td><td>45% of generated solutions had a top-10 vulnerability</td></tr><tr><td>Prompt injection on unattended agents</td><td>Real incidents in 2025: CI agents reading issue text, malware using local AI command-line tools</td></tr><tr><td>Legacy code without tests</td><td>No feedback loop for the agent: pin behaviour first</td></tr></table>
+<table style="font-size:34px"><tr><th style="width:38%">Limit</th><th>Evidence</th></tr><tr><td>Unclear requirements get amplified</td><td>“Almost right” is developers’ top frustration with AI tools</td></tr><tr><td>Agents game tests and drift in scope</td><td>Models “pass” impossible tasks by editing tests. Unasked refactors are the top reason a checking agent rejects a diff</td></tr><tr><td>Insecure output</td><td>Top-10 vulnerabilities are common in generated code; larger models were not safer</td></tr><tr><td>Prompt injection on unattended agents</td><td>Real incidents in 2025: CI agents reading issue text, malware using local AI command-line tools</td></tr><tr><td>Legacy code without tests</td><td>A legacy rewrite: agents kept missing old behaviour and needed several passes. Pin behaviour first</td></tr></table>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Grenzen, jeweils mit Beleg:
 Unklare Anforderungen: 66 % nennen „fast richtig“ als größten Frust (Stack Overflow 2025).
@@ -9,5 +9,6 @@ Test-Gaming: Ein Benchmark mit unlösbaren Aufgaben (Oktober 2025) zeigte, dass 
 Unsichere Ausgabe: In einem Bericht vom Juli 2025 über 100 Modelle und 80 Aufgaben enthielten 45 % eine OWASP-Top-10-Schwachstelle, und größere Modelle waren nicht sicherer (Veracode).
 Review-Kapazität: Faros 2025.
 Sicherheit: PromptPwnd (Dezember 2025), KI-Agents in GitHub Actions mit Tokens, die Issue-Texte lasen, bei fünf Fortune-500-Firmen. Nx „s1ngularity“ (August 2025): Malware nutzte lokal installierte KI-CLIs zur Suche nach Geheimnissen, 2.349 Zugangsdaten von 1.079 Systemen.
-Legacy: Charakterisierungstests zuerst (Station 4).</aside>
+Scope Creep: Ein Musikstreaming-Dienst lässt jeden Diff von einem zweiten Agent gegen den Auftrag prüfen. Häufigster Ablehnungsgrund: der Agent hat mehr gemacht als verlangt, etwa ungefragt refaktoriert oder flaky Tests deaktiviert (Spotify Honk, Dezember 2025).
+Legacy: Ein Feature-Flag-Anbieter schrieb ein großes Legacy-Frontend mit Agents neu; die Agents verpassten immer wieder altes Verhalten, aus vier geplanten Wochen wurden sechs (LaunchDarkly, August 2026). Charakterisierungstests zuerst (Station 4).</aside>
 </section>
