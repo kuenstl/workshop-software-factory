@@ -10,7 +10,7 @@ The deck is private until it is shared from the page's Share menu.
 
 - Open the link and start the presentation. Arrow keys move between slides.
 - The speaker notes (German) live in each slide's `<aside>`. They show in the presenter view, not on the slides.
-- There are 17 sections, one per agenda block plus the case studies, so you can jump straight to a session.
+- There are 17 sections, one per agenda block plus the case studies (three companies and a summary of fifteen more), so you can jump straight to a session.
 - Study results appear on the slides without company names. The sources, with names, are in the notes and on the trainer appendix slide "Sources". The exception is the case-study section "Factories in the field", which shows the company names.
 
 ## Source

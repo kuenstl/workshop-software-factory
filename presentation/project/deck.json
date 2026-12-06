@@ -40,22 +40,7 @@
   "keymsg",
   "d-cases",
   "cs-stripe",
-  "cs-spotify",
-  "cs-shopify",
-  "cs-ramp",
-  "cs-doordash",
-  "cs-uber",
   "cs-runway",
-  "cs-augment",
-  "cs-circleci",
-  "cs-kiro",
-  "cs-vercel",
-  "cs-cloudflare",
-  "cs-intercom",
-  "cs-zalando",
-  "cs-airbnb",
-  "cs-launchdarkly",
-  "cs-strongdm",
   "cs-dotnet",
   "field",
   "vsm",
@@ -162,7 +147,7 @@
    "start": "d-factory"
   },
   "s2b": {
-   "description": "Day 1: case studies, published software factories from 18 companies",
+   "description": "Day 1: three case studies of published software factories, and what 15 more share",
    "start": "d-cases"
   },
   "s3": {

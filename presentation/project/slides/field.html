@@ -1,14 +1,23 @@
 <section id="field">
-<p class="eyebrow">Factories in the field · What they share</p>
+<p class="eyebrow">Factories in the field · Fifteen more companies</p>
 <h2>Different companies, the same habits</h2>
-<div class="cols2"><div class="rule gr"><ul class="tight" style="font-size:36px"><li>Fixed steps are plain code; agents only where judgment is needed</li><li>Fix loops have a limit, then a human takes over</li><li>The agent can’t change the checks that judge it</li></ul></div><div class="rule gr"><ul class="tight" style="font-size:36px"><li>The plan is approved before any code exists</li><li>Risk decides how deep the review goes</li><li>Humans merge anything risky; only low-risk changes are approved by AI</li></ul></div></div><div class="tintbox" style="margin-top:40px"><p style="font-size:36px">Only one of the eighteen has dropped human review entirely.</p></div>
+<table style="font-size:30px"><tr><th style="width:64%">What they found</th><th>Who</th></tr><tr><td>Checks the agent can’t change; a second agent rejects scope creep</td><td>Spotify, Cloudflare, CircleCI</td></tr><tr><td>The plan is approved before code; people decide only what is hard to undo</td><td>CircleCI, Kiro team at AWS, Augment</td></tr><tr><td>One agent per job; fixed steps as code; every run gets a named outcome</td><td>Vercel, DoorDash, Airbnb</td></tr><tr><td>Risk decides the review; AI approves only low-risk changes</td><td>Intercom, Zalando, Augment</td></tr><tr><td>Agents need context and the same evidence as humans; work in public</td><td>Uber, Ramp, Shopify</td></tr><tr><td>Full parallel autonomy on legacy code cost weeks: the autonomy trap</td><td>LaunchDarkly</td></tr><tr><td>No human review at all</td><td>StrongDM, the only one</td></tr></table>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Zusammenfassung der Fallstudien:
-Feste Schritte als Code: Stripe (Blueprints), DoorDash (Playbooks), CircleCI (Git-Operationen), Uber (Migration).
-Begrenzte Schleifen: Stripe (zwei CI-Runden), Kiro (begrenzte Wiederholungen), Airbnb (Retry-Limit).
-Unveränderliche Prüfungen: Spotify (Verifier hinter einem Tool), CircleCI (Gate-Befehle), Cloudflare (Reporter bestätigt).
-Plan vor Code: CircleCI, Augment, Kiro.
-Risiko bestimmt das Review: Runway, Intercom, Zalando, Augment, Vercel.
-Merge: Bei hohem Risiko immer ein Mensch. Runway, Intercom, Zalando und Augment lassen niedriges Risiko per KI freigeben. Nur StrongDM verzichtet ganz auf menschliches Review.
+<aside>Die Ergebnisse der übrigen fünfzehn, je ein Satz:
+Spotify (Honk): Verifier hinter einem Tool, ein LLM-Richter lehnt etwa jeden vierten Lauf ab, meist wegen Scope Creep; konsistenter Code macht Agents besser.
+Cloudflare (Astro-Triage): getrennte Agents für Reproduzieren, Diagnose, Prüfen, Fix; PR erst, wenn der Melder den Fix bestätigt; offene Issues von über 200 auf etwa 30.
+CircleCI (Chunk Factory): Plan-Freigabe vor Code, Gate-Befehle pro Einheit, Git als normaler Code; ein grünes Dependency-Update brach trotzdem ein Release.
+Kiro-Team bei AWS: Factory um menschliche Aufmerksamkeit gebaut; umkehrbare Entscheidungen trifft die Factory selbst und schreibt sie in den PR.
+Augment Code: dort automatisieren, wo sich Arbeit staut; Kreislauf bis zurück vom Incident zum Ticket.
+Vercel (AI SDK): ein Agent pro Aufgabe, Läufe enden als success, flawed, blocked oder manual; Backports werden jetzt erledigt.
+DoorDash (Flux): YAML-Playbooks mischen feste und Agent-Schritte; der Reviewer zitiert Datei und Zeile und versucht seinen Befund zuerst zu widerlegen.
+Airbnb: Testmigration als Zustandsautomat pro Datei; geschätzt 1,5 Jahre, fertig in sechs Wochen; Wiederholen mit echten Fehlern schlug Prompt-Tuning.
+Intercom: KI gibt kleine PRs frei, zu große müssen geteilt werden; jede KI-Freigabe wird geloggt und auditiert.
+Zalando: ein Approval-Bot bewertet Risiko mit Regeln aus früheren Incidents; im Training werden Agents bewusst zurückgehalten, damit gelernt wird.
+Uber: Kontextgraph und ein Gateway für alle Tools; neue Tools starten deaktiviert; ein Agent ohne Kontext scheitert langsam und teuer.
+Ramp (Inspect): ohne Pflicht verbreitet, weil es so gut war wie Handarbeit; der Agent prüft mit Tests, Monitoring und Datenbank.
+Shopify (River): Agent arbeitet nur in öffentlichen Slack-Kanälen, so lernt das ganze Unternehmen mit.
+LaunchDarkly: Legacy-UI-Rewrite; der Versuch voller paralleler Autonomie kostete Wochen; der Altcode war die Wahrheit.
+StrongDM: Dark Factory von vorhin; Szenarien als Holdout außerhalb des Repos.
 Frage an die Gruppe: Welche dieser Gewohnheiten fehlt uns heute am meisten?</aside>
 </section>
