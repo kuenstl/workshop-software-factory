@@ -15,6 +15,7 @@
  "cover": "cover",
  "order": [
   "cover",
+  "myself",
   "goals",
   "agenda1",
   "agenda2",
@@ -90,13 +91,13 @@
   "pbt",
   "weakening",
   "ex-verify",
-  "d-scale",
-  "tcarch",
-  "cithreats",
-  "creds",
-  "parallel",
-  "techdebt",
-  "ex-scale",
+  "d-promptlab",
+  "pl-anatomy",
+  "pl-patterns",
+  "pl-failures",
+  "pl-ab",
+  "pl-inject",
+  "ex-promptlab",
   "d-review",
   "freshrev",
   "passes",
@@ -129,67 +130,67 @@
  ],
  "sections": {
   "s0": {
-   "description": "Day 1, 08:30: intro and goals of the two days",
+   "description": "Day 1: intro and goals of the two days",
    "start": "cover"
   },
   "s1": {
-   "description": "Day 1, 08:40: review of workshop 1, survey and the perception gap",
+   "description": "Day 1: review of workshop 1, survey and the perception gap",
    "start": "d-review1"
   },
   "s2": {
-   "description": "Day 1, 09:15: software factory input, 30 minutes",
+   "description": "Day 1: software factory input, 30 minutes",
    "start": "d-factory"
   },
   "s3": {
-   "description": "Day 1, 09:45: group work, mapping our current dev process",
+   "description": "Day 1: group work, mapping our current dev process",
    "start": "vsm"
   },
   "s4": {
-   "description": "Day 1, 10:45: framework input and setup",
+   "description": "Day 1: framework input and setup",
    "start": "d-framework"
   },
   "s5": {
-   "description": "Day 1, 13:00: Station 1, refinement",
+   "description": "Day 1: Station 1, refinement",
    "start": "d-refine"
   },
   "s6": {
-   "description": "Day 1, 14:45: Station 2, planning",
+   "description": "Day 1: Station 2, planning",
    "start": "d-plan"
   },
   "s7": {
-   "description": "Day 1, 15:45: Station 3, implementation and the overnight start",
+   "description": "Day 1: Station 3, implementation and the first unattended runs",
    "start": "d-impl"
   },
   "s8": {
-   "description": "Day 2, 08:30: morning review of the overnight run",
+   "description": "Day 2: morning review of yesterday's runs",
    "start": "d-morning"
   },
   "s9": {
-   "description": "Day 2, 09:15: Station 4, verification",
+   "description": "Day 2: Station 4, verification",
    "start": "d-verify"
   },
   "s10": {
-   "description": "Day 2, 10:45: the overnight factory run on a developer laptop",
-   "start": "d-scale"
+   "description": "Day 2: prompt lab, prompt versions side by side on the laptop",
+   "start": "d-promptlab"
   },
   "s11": {
-   "description": "Day 2, 13:00: Station 5, review and critic",
+   "description": "Day 2: Station 5, review and critic",
    "start": "d-review"
   },
   "s12": {
-   "description": "Day 2, 14:15: end-to-end factory run",
+   "description": "Day 2: end-to-end factory run",
    "start": "d-e2e"
   },
   "s13": {
-   "description": "Day 2, 15:15: strategy and control room",
+   "description": "Day 2: strategy and control room",
    "start": "d-control"
   },
   "s13b": {
-   "description": "Day 2, 15:45: discussion on culture, code review, the developer role and other teams",
+   "description": "Day 2: discussion on culture, code review, the developer role and new colleagues",
    "start": "d-discuss"
   },
   "s14": {
-   "description": "Day 2, 16:30: lessons learned and closing",
+   "description": "Day 2: lessons learned and closing",
    "start": "d-close"
   }
  },
