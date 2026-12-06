@@ -1,6 +1,6 @@
 <section id="mutation">
 <p class="eyebrow">Station 4 · Mutation testing</p>
-<h2>Do the tests bite?</h2>
+<h2>Do the tests really check anything?</h2>
 <div class="cols2"><div class="rule"><p class="label">The idea</p><p>Change the new code on purpose: flip a condition, change a constant. If no test fails, the tests run but check nothing.</p></div><div class="rule gr"><p class="label g">Mutation-guided tests</p><p>A large-scale industrial study let a model generate realistic mutants, then tests that kill them.</p><div style="display:flex;gap:80px;margin-top:24px"><div><p class="big" style="font-size:105px;line-height:1">73%</p><p class="small" style="margin-top:12px">of generated tests accepted</p></div><div><p class="big ink" style="font-size:105px;line-height:1">70%</p><p class="small" style="margin-top:12px">less review load</p></div></div></div></div><p class="note">Tools: Stryker.NET for C#, Mull for C++, PIT for the JVM.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Nur auf den Zeilen im Patch, das ganze Repository ist für eine nächtliche Linie zu langsam. Mutation Testing: kleine absichtliche Änderungen am Code. Überlebende Mutanten zeigen Tests, die nichts prüfen. Das beste Maß dafür, ob agentengeschriebene Tests etwas taugen.

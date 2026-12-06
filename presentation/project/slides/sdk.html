@@ -1,7 +1,7 @@
 <section id="sdk">
-<p class="eyebrow">Framework · Copilot SDK, dated facts</p>
+<p class="eyebrow">Framework · Copilot SDK, facts with dates</p>
 <h2>The same agent runtime, driven by your code</h2>
-<div class="cols2"><div class="rule"><p class="label">What it is</p><ul class="tight"><li>Technical preview Jan 2026, public preview Apr 2026</li><li>Node/TS, Python, Go, .NET, Java</li><li>Talks JSON-RPC to the Copilot CLI in server mode</li><li>Custom tools, agents, MCP, system-prompt control</li></ul></div><div class="rule gr"><p class="label g">Pitfall</p><ul class="tight"><li>By default, first-party CLI tools are enabled: file system, git, web requests</li><li>So the allowlist must be <b>explicit</b>, never assumed</li><li>Re-check defaults and billing before each upgrade</li></ul></div></div>
+<div class="cols2"><div class="rule"><p class="label">What it is</p><ul class="tight"><li>Technical preview Jan 2026, public preview Apr 2026</li><li>Node/TS, Python, Go, .NET, Java</li><li>Talks via JSON-RPC to the Copilot CLI in server mode</li><li>Custom tools, agents, MCP, system-prompt control</li></ul></div><div class="rule gr"><p class="label g">Pitfall</p><ul class="tight"><li>By default, the CLI’s built-in tools are enabled: file system, git, web requests</li><li>So always write the allowlist <b>yourself</b></li><li>Re-check defaults and billing before each upgrade</li></ul></div></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Copilot SDK: Technical Preview am 14. Jänner 2026, Public Preview am 2. April 2026. Gleiche Agent-Laufzeit wie Copilot CLI und Cloud Agent.
 Die SDKs sprechen JSON-RPC mit der Copilot CLI im Servermodus. Die CLI muss separat installiert sein. Man kann sich auch mit einem externen CLI-Server verbinden, was zu einem zentralen Orchestrator passt.

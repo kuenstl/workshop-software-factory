@@ -1,0 +1,13 @@
+<section id="cs-airbnb">
+<p class="eyebrow">Case study · Airbnb · 2025</p>
+<h2>Planned for 1.5 years, done in six weeks</h2>
+<div class="cols2"><div class="rule"><p class="label">What they built</p><ul class="tight" style="font-size:33px"><li>A pipeline that moved 3,500 test files to a new test framework</li><li>Each file goes through fixed steps: rewrite, tests pass, lint passes, types pass</li><li>A file moves on only when the check of its step passes</li></ul></div><div class="rule gr"><p class="label g">How it works</p><ul class="tight" style="font-size:33px"><li>On failure, the agent gets the error and tries again, up to 100 times</li><li>Related files in the prompt helped more than better wording</li><li>Day 1: 75% of files done. After four days of tuning: 97%</li></ul></div></div><div class="tintbox" style="margin-top:28px"><p style="font-size:34px"><b>Takeaway:</b> Fixed steps in code, a check after each step, and humans for the last 3%.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Airbnb hat knapp 3.500 React-Testdateien von Enzyme auf React Testing Library migriert. Händisch geschätzt: etwa 1,5 Jahre. Tatsächlich: sechs Wochen.
+Aufbau als Zustandsautomat pro Datei: Enzyme umschreiben, Jest grün, Lint grün, TypeScript grün. Erst wenn eine Prüfung grün ist, geht die Datei zum nächsten Schritt. Das ist genau unsere Station mit Gate, nur im Kleinen.
+Bei einem Fehler bekommt das Modell die Fehlermeldung und die aktuelle Datei und versucht es erneut. Die meisten Dateien waren nach zehn Versuchen fertig, schwierige brauchten 50 bis 100.
+Kontext schlägt Prompt-Formulierung: bis zu 50 verwandte Dateien im Prompt (Komponente, Nachbartests, Beispiele, Migrationsrichtlinien).
+Ablauf: erster Lauf in vier Stunden 75 %, dann vier Tage „Stichprobe ansehen, Prompt anpassen, erneut laufen lassen“ bis 97 %. Die letzten rund 100 Dateien haben Menschen in etwa einer Woche fertig gemacht, mit dem KI-Ergebnis als Ausgangspunkt.
+Für uns: Gleiches Muster für C#-Migrationen, etwa MSTest nach xUnit oder alte WPF-Code-Behind-Logik in ViewModels.
+Quelle: Charles Covey-Brandt, The Airbnb Tech Blog, „Accelerating Large-Scale Test Migration with LLMs“ (März 2025).</aside>
+</section>
