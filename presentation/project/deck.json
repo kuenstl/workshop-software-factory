@@ -23,7 +23,6 @@
   "d-review1",
   "recap",
   "survey",
-  "predict",
   "gap",
   "mirror",
   "sailboat",
@@ -134,7 +133,7 @@
    "start": "cover"
   },
   "s1": {
-   "description": "Day 1: review of workshop 1, survey and the perception gap",
+   "description": "Day 1: review of the last workshop, survey and the perception gap",
    "start": "d-review1"
   },
   "s2": {
