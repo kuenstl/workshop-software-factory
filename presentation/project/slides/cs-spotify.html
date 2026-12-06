@@ -1,0 +1,10 @@
+<section id="cs-spotify">
+<p class="eyebrow">Case study · Spotify · Honk · 2025–2026</p>
+<h2>Strong feedback loops make agent results predictable</h2>
+<div class="cols2"><div class="rule"><p class="label">What they built</p><ul class="tight" style="font-size:33px"><li>A background agent for code changes across hundreds of repositories</li><li>Called from Slack, comes back with a pull request</li><li>Fleet tooling picks the targets and tracks progress</li></ul></div><div class="rule gr"><p class="label g">How it works</p><ul class="tight" style="font-size:33px"><li>The agent calls checks but cannot see what they test</li><li>Errors come back short and filtered</li><li>No pull request while a check is red</li><li>A judge agent rejects diffs that go beyond the request</li></ul></div></div><div class="tintbox" style="margin-top:28px"><p style="font-size:34px"><b>Takeaway:</b> Consistent code makes agents better. Fragmented codebases measurably hurt.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Honk läuft mit Claude über das Agent SDK in Spotifys eigenem Harness auf Kubernetes. Fleet Management (Fleetshift) wählt die Ziele und plant, Honk ändert den Code. Eine Java-Migration über die Backend-Services dauerte drei Tage.
+Verifier sind als Tool verfügbar, der Agent weiß nicht, was sie prüfen. Ein Stop-Hook verhindert den PR bei rotem Verifier. Der LLM-Richter vergleicht Diff und Auftrag und lehnt etwa jeden vierten Lauf ab, meist wegen Scope Creep (ungefragte Refactorings, deaktivierte flaky Tests). Der Agent kann nicht pushen.
+Zitat 2026: Wenn Claude viel konsistenten Code sieht, arbeitet es besser.
+Quellen: engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3 (Dezember 2025); engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint (Juni 2026).</aside>
+</section>

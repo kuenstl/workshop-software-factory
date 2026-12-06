@@ -1,0 +1,10 @@
+<section id="cs-dotnet">
+<p class="eyebrow">Case study · Microsoft · .NET runtime · 2026</p>
+<h2>Closest to us: agent pull requests in C#</h2>
+<div class="cols2"><div class="rule"><p class="label">What they built</p><ul class="tight" style="font-size:33px"><li>The GitHub Copilot coding agent, assigned issues in the .NET runtime repository</li><li>Humans review every pull request</li></ul></div><div class="rule gr"><p class="label g">How it works</p><ul class="tight" style="font-size:33px"><li>Early failures: missing build setup, not the model</li><li>The instructions file holds the conventions</li><li>Small issues with repro steps work best</li><li>Fixes pushed to the agent’s branch beat comments</li></ul></div></div><div class="tintbox" style="margin-top:28px"><p style="font-size:34px"><b>Takeaway:</b> Don’t trust agent-written tests or performance claims without checking them.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Stephen Toub hat zehn Monate Copilot Coding Agent in dotnet/runtime ausgewertet. Gut: klar umrissene, mechanische Aufgaben (Aufräumen, Umbenennen, Bugfixes mit Repro). Schwach: offenes Design, Architekturentscheidungen, Performance-Behauptungen ohne Benchmark, plattformspezifischer Code (der Agent läuft unter Linux).
+Die Erfolgsrate stieg von unter der Hälfte im ersten Monat auf etwa 70 %, vor allem durch besseres Setup und Anweisungen. Agent-PRs bekommen mehr Review-Kommentare als menschliche; die Review-Kapazität wurde zum Engpass.
+Für unsere C#/WPF-Teams: Build- und Testbefehle zuerst in AGENTS.md. WPF braucht Windows: die Läufe laufen bei uns lokal auf dem Laptop, das umgeht genau dieses Problem.
+Quelle: devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime (23. März 2026).</aside>
+</section>

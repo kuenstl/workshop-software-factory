@@ -1,0 +1,10 @@
+<section id="cs-cloudflare">
+<p class="eyebrow">Case study · Cloudflare · Astro issue triage · 2026</p>
+<h2>A bug is fixed only when the reporter confirms it</h2>
+<div class="cols2"><div class="rule"><p class="label">What they built</p><ul class="tight" style="font-size:33px"><li>Issue triage for an open-source framework, run in GitHub Actions</li><li>Separate agents reproduce, diagnose, verify and fix</li><li>Each hands a report file to the next</li></ul></div><div class="rule gr"><p class="label g">How it works</p><ul class="tight" style="font-size:33px"><li>Issue labels are the state machine; no extra database</li><li>A preview release goes to the reporter</li><li>A pull request opens only after the reporter confirms the fix</li></ul></div></div><div class="tintbox" style="margin-top:28px"><p style="font-size:34px"><b>Takeaway:</b> Agent failures point to gaps humans have too: opaque code, missing why-comments, thin tests.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Cloudflare (Matthew Phillips) beschreibt die Triage-Pipeline für das Astro-Repository. Offene Issues sanken von über 200 auf etwa 30.
+Getrennte Sub-Agents verhindern, dass das Modell einen Fix erzwingt, wo kein Bug ist: Die Verify-Phase prüft Tests, Kommentare und Doku, ob es überhaupt ein Fehler ist.
+Ein erklärender Kommentar im Code hielt den Bot von schlechten Änderungen an einer HMR-Bedingung ab. Die Maintainer sprechen jetzt mehr mit Nutzern, nicht weniger.
+Quelle: blog.cloudflare.com/astro-issue-triage (4. August 2026).</aside>
+</section>

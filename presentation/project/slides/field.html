@@ -1,14 +1,14 @@
 <section id="field">
-<p class="eyebrow">Software factory · Published lines, 2025–2026</p>
-<h2>Five real lines, one shared rule: a human merges</h2>
-<table style="font-size:33px"><tr><th style="width:34%">Who</th><th>The habit worth copying</th></tr><tr><td>Payments company, one-shot agents</td><td>Fixed steps are plain code; an agent only where judgment is needed. A red build gets two tries, then a human.</td></tr><tr><td>Music streaming service, code migrations</td><td>Checks run outside the agent’s reach. A second agent rejects changes that go beyond the request.</td></tr><tr><td>Open-source SDK team, issue queue</td><td>One agent per job. Every run ends as success, flawed, blocked or handed to a human.</td></tr><tr><td>A large C# runtime repository</td><td>Most early failures were missing build setup, not the model. Small issues with repro steps work best.</td></tr><tr><td>Feature-flag vendor, legacy UI rewrite</td><td>The old code is the ground truth. One phase at a time, behind feature flags.</td></tr></table>
+<p class="eyebrow">Factories in the field · What they share</p>
+<h2>Different companies, the same habits</h2>
+<div class="cols2"><div class="rule gr"><ul class="tight" style="font-size:36px"><li>Fixed steps are plain code; agents only where judgment is needed</li><li>Fix loops have a limit, then a human takes over</li><li>The agent can’t change the checks that judge it</li></ul></div><div class="rule gr"><ul class="tight" style="font-size:36px"><li>The plan is approved before any code exists</li><li>Risk decides how deep the review goes</li><li>Humans merge anything risky; only low-risk changes are approved by AI</li></ul></div></div><div class="tintbox" style="margin-top:40px"><p style="font-size:36px">Only one of the eighteen has dropped human review entirely.</p></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Fünf veröffentlichte Factory-Linien, alle mit einem Menschen am Merge. Die einzige bekannte Ausnahme ist die Dark Factory von vorhin.
-Zahlungsdienstleister (Stripe Minions, Februar 2026): über 1.300 gemergte PRs pro Woche ohne von Menschen geschriebenen Code, aber jeder wird von Menschen reviewt. „Blueprints“ mischen feste Schritte (Linter, Push) mit Agent-Schritten (umsetzen, CI reparieren). Höchstens zwei CI-Runden, dann übernimmt ein Mensch. Regeldateien pro Verzeichnis statt global, kleiner Werkzeugsatz pro Agent, kein Produktionszugriff, kein freies Netz.
-Musikstreaming (Spotify Honk, Dezember 2025): Verifier hinter einem Tool, der Agent weiß nicht, was sie prüfen. Kurze, gefilterte Fehlermeldungen. Ein LLM-Richter vergleicht Diff und Auftrag und lehnt etwa jeden vierten Lauf ab, meist wegen Scope Creep (ungefragte Refactorings, deaktivierte Tests). Der Agent kann nicht pushen.
-SDK-Team (Vercel AI SDK, August 2026): Issues kommen per Webhook in eine Queue. Ein Agent pro Aufgabe statt einer mit allen Fähigkeiten. Jeder Lauf endet als success, flawed, blocked oder manual. Flawed heißt Prompt, Kontext oder Eval verbessern; blocked heißt Umgebung reparieren. Zuerst lokal per CLI prototypisiert.
-C#-Runtime (dotnet/runtime, Stephen Toub, März 2026): zehn Monate Copilot Coding Agent. Frühe Fehlschläge lagen an fehlendem Setup (Build-Befehle, Firewall), die Anleitungsdatei wuchs zur Sammlung der Konventionen. Agent-Tests prüfen manchmal falsches Verhalten. Review wurde zum Engpass. Wenn Menschen Korrekturen direkt in den Agent-Branch pushen, steigt die Merge-Rate.
-Feature-Flag-Anbieter (LaunchDarkly, August 2026): großes Legacy-React-Frontend in sechs statt vier Wochen neu geschrieben. Agents verpassten immer wieder altes Verhalten. Der Versuch, alles parallel und autonom laufen zu lassen, war eine „Autonomiefalle“: Zeit floss in Orchestrierung statt ins Produkt.
-Frage an die Gruppe: Welche dieser Gewohnheiten fehlt uns heute am meisten?
-Quellen und Links: Recherchedokument „AI software factories: practice in 2025–2026“.</aside>
+<aside>Zusammenfassung der Fallstudien:
+Feste Schritte als Code: Stripe (Blueprints), DoorDash (Playbooks), CircleCI (Git-Operationen), Uber (Migration).
+Begrenzte Schleifen: Stripe (zwei CI-Runden), Kiro (begrenzte Wiederholungen), Airbnb (Retry-Limit).
+Unveränderliche Prüfungen: Spotify (Verifier hinter einem Tool), CircleCI (Gate-Befehle), Cloudflare (Reporter bestätigt).
+Plan vor Code: CircleCI, Augment, Kiro.
+Risiko bestimmt das Review: Runway, Intercom, Zalando, Augment, Vercel.
+Merge: Bei hohem Risiko immer ein Mensch. Runway, Intercom, Zalando und Augment lassen niedriges Risiko per KI freigeben. Nur StrongDM verzichtet ganz auf menschliches Review.
+Frage an die Gruppe: Welche dieser Gewohnheiten fehlt uns heute am meisten?</aside>
 </section>

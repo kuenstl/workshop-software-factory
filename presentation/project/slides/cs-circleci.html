@@ -1,0 +1,9 @@
+<section id="cs-circleci">
+<p class="eyebrow">Case study · CircleCI · Chunk factory · 2026</p>
+<h2>Approve the plan before any code exists</h2>
+<div class="cols2"><div class="rule"><p class="label">What they built</p><ul class="tight" style="font-size:33px"><li>Plan, build, validate, integrate, merge</li><li>An architect agent writes the design and the units of work</li><li>Each plan gets its own worktree, branch and sandbox</li></ul></div><div class="rule gr"><p class="label g">How it works</p><ul class="tight" style="font-size:33px"><li>The engineer approves the design, then the units</li><li>Gate commands must pass before a unit moves on</li><li>Git operations moved from agents to plain code</li><li>A person merges</li></ul></div></div><div class="tintbox" style="margin-top:28px"><p style="font-size:34px"><b>Takeaway:</b> Passing tests is not proof: a green dependency update broke a release.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Chunk Factory entstand aus einem Review-Agent. Ein Cloud-„Conductor“ verfolgt jeden Plan, ein lokaler Daemon erledigt die lokalen Aufgaben. Builder-, Scout- und QA-Agents setzen jede Einheit um.
+Lektionen: Frühe Versionen bauten direkt aus Prompts, wichtige Entscheidungen tauchten erst im Code auf; daher Plan-Freigabe vorher. Ein Agent-Update einer Abhängigkeit bestand alle Tests und brach trotzdem ein Release; seitdem prüft das Review Absicht und Risiko. Git-Operationen und Rebases sind jetzt normaler Code, schneller und leichter zu debuggen. Wenn viele Pläne parallel laufen, stauen sich menschliche Entscheidungen.
+Quelle: circleci.com/blog/chunk-factory (19. November 2026).</aside>
+</section>
