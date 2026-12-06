@@ -1,7 +1,7 @@
 <section id="darklight">
 <p class="eyebrow">Software factory · Two positions</p>
 <h2>Dark factory or light factory?</h2>
-<div class="cols2"><div class="rule"><p class="label">Dark factory</p><ul class="tight"><li>“Code must not be written by humans”</li><li>“Code must not be reviewed by humans”</li><li>Instead of review: tests kept outside the code</li><li>Fake copies of external services</li><li>One public case: three engineers, no independent audit</li></ul></div><div class="rule gr"><p class="label g">Light factory</p><ul class="tight"><li>Fully autonomous lines make code quality worse over time</li><li>Humans review where it matters most: research and plans</li><li>“A bad line of research can produce thousands of bad lines of code”</li><li>Decide for each loop how much a human checks</li></ul></div></div><p class="note">Our answer: choose autonomy per station and per risk tier, not per team.</p>
+<div class="cols2"><div class="rule"><p class="label">Dark factory</p><ul class="tight"><li>No human writes code</li><li>No human reviews code</li><li>Hidden tests and fake services instead of review</li></ul></div><div class="rule gr"><p class="label g">Light factory</p><ul class="tight"><li>Humans review research and plans</li><li>Decide per loop how much a human checks</li><li>Full autonomy makes code worse over time</li></ul></div></div><p class="note">Our answer: choose autonomy per station and per risk tier.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Zwei Positionen zur Diskussion.
 Dark Factory: Ein Sicherheitssoftware-Hersteller hat im Februar 2026 mit drei Ingenieuren zwei Regeln publiziert: Code wird nicht von Menschen geschrieben und nicht von Menschen reviewt. Statt Review: Szenarien außerhalb der Codebasis als Holdout-Set, plus verhaltensgleiche Klone externer Dienste (Identity-Provider, Ticketsystem, Chat). Provokante Kennzahl: 1.000 Dollar Tokens pro Ingenieur und Tag, also etwa 20.000 Dollar pro Monat. Vorsicht: ein öffentlicher Fall, winziges Team, kein unabhängiges Audit.
@@ -9,5 +9,6 @@ Light Factory: Ein Agent-Tooling-Anbieter argumentiert, dass vollautonome Linien
 Seit Sommer 2026 hat das Risiko einen Namen: „Comprehension Debt“. In Linien ohne Licht versteht niemand mehr den Code; agent-gebaute Codebasen geraten nach wenigen Monaten ins Stocken, weil nichts Wartbarkeit belohnt (Osmani, Juli 2026; HumanLayer, Why Software Factories Fail, 2026).
 Brücke: Jede Schleife hat ihren eigenen Lichtschalter.
 60-Sekunden-Debatte: „Würden wir Stufe 5 an unsere kritischsten Pfade lassen?“ Das bereitet die Risk Tiers in Station 5 vor.
-Quellen: StrongDM Software Factory (Februar 2026, Simon Willison); HumanLayer; Addy Osmani, Software Factories, Light and Dark (Juli 2026, Sekundärberichte).</aside>
+Quellen: StrongDM Software Factory (Februar 2026, Simon Willison); HumanLayer; Addy Osmani, Software Factories, Light and Dark (Juli 2026, Sekundärberichte).
+Von der Folie in die Notizen verschoben: Das einzige öffentliche Dark-Factory-Beispiel hat drei Engineers und kein unabhängiges Audit. Zitat Light Factory: „Eine schlechte Zeile Research kann tausende schlechte Zeilen Code erzeugen.“</aside>
 </section>

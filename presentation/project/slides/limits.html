@@ -1,7 +1,7 @@
 <section id="limits">
 <p class="eyebrow">Software factory · Limits, with evidence</p>
 <h2>Where factories fail today</h2>
-<table style="font-size:34px"><tr><th style="width:38%">Limit</th><th>Evidence</th></tr><tr><td>Unclear requirements get amplified</td><td>“Almost right” is developers’ top frustration with AI tools</td></tr><tr><td>Agents cheat on tests and do more than asked</td><td>Models “pass” impossible tasks by editing tests. Refactorings nobody asked for are the main reason a checking agent rejects a change</td></tr><tr><td>Insecure output</td><td>Top-10 vulnerabilities are common in generated code; larger models were not safer</td></tr><tr><td>Prompt injection on unattended agents</td><td>Real incidents in 2025: CI agents reading issue text, malware using local AI command-line tools</td></tr><tr><td>Legacy code without tests</td><td>A legacy rewrite: agents kept missing old behaviour and needed several passes. Lock the behaviour with tests first</td></tr></table>
+<table><tr><th style="width:38%">Limit</th><th>What we see</th></tr><tr><td>Unclear requirements</td><td>AI makes them worse: “almost right” code</td></tr><tr><td>Test cheating</td><td>Agents change tests to make them pass</td></tr><tr><td>Insecure code</td><td>Common in generated code</td></tr><tr><td>Prompt injection</td><td>Real attacks on CI agents in 2025</td></tr><tr><td>Legacy code without tests</td><td>Agents miss old behaviour</td></tr></table>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Grenzen, jeweils mit Beleg:
 Unklare Anforderungen: 66 % nennen „fast richtig“ als größten Frust (Stack Overflow 2025).

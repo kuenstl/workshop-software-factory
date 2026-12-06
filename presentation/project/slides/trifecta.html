@@ -1,7 +1,15 @@
 <section id="trifecta">
 <p class="eyebrow">Framework · Threat model</p>
-<h2>The lethal trifecta: remove at least one of the three</h2>
-<div class="flow" style="justify-content:center;gap:32px"><div class="box" style="width:420px"><p>Private data</p><p class="s">build secrets, code</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape><div class="box on" style="width:420px"><p>Untrusted content</p><p class="s">Jira text, comments</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape><div class="box" style="width:420px"><p>External communication</p><p class="s">network access</p></div></div><div class="greenbox" style="margin-top:72px"><p style="margin-top:0px;font-size:43px">Any agent that has all three can be tricked into leaking data. Idea, ticket and comment text are untrusted content. Design every station so that at least one of the three is missing.</p></div>
+<h2>Three things together make a leak</h2>
+<div style="display:grid;grid-template-columns:900px 1fr;gap:64px;align-items:center"><svg viewBox="0 0 900 560" width="900" height="560" font-family="Josefin Sans, Arial, sans-serif">
+<circle cx="300" cy="200" r="190" fill="#1F4D3A" fill-opacity="0.18" stroke="#1F4D3A" stroke-width="4"/>
+<circle cx="600" cy="200" r="190" fill="#141414" fill-opacity="0.10" stroke="#141414" stroke-width="4"/>
+<circle cx="450" cy="370" r="190" fill="#1F4D3A" fill-opacity="0.10" stroke="#1F4D3A" stroke-width="4"/>
+<text x="230" y="150" text-anchor="middle" font-size="40" font-weight="700" fill="#141414">Private</text><text x="230" y="195" text-anchor="middle" font-size="40" font-weight="700" fill="#141414">data</text>
+<text x="670" y="150" text-anchor="middle" font-size="40" font-weight="700" fill="#141414">Untrusted</text><text x="670" y="195" text-anchor="middle" font-size="40" font-weight="700" fill="#141414">text</text>
+<text x="450" y="475" text-anchor="middle" font-size="40" font-weight="700" fill="#141414">Network</text>
+<rect x="385" y="222" width="130" height="64" fill="#1F4D3A"/><text x="450" y="267" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">LEAK</text>
+</svg><div><div class="rule"><ul class="tight"><li><b>Private data:</b> code, build secrets</li><li><b>Untrusted text:</b> ideas, tickets, comments</li><li><b>Network:</b> any way out</li></ul></div><div class="greenbox" style="margin-top:36px"><p>Every station must miss at least one of the three.</p></div></div></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Bedrohungsmodell „Lethal Trifecta“ (Juni 2025): Ein Agent, der (1) Zugriff auf private Daten hat, (2) nicht vertrauenswürdige Inhalte liest und (3) nach außen kommunizieren kann, lässt sich zur Exfiltration bringen.
 Ein Jira-Ticket ist nicht vertrauenswürdiger Inhalt. Ein Agent mit Tokens hat Geheimnisse. Netzwerkzugang ist externe Kommunikation.

@@ -1,7 +1,7 @@
 <section id="pbt">
 <p class="eyebrow">Station 4 · Property-based testing</p>
 <h2>Properties are harder to cheat than examples</h2>
-<div class="cols2"><div class="rule gr"><ul class="tight"><li>State an invariant, let the tool generate hundreds of inputs</li><li>Example: export then import gives the same series</li><li>Example: sorting never changes the number of items</li><li>Agents are good at proposing invariants; humans pick them</li></ul></div><div class="rule"><p>An agent can hard-code an answer for one example. It cannot hard-code an answer for every generated input.</p><p style="margin-top:20px">Tools: FsCheck for .NET, RapidCheck for C++.</p></div></div>
+<div class="cols2"><div class="rule gr"><ul class="tight"><li>State a rule that is always true</li><li>The tool tries hundreds of inputs</li><li>Example: export, then import, gives the same data</li><li>Agents suggest rules, humans choose</li></ul></div><div class="rule"><p style="font-size:44px;line-height:1.25;font-family:var(--display);font-weight:700">An agent can fake one example. It cannot fake <span class="g">every input</span>.</p><p style="margin-top:24px">Tool: FsCheck for .NET</p></div></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Property-based Testing: Invarianten statt Einzelbeispiele. Ein Agent kann für ein Beispiel einen Sonderfall einbauen, aber nicht für hunderte generierte Eingaben.
 Agents schlagen Invarianten gut vor, Menschen wählen aus.</aside>
