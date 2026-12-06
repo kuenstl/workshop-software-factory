@@ -1,9 +1,9 @@
 <section id="leastagency">
 <p class="eyebrow">Control room · Least agency and tokens</p>
 <h2>Give each agent the least autonomy that does the job</h2>
-<div class="cols2"><div class="rule gr"><p class="label g">Least agency</p><ul class="tight"><li>Fewest tools, narrowest paths, shortest budget</li><li>Autonomy per station and per risk tier</li><li>Raise one level at a time, with evidence</li></ul></div><div class="rule"><p class="label">Security and tokens</p><ul class="tight"><li>No long-lived personal tokens for agents</li><li>Service accounts, per-build credentials</li><li>Tokens in a vault or the server key store; rotate every 90 days</li><li>Ticket text and code comments are untrusted input</li></ul></div></div>
+<div class="cols2"><div class="rule gr"><p class="label g">Least agency</p><ul class="tight"><li>Fewest tools, narrowest paths, shortest budget</li><li>Autonomy per station and per risk tier</li><li>Raise one level at a time, with evidence</li></ul></div><div class="rule"><p class="label">Security and tokens</p><ul class="tight"><li>Agent runs get no tokens</li><li>Tokens expire and cover one repository</li><li>Stored encrypted, never in config files</li><li>Ticket text and code comments are untrusted input</li></ul></div></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>„Least Agency“ als Prinzip aus der OWASP-Agentic-Liste: so wenig Autonomie wie nötig.
-Tokens: keine langlebigen persönlichen Tokens für Agents. Service-Accounts, kurzlebige oder pro Build ausgestellte Zugangsdaten, Speicherung im Vault oder im Schlüsselspeicher des Servers, Rotation alle 90 Tage, minimale Scopes.
+Tokens: Agent-Läufe bekommen keine, nur der Orchestrator in der App. Tokens mit Ablaufdatum (Health-Seite warnt 14 Tage vorher), auf ein Repository beschränkt, verschlüsselt für das Windows-Konto gespeichert (DPAPI), nie in Konfigurationsdateien. Agents pushen nicht, gemergt wird von Menschen.
 Governance-Rahmen (nur für den Trainer): NIST AI RMF, ISO/IEC 42001. Beim EU AI Act zählen für Entwicklerwerkzeuge vor allem die Pflichten zur KI-Kompetenz und Transparenz der Lieferanten. Rechtlich bestätigen lassen, keine Rechtsberatung.</aside>
 </section>

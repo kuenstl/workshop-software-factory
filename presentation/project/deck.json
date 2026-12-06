@@ -90,13 +90,13 @@
   "pbt",
   "weakening",
   "ex-verify",
-  "d-scale",
-  "tcarch",
-  "cithreats",
-  "creds",
-  "parallel",
-  "techdebt",
-  "ex-scale",
+  "d-promptlab",
+  "pl-anatomy",
+  "pl-patterns",
+  "pl-failures",
+  "pl-ab",
+  "pl-inject",
+  "ex-promptlab",
   "d-review",
   "freshrev",
   "passes",
@@ -157,11 +157,11 @@
    "start": "d-plan"
   },
   "s7": {
-   "description": "Day 1, 15:45: Station 3, implementation and the overnight start",
+   "description": "Day 1, 15:45: Station 3, implementation and the first unattended runs",
    "start": "d-impl"
   },
   "s8": {
-   "description": "Day 2, 08:30: morning review of the overnight run",
+   "description": "Day 2, 08:30: morning review of yesterday's runs",
    "start": "d-morning"
   },
   "s9": {
@@ -169,8 +169,8 @@
    "start": "d-verify"
   },
   "s10": {
-   "description": "Day 2, 10:45: the overnight factory run on a developer laptop",
-   "start": "d-scale"
+   "description": "Day 2, 10:45: prompt lab, prompt versions side by side on the laptop",
+   "start": "d-promptlab"
   },
   "s11": {
    "description": "Day 2, 13:00: Station 5, review and critic",
@@ -185,7 +185,7 @@
    "start": "d-control"
   },
   "s13b": {
-   "description": "Day 2, 15:45: discussion on culture, code review, the developer role and other teams",
+   "description": "Day 2, 15:45: discussion on culture, code review, the developer role and new colleagues",
    "start": "d-discuss"
   },
   "s14": {

@@ -4,7 +4,7 @@
 <div class="flow" style="justify-content:center;gap:32px"><div class="box" style="width:420px"><p>Private data</p><p class="s">build secrets, code</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape><div class="box on" style="width:420px"><p>Untrusted content</p><p class="s">Jira text, comments</p></div><x-shape kind="arrow-right" class="arr" style="width:36px;height:20px"></x-shape><div class="box" style="width:420px"><p>External communication</p><p class="s">network egress</p></div></div><div class="greenbox" style="margin-top:72px"><p style="margin-top:0px;font-size:43px">Any agent that has all three can be tricked into leaking data. A Jira ticket is untrusted content. Design every station so that at least one leg is missing.</p></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Bedrohungsmodell „Lethal Trifecta“ (Juni 2025): Ein Agent, der (1) Zugriff auf private Daten hat, (2) nicht vertrauenswürdige Inhalte liest und (3) nach außen kommunizieren kann, lässt sich zur Exfiltration bringen.
-Ein Jira-Ticket ist nicht vertrauenswürdiger Inhalt. Ein Build-Agent hat Geheimnisse. Netzwerkzugang ist externe Kommunikation.
+Ein Jira-Ticket ist nicht vertrauenswürdiger Inhalt. Ein Agent mit Tokens hat Geheimnisse. Netzwerkzugang ist externe Kommunikation.
 Design-Regel: Jede Station bricht mindestens ein Bein. Refinement liest Tickets, hat aber keine Secrets und kein Netz. Implementierung hat Code, aber kein Netz und kein Push.
 Quelle: Simon Willison, The lethal trifecta, 16. Juni 2025.</aside>
 </section>
