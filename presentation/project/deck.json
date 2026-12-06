@@ -15,6 +15,7 @@
  "cover": "cover",
  "order": [
   "cover",
+  "myself",
   "goals",
   "agenda1",
   "agenda2",
