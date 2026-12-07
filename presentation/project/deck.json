@@ -106,6 +106,7 @@
   "passes",
   "secpass",
   "zones",
+  "hunk",
   "noise",
   "revprompts",
   "ex-review",
