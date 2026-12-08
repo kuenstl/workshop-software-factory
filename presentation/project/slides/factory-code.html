@@ -1,0 +1,13 @@
+<section id="factory-code">
+<p class="eyebrow">Framework · Factory as code</p>
+<h2>The flow is a file, not hard-wired code</h2>
+<div style="display:grid;grid-template-columns:860px 1fr;gap:72px;align-items:start"><p class="code" style="font-size:30px"><span class="c"># factory/flow.yaml</span><br><span class="k">stages:</span><br>&#160;&#160;refine:&#160;&#160;worker: refine-agent<br>&#160;&#160;plan:&#160;&#160;&#160;&#160;worker: plan-agent<br>&#160;&#160;implement: worker: impl-agent<br><span class="k">transitions:</span><br>&#160;&#160;refine → plan: ready gate green<br>&#160;&#160;verify → implement: red, max 2<br><span class="k">gates:</span><br>&#160;&#160;ready: code checks + PO</p>
+<div class="rule gr"><ul class="tight"><li>Change the flow, not the C# code</li><li>Reviewed in a PR, like code</li><li>One flow, settings per team</li></ul></div></div>
+<p class="note" style="margin-top:28px">Real example: Warp “Factory Blueprints” (Dec 2026): stages, transitions and gates in YAML.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Idee: Der Ablauf der Factory steht nicht fest verdrahtet im Orchestrator, sondern in einer Datei im Repo. Drei Bausteine: Stages (was eine Station tut und welcher Agent sie macht), Transitions (wann es weitergeht oder zurück) und Gates (wo ein Mensch oder eine Prüfung entscheidet).
+Vorteile: Ein Team kann eine Station hinzufügen oder ein Gate verschärfen, ohne C# zu ändern. Jede Änderung am Ablauf geht durch einen Pull Request und ist versioniert. Alle Teams teilen denselben Ablauf; Unterschiede stehen als Einstellungen pro Team in derselben Datei.
+Der Orchestrator liest die Datei, prüft sie gegen ein Schema und führt sie aus. Deterministische Schritte bleiben Code (siehe Folie „Code where you can“); die Datei beschreibt nur die Reihenfolge, die Worker und die Gates.
+Praxisbeispiel: Warp hat am 2. Dezember 2026 „Factory Blueprints“ vorgestellt, ein Format, um eine Software Factory als Code zu beschreiben: Stages mit einem Worker (Agent mit Modell, Werkzeugen und Umgebung), Transitions zwischen den Stages und Gates für menschliche Freigaben, in YAML, versionierbar und reviewbar. Ein „Foreman“-Agent bewegt die Arbeit durch den Ablauf. Unterschied zu uns: Bei Warp dürfen die Übergänge „semantisch“ sein, also vom Agent beurteilt werden; wir halten Übergänge und Gates bewusst deterministisch.
+Quelle: warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code (2. Dezember 2026).</aside>
+</section>
