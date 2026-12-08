@@ -1,9 +1,12 @@
 <section id="dor">
-<p class="eyebrow">Station 1 · Definition of ready for agents</p>
-<h2>A gate, checked by a fresh agent</h2>
-<div class="cols2"><div class="rule"><ul class="tight"><li>Story is small, valuable and testable</li><li>Every rule has at least one example</li><li>No open questions left</li><li>Risk tier tagged</li></ul></div><div class="rule gr"><ul class="tight"><li>Acceptance scenarios executable, and failing</li><li>Out of scope listed explicitly</li><li>For refactorings: a must-not-change list</li><li>1–2 scenarios held back as <b>hidden scenarios</b></li></ul></div></div><p class="note">Gate prompt: “Find everything a junior developer would not understand.”</p>
+<p class="eyebrow">Station 1 · Ready gate</p>
+<h2>Code checks first. Then a human decides.</h2>
+<div class="cols2" style="gap:72px"><div class="rule gr"><p class="label g">Checked by code</p><ul class="tight"><li>Spec file matches the schema</li><li>Every rule has an example</li><li>No open questions left</li><li>All scenarios parse and run <b>red</b></li><li>1–2 hidden scenarios stored</li></ul></div><div class="rule"><p class="label">Approved by PO and dev</p><ul class="tight"><li>Is this the right goal?</li><li>Are the rules correct?</li><li>Is something important missing?</li><li>Is “out of scope” OK?</li></ul></div></div>
+<p class="note">Code gives the same result every run. One check red? No approve button.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Definition of Ready für Agents als Checkliste. Erst wenn das Gate besteht, legt die Factory das Jira-Ticket an. Geprüft von einem zweiten Agent mit frischem Kontext: „Finde die Mehrdeutigkeiten, über die ein Junior-Entwickler stolpern würde.“
-Hidden Scenarios: Ein bis zwei Beispiele werden zurückgehalten und nicht in das Bundle der Umsetzung gelegt. Sie laufen erst an der Verifikation (Station 4). Das ist ein Holdout-Set wie im maschinellen Lernen.
-Für das Refactoring ist die „Spec“ die Verhaltenserhaltung: eine Liste beobachtbarer Verhaltensweisen, die mit Charakterisierungstests festgehalten werden, plus eine Liste „darf sich ändern / darf sich nicht ändern“.</aside>
+<aside>Das Ready-Gate besteht aus zwei Teilen, damit es reproduzierbar ist.
+Teil 1, Code statt Prompt: Diese Prüfungen macht der Orchestrator als normales Programm, ohne Sprachmodell. Gleiche Eingabe, gleiches Ergebnis. (1) Die Spec-Datei passt zum JSON- oder YAML-Schema der Station: Ziel, Regeln, Beispiele, Out of Scope, Risikostufe sind vorhanden. (2) Jede Regel-ID wird von mindestens einem Szenario referenziert, zum Beispiel über ein Tag wie @R2 im Gherkin. (3) Die Liste der offenen Fragen ist leer. (4) Die Gherkin-Dateien lassen sich parsen, die Step-Definitionen bauen, und alle Akzeptanztests laufen rot. Ein Test, der vor der Umsetzung schon grün ist, prüft nichts. (5) Im Holdout-Ordner liegen 1–2 Szenarien für dieses Ticket, und sie stehen nicht im Repo. (6) Bei Refactorings gibt es die Liste „darf sich nicht ändern“ und die Charakterisierungstests laufen grün.
+Teil 2, Mensch: Erst wenn alles grün ist, erscheint der Freigabe-Knopf. PO und Entwickler entscheiden nur noch, was Code nicht entscheiden kann: Ist es das richtige Ziel? Stimmen die Regeln fachlich? Fehlt etwas Wichtiges? Passt die Abgrenzung?
+Die Größe der Story prüfen wir hier bewusst nicht: Schneiden und Dimensionieren gehört in Station 2 (Planung).
+Früher stand hier ein Gate-Prompt für einen zweiten Agent. Der ist nicht reproduzierbar: Zwei Läufe geben verschiedene Antworten. Er kann optional als Hinweis dazukommen, entscheidet aber nichts.</aside>
 </section>
