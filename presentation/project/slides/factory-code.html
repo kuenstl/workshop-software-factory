@@ -1,7 +1,7 @@
 <section id="factory-code">
 <p class="eyebrow">Framework · Factory as code</p>
 <h2>The flow is a file, not hard-wired code</h2>
-<div style="display:grid;grid-template-columns:860px 1fr;gap:72px;align-items:start"><p class="code" style="font-size:30px"><span class="c"># factory/flow.yaml</span><br><span class="k">stages:</span><br>&#160;&#160;refine:&#160;&#160;worker: refine-agent<br>&#160;&#160;plan:&#160;&#160;&#160;&#160;worker: plan-agent<br>&#160;&#160;implement: worker: impl-agent<br><span class="k">transitions:</span><br>&#160;&#160;refine → plan: ready gate green<br>&#160;&#160;verify → implement: red, max 2<br><span class="k">gates:</span><br>&#160;&#160;ready: code checks + PO</p>
+<div style="display:grid;grid-template-columns:860px 1fr;gap:72px;align-items:start"><p class="code" style="font-size:30px"><span class="c"># factory/factory.yaml</span><br><span class="k">stages:</span><br>&#160;&#160;refine:&#160;&#160;worker: refine-agent<br>&#160;&#160;plan:&#160;&#160;&#160;&#160;worker: plan-agent<br>&#160;&#160;implement: worker: impl-agent<br><span class="k">transitions:</span><br>&#160;&#160;refine → plan: ready gate green<br>&#160;&#160;verify → implement: red, max 2<br><span class="k">gates:</span><br>&#160;&#160;ready: code checks + PO</p>
 <div class="rule gr"><ul class="tight"><li>Change the flow, not the C# code</li><li>Reviewed in a PR, like code</li><li>One flow, settings per team</li></ul></div></div>
 <p class="note" style="margin-top:28px">Real example: Warp “Factory Blueprints” (Dec 2026): stages, transitions and gates in YAML.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
