@@ -1,0 +1,10 @@
+<section id="cs-stripe">
+<p class="eyebrow">Case study · Stripe · Minions · 2026</p>
+<h2>From a Slack thread to a reviewed pull request, unattended</h2>
+<div class="cols2"><div class="rule"><p class="label">What they built</p><ul class="tight" style="font-size:36px"><li>Start an agent from Slack, the CLI or CI</li><li>Each run on its own dev machine, cut off from production and the internet</li><li>A human reviews every pull request</li></ul></div><div class="rule gr"><p class="label g">How it works</p><ul class="tight" style="font-size:36px"><li>Fixed steps are plain code: lint, git, push</li><li>The agent only implements and fixes the build</li><li>At most two CI rounds, then a human</li></ul></div></div><div class="tintbox" style="margin-top:28px"><p style="font-size:36px"><b>Takeaway:</b> Good for humans, good for agents: same tools, same checks.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Stripe nennt die Agents „Minions“. Ein Entwickler taggt den Slack-Bot in einem Thread, der Minion liest Thread und Links und liefert ohne Rückfrage einen Pull Request, der CI besteht. Über 1.300 gemergte PRs pro Woche ohne von Menschen geschriebenen Code, aber jeder wird von Menschen reviewt.
+„Blueprints“ mischen feste Knoten (Linter, Git, Push) mit Agent-Knoten (umsetzen, CI reparieren). Maximal zwei CI-Runden, weil weitere Runden mehr kosten als sie bringen.
+Typische Aufgaben: kleine, klar umrissene Issues wie flaky Tests, oft mehrere parallel während der On-Call-Woche.
+Quellen: stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (9. Februar 2026) und Part 2 (19. Februar 2026).</aside>
+</section>

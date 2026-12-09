@@ -1,0 +1,14 @@
+<section id="triage">
+<p class="eyebrow">Outlook · An extra station</p>
+<h2>A triage station up front</h2>
+<div style="display:grid;grid-template-columns:260px 60px 300px 60px 1fr;align-items:center;row-gap:28px"><div class="box ink" style="grid-row:1/3"><p>New item</p><p class="s">bug or idea</p></div><x-shape kind="arrow-right" class="arr" style="grid-row:1/3;margin:auto"></x-shape><div class="box on" style="grid-row:1/3"><p>Triage</p><p class="s">sorts in 1 minute</p></div><x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape><div class="box tint"><p>Simple bug → Planning</p><p class="s">skips grilling and the full spec</p></div><x-shape kind="arrow-right" class="arr" style="margin:auto"></x-shape><div class="box"><p>Everything else → Refinement</p><p class="s">grilling, spec, ready gate</p></div></div>
+<div class="rule gr" style="margin-top:48px"><p class="label g">Simple means all of these</p><p>Clear steps to reproduce · low risk zone · one area of the code · a test can show the bug</p></div>
+<p class="note" style="margin-top:20px">Warp’s Blueprints do the same: simple bugs go from triage straight to implementation.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Ausblick, nicht Teil des Hauptablaufs im Workshop: Eine Triage-Station vor dem Refinement.
+Problem: Für einen kleinen, klaren Bug ist Grilling plus volle Spec zu viel Aufwand. Die Triage sortiert jedes neue Item in etwa einer Minute.
+Einfach ist ein Item nur, wenn alle Kriterien erfüllt sind: klare Schritte zum Nachstellen, niedrige Risikozone laut risk-zones.yaml, betrifft einen Bereich des Codes, und ein Test kann den Fehler zeigen. Dann geht es direkt in die Planung, mit einem fehlschlagenden Test als Mini-Spec statt Example Mapping. Alles andere geht ins normale Refinement.
+Die Kriterien prüft weitgehend Code (Risikozone, betroffene Pfade); der Agent schlägt die Einordnung vor, im Zweifel gilt immer „Refinement“. Ein Mensch kann jede Einordnung ändern.
+Praxis: Warp beschreibt in den Factory Blueprints (Dezember 2026) genau diesen Weg: „einfache, klar definierte Bugs gehen direkt von der Triage in die Umsetzung“.
+Mit der Factory-als-Code-Datei ist das nur ein zusätzlicher Stage-Eintrag und eine Transition.</aside>
+</section>

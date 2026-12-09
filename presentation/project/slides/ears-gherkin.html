@@ -1,0 +1,16 @@
+<section id="ears-gherkin">
+<p class="eyebrow">Station 1 · EARS and Gherkin together</p>
+<h2>EARS states the rule. Gherkin shows an example.</h2>
+<div style="display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;margin-top:8px">
+<div><p class="label">EARS · the rule</p><div class="tintbox"><p style="font-size:40px"><b>When</b> the user removes the last item, the system shall delete the order.</p></div><p style="font-size:36px;margin-top:20px;color:var(--stone)">Always true. Short. Easy to review.</p></div>
+<svg width="80" height="60" viewBox="0 0 80 60" style="margin:auto"><path d="M8 22 H48 V6 L76 30 L48 54 V38 H8 Z" fill="#1F4D3A"/></svg>
+<div><p class="label g">Gherkin · an example</p><p class="code" style="font-size:34px"><span class="k">Given</span> an order with 1 item<br><span class="k">When</span> the user removes it<br><span class="k">Then</span> the order is deleted<br><span class="k">And</span> the cart is empty</p><p style="font-size:36px;margin-top:20px;color:var(--stone)">Concrete values. Becomes a test.</p></div>
+</div>
+<div class="greenbox" style="margin-top:44px;padding:28px 44px"><p style="font-size:38px">One EARS rule becomes one or more Gherkin scenarios. The agent writes the tests from the scenarios.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>EARS und Gherkin ergänzen sich, sie konkurrieren nicht.
+EARS ist die Anforderung: ein Satz, der immer gelten muss. Gut für Reviews, weil kurz und eindeutig.
+Gherkin (Given/When/Then) ist ein Beispiel für diese Regel mit konkreten Werten. Aus jedem Szenario wird ein Akzeptanztest.
+Achtung Verwechslung: Das „When“ in EARS ist das Ereignis in der Regel; das „When“ in Gherkin ist die Aktion im konkreten Beispiel.
+Typisch: eine EARS-Regel, zwei bis drei Szenarien (Normalfall, Grenzfall, Fehlerfall). Im Refinement schreibt der Agent beides, die Menschen prüfen die Regel und wählen die Beispiele.</aside>
+</section>

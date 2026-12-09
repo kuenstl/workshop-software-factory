@@ -1,7 +1,7 @@
 <section id="passes">
 <p class="eyebrow">Station 5 · Hidden assumptions, security, performance, maintainability</p>
 <h2>Four dedicated review passes</h2>
-<table style="font-size:35px"><tr><th style="width:24%">Pass</th><th>Looks for</th></tr><tr><td>Hidden assumptions</td><td>Input formats, ordering, concurrency, time zones, null values the spec does not state</td></tr><tr><td>Security</td><td>Injection, authentication and authorisation, secrets in code or logs, unsafe input, new dependencies</td></tr><tr><td>Performance</td><td>Queries in loops, missing indexes, large allocations, blocking calls, hot paths</td></tr><tr><td>Maintainability</td><td>Naming, duplication, fit with conventions, readability, misleading comments</td></tr></table><p class="note">Each pass posts per-hunk comments with severity and confidence, filtered by a threshold.</p>
+<table><tr><th style="width:34%">Pass</th><th>Looks for</th></tr><tr><td>Hidden assumptions</td><td>Formats, order, time zones, null values</td></tr><tr><td>Security</td><td>Injection, auth, secrets, unsafe input</td></tr><tr><td>Performance</td><td>Queries in loops, blocking calls</td></tr><tr><td>Maintainability</td><td>Names, duplication, team conventions</td></tr></table><p class="note">Each finding has a severity and a confidence. Weak ones are filtered out.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Vier getrennte Durchgänge mit frischem Kontext. Versteckte Annahmen sind die Fragen, die ein menschlicher Reviewer entscheiden sollte.
 Jeder Durchgang liefert Kommentare pro Hunk mit Schweregrad und Konfidenz. Vor dem Posten nach Bitbucket wird gefiltert.</aside>

@@ -129,3 +129,15 @@ section.handson { background: var(--tint); }
 .map .box p { font-size: 30px; }
 table.agenda td, table.agenda th { padding-top: 9px; padding-bottom: 9px; }
 ul > li { margin-bottom: 18px; } ul.tight > li { margin-bottom: 12px; }
+
+/* ---- Readability pass: darker body text, visible bullets, ruled tables ---- */
+.label { font-size: 32px; }
+.rule p, .rule ul, .rule ol { color: var(--ink); }
+ul > li { position: relative; padding-left: 40px; }
+ul > li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 14px; height: 14px; background: var(--green); }
+.greenbox ul > li::before, section.divider ul > li::before { background: var(--mist); }
+table { font-size: 38px; border-collapse: collapse; line-height: 1.3; }
+th { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); padding: 0 32px 14px 0; border-bottom: 3px solid var(--ink); vertical-align: bottom; }
+td { padding: 14px 32px 14px 0; border-bottom: 2px solid var(--ash); vertical-align: top; }
+td:first-child { font-weight: 600; }
+table.dense td { padding-top: 10px; padding-bottom: 10px; }
