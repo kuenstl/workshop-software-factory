@@ -1,0 +1,14 @@
+<section id="task-anatomy">
+<p class="eyebrow">Station 2 · One task in the plan</p>
+<h2>Each task names its scenario and its unit tests</h2>
+<div style="display:grid;grid-template-columns:1000px 1fr;gap:64px">
+<p class="code" style="font-size:29px;line-height:1.45;margin:0"><span class="k">### Task 3:</span> Delete order when last item is removed<br><span class="k">Covers:</span> @REQ-042 “Remove the last item”<br><span class="k">Files:</span> src/Orders/Order.cs<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;tests/Orders.Tests/OrderTests.cs<br><span class="k">1.</span> Write failing test RemoveLastItem_DeletesOrder<br><span class="k">2.</span> dotnet test → red<br><span class="k">3.</span> Minimal code in Order.RemoveItem<br><span class="k">4.</span> dotnet test → green<br><span class="k">5.</span> Commit “REQ-042: delete empty order”</p>
+<div><div class="rule gr"><p class="label g">Rules for the plan</p><ul class="tight" style="font-size:33px"><li>Every scenario → at least one task</li><li>Every task → its own unit tests, red first</li><li>Split only where a reviewer could reject one task and accept the next</li></ul></div></div>
+</div>
+<div class="tintbox" style="margin-top:36px"><p style="font-size:34px"><b>Unit tests</b> prove each task. The <b>scenario</b> turns green when its last task is done.</p></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Aufbau einer Aufgabe im Plan, angelehnt an den Superpowers-Skill „writing-plans“ (obra/superpowers auf GitHub): exakte Dateipfade (anlegen, ändern, testen), dann Schritte mit prüfbarem Ergebnis: fehlschlagenden Test schreiben, laufen lassen und rot sehen, minimalen Code schreiben, grün sehen, committen.
+Was wir ergänzen: Jede Aufgabe nennt das Gherkin-Szenario (über die Requirement-ID), das sie abdeckt. So wird aus BDD eine Kette: Szenario → Aufgaben → Unit Tests pro Aufgabe. Das Akzeptanzszenario selbst wird grün, wenn die letzte Aufgabe dazu fertig ist. Der Plan-Review prüft genau das: jedes Szenario hat mindestens eine Aufgabe, jede Aufgabe hat eigene Unit Tests.
+Superpowers-Regel zum Schneiden: Eine Aufgabe ist die kleinste Einheit mit eigenem Testzyklus, die ein eigenes Review wert ist. Aufteilen nur dort, wo ein Reviewer eine Aufgabe ablehnen und die nächste annehmen könnte. Setup, Konfiguration und Doku gehören in die Aufgabe, die sie braucht.
+Umsetzung in Superpowers („subagent-driven-development“): pro Aufgabe ein frischer Sub-Agent, danach ein Reviewer mit zwei Urteilen, Spec-Treue und Code-Qualität, bei Befunden eine begrenzte Fix-Schleife. Das passt zu unserer Station 3 mit frischem Kontext pro Iteration.</aside>
+</section>
