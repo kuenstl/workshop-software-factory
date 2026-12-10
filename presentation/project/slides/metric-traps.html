@@ -1,0 +1,11 @@
+<section id="metric-traps">
+<p class="eyebrow">Control room · When numbers go wrong (1/2)</p>
+<h2>Every number you reward gets gamed</h2>
+<table style="margin-top:16px"><tr><th style="width:30%">Rule</th><th style="width:35%">In the factory</th><th>Countermeasure</th></tr>
+<tr><td>Goodhart’s law<br><span style="font-weight:400;color:#575C58">A target stops being a good measure</span></td><td>Target “runs without help”: agents weaken tests</td><td>Pair it: unattended share plus reverts and escaped bugs</td></tr>
+<tr><td>Cobra effect<br><span style="font-weight:400;color:#575C58">The reward creates the problem</span></td><td>Reward closed tickets: tickets get split into tiny ones</td><td>Count outcomes, not activity: lead time per feature</td></tr></table>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Vier bekannte Regeln, warum Kennzahlen kippen, jeweils mit einem Factory-Beispiel und einer Gegenmaßnahme.
+Goodhart’s Law (Charles Goodhart, 1975; bekannte Formulierung von Marilyn Strathern, 1997): „Wenn ein Maß zum Ziel wird, hört es auf, ein gutes Maß zu sein.“ Beispiel: Wenn der Anteil unbeaufsichtigter Läufe das Ziel ist, lohnt es sich für Agents und Menschen, Tests abzuschwächen oder Gates zu lockern. Gegenmaßnahme: jede Geschwindigkeitszahl mit einer Qualitätszahl paaren (Reverts, Fehler nach dem Merge, Change Failure Rate).
+Cobra-Effekt (Anekdote aus Delhi zur Kolonialzeit: Prämie für tote Kobras, Leute züchteten Kobras; als die Prämie fiel, wurden die Zuchttiere freigelassen): Die Belohnung erzeugt mehr vom Problem. Beispiel: Prämie oder Lob für geschlossene Tickets führt dazu, dass Tickets künstlich zerteilt werden. Gegenmaßnahme: Ergebnisse messen (Durchlaufzeit pro Feature, Nutzen), nicht Aktivität.</aside>
+</section>
