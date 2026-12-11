@@ -1,16 +1,16 @@
 <section id="truthorder">
 <p class="eyebrow">Station 1 · Spec-anchored in practice</p>
-<h2>The source-of-truth order</h2>
-<div style="display:grid;grid-template-columns:1fr 720px;gap:72px">
-<div class="rule"><p class="label">Which document wins, in order</p>
-<ol class="tight" style="font-size:37px"><li>Requirements: what and why</li><li>Gherkin scenarios: observable behaviour</li><li>Architecture docs (arc42): structure and constraints</li><li>ADRs: why significant decisions were made</li><li>Automated tests: enforce behaviour</li><li>Source code: implements only what 1–5 support</li></ol></div>
+<h2>If two documents disagree, the higher one wins</h2>
+<div style="display:grid;grid-template-columns:1fr 620px;gap:64px">
+<div><div style="display:grid;grid-template-columns:60px 330px 1fr;align-items:center;padding:11px 0;border-bottom:2px solid var(--ash)"><p style="font-family:var(--display);font-weight:700;font-size:36px;color:var(--green)">1</p><p style="font-family:var(--display);font-weight:700;font-size:34px">Requirements</p><p style="font-size:34px">EARS rules: what and why</p></div><div style="display:grid;grid-template-columns:60px 330px 1fr;align-items:center;padding:11px 0;border-bottom:2px solid var(--ash)"><p style="font-family:var(--display);font-weight:700;font-size:36px;color:var(--green)">2</p><p style="font-family:var(--display);font-weight:700;font-size:34px">Scenarios</p><p style="font-size:34px">Gherkin examples of the rules</p></div><div style="display:grid;grid-template-columns:60px 330px 1fr;align-items:center;padding:11px 0;border-bottom:2px solid var(--ash)"><p style="font-family:var(--display);font-weight:700;font-size:36px;color:var(--green)">3</p><p style="font-family:var(--display);font-weight:700;font-size:34px">Architecture</p><p style="font-size:34px">arc42 docs, ADRs</p></div><div style="display:grid;grid-template-columns:60px 330px 1fr;align-items:center;padding:11px 0;border-bottom:2px solid var(--ash)"><p style="font-family:var(--display);font-weight:700;font-size:36px;color:var(--green)">4</p><p style="font-family:var(--display);font-weight:700;font-size:34px">Tests</p><p style="font-size:34px">check the rules automatically</p></div><div style="display:grid;grid-template-columns:60px 330px 1fr;align-items:center;padding:11px 0;border-bottom:2px solid var(--ash)"><p style="font-family:var(--display);font-weight:700;font-size:36px;color:var(--green)">5</p><p style="font-family:var(--display);font-weight:700;font-size:34px">Code</p><p style="font-size:34px">does only what is above</p></div></div>
 <div>
-<div class="greenbox"><p class="m" style="font-family:var(--display);font-weight:600;font-size:36px;letter-spacing:0.14em;text-transform:uppercase">The first line of AGENTS.md</p><p style="margin-top:16px;font-size:40px">“The repository is the source of truth. Do not invent behaviour that is not in the requirements.”</p></div>
+<div class="greenbox"><p style="font-size:38px">“Do not invent behaviour that is not in the requirements.”</p><p class="m" style="margin-top:14px;font-size:30px;color:var(--mist)">First line of AGENTS.md</p></div>
 <p style="margin-top:28px"><b>No requirement ID, no change.</b></p>
 </div>
 </div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Praxisbeispiel Zweitstift, mein eigenes Produkt, in dem Agents den Großteil des Codes schreiben.
+<aside>Lesart: Wenn sich Dokumente widersprechen, gewinnt das höhere. Ein Agent darf also nicht aus dem Code ableiten, was richtig ist, sondern aus den Anforderungen. Anforderungen schreiben wir als EARS-Regeln, Beispiele als Gherkin-Szenarien (siehe die nächsten Folien). User Story Mapping liegt davor: Es zerlegt ein großes Feature in Tickets; innerhalb eines Tickets stehen dann EARS-Regeln und Gherkin-Beispiele.
+Praxisbeispiel Zweitstift, mein eigenes Produkt, in dem Agents den Großteil des Codes schreiben.
 Die Reihenfolge der Wahrheit ist explizit: Anforderungen schlagen Szenarien schlagen Architektur und so weiter bis zum Code. Der Agent liest vor jeder Änderung in genau dieser Reihenfolge.
 Wichtigster Satz: Das Repository ist die Wahrheit, nicht die Trainingsdaten, nicht der Chat-Verlauf.
 Regel: keine Requirement-ID, keine Verhaltensänderung.</aside>
