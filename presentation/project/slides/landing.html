@@ -1,0 +1,16 @@
+<section id="landing">
+<p class="eyebrow">Station 3 · Landing the runs</p>
+<h2>Each run lands on today’s main, one at a time</h2>
+<div class="cols2"><div class="rule gr"><p class="label g">Before the PR: the agent</p><ul class="tight" style="font-size:34px"><li>Branch from the latest main when the run starts</li><li>Rebase, then run all gates again before pushing</li><li>Rebase fails twice? Stop as blocked</li><li>Small PRs: conflict risk grows with diff size</li></ul></div><div class="rule"><p class="label">At merge: the factory</p><ul class="tight" style="font-size:34px"><li>Merge queue tests PR + main + PRs ahead</li><li>Merge in the order the run schedule gives</li><li>Contract merged? Running runs get a note</li><li>Merged PR wakes the next run in its lane</li></ul></div></div>
+<p class="note">No human resolves conflicts for an agent. A conflict sends the run back.</p>
+<p class="note src" style="margin-top:0;padding-top:12px">Bitbucket merge queues: Data Center and Cloud (GA June 2026) · STALE benchmark, Sep 2026</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Was die Implementierungsschleife tun kann, damit Konflikte gar nicht erst beim Menschen landen.
+Branch vom aktuellen main beim Start des Laufs, nicht vom Stand, als der Plan geschrieben wurde. Je länger ein Lauf dauert und je größer sein Diff, desto wahrscheinlicher der Konflikt (AgenticFlict: Konfliktrate steigt mit der Diff-Größe).
+Vor dem Push: Der Agent holt main, rebast und lässt alle Gates erneut laufen (Build, Tests, Szenarien). Konflikte löst der Agent selbst; das war auch bei Anthropic und Cursor so: Ein eigener Integrator-Agent wurde bei Cursor wieder abgeschafft, weil er mehr Engpass als Hilfe war. Früher Hinweis während des Laufs: git merge-tree --write-tree origin/main HEAD zeigt Konflikte, ohne etwas zu verändern; als Hook nach Dateiänderungen möglich.
+Budget wie bei den Stoppsignalen: höchstens zwei Rebase-Versuche, dann Status blocked mit Beleg, und ein Mensch entscheidet. Das passt zu Stripe: höchstens zwei CI-Runden, dann übernimmt ein Mensch.
+Merge Queue: Bitbucket hat sie in Data Center (siehe Doku „Manage pull requests with merge queues“, ab Version 10.x) und in Bitbucket Cloud (allgemein verfügbar seit 30. Juni 2026, nutzt Pipelines). Die Queue baut einen Merge-Commit aus PR, aktuellem Ziel-Branch und den PRs davor und merged nur, wenn die Pflicht-Builds darauf grün sind. Das fängt auch semantische Konflikte, die textuell sauber mergen, wenn die Tests sie abdecken. GitHub nutzt das für etwa 2.500 PRs im Monat im eigenen Monorepo. Achtung: Bei vielen Agent-PRs wird die Queue selbst zum Engpass; flaky Tests blockieren alles dahinter (tianpan.co, Juli 2026).
+Nach einem Vertrags-Merge: laufende Läufe bekommen eine kurze Notiz über die geänderte Schnittstelle. STALE (Xia, Wu, Park, September 2026): Eine solche Nachricht senkt die Störung zwischen parallelen Patches um 82 bis 98 %.
+Der gemergte PR startet den nächsten Lauf in derselben Spur des Laufplans; der startet dann auf dem neuen main.
+Für die Übung: im Worker-Prompt den Rebase-Schritt und das Rebase-Budget ergänzen.</aside>
+</section>

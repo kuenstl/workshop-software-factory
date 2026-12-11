@@ -1,0 +1,18 @@
+<section id="conflicts-why">
+<p class="eyebrow">Station 2 · Why agent PRs collide</p>
+<h2>Merge conflicts start in the plan</h2>
+<div class="cols3" style="margin-top:8px">
+<div class="rule gr"><p class="big" style="font-size:104px;color:var(--green)">28%</p><p style="font-size:36px;color:var(--ink);margin-top:20px">of 107,000 agent PRs on GitHub conflict with their target branch</p></div>
+<div class="rule gr"><p class="big" style="font-size:104px;color:var(--green)">10→30%</p><p style="font-size:36px;color:var(--ink);margin-top:20px">conflict rate from a 2-line to a 25-line change</p></div>
+<div class="rule gr"><p class="big" style="font-size:104px;color:var(--green)">62→16%</p><p style="font-size:36px;color:var(--ink);margin-top:20px">tasks solved: one agent doing two related tasks, or two agents in parallel</p></div>
+</div>
+<div class="tintbox" style="margin-top:40px"><p style="font-size:34px">Textual conflicts are the visible cost. Changes that <b>pass alone and fail together</b> are the expensive one.</p></div>
+<p class="note src">AgenticFlict, AIware 2026 · ParallACT benchmark, UT Austin, Oct 2026</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Warum das Thema in die Planung gehört: Konflikte entstehen, wenn zwei Läufe dieselben Dateien oder denselben Vertrag anfassen. Das ist eine Entscheidung im Plan, nicht ein Pech beim Mergen.
+28 %: AgenticFlict (Ogenrwot und Businge, UNLV, AIware 2026, arXiv 2604.03551): 142.652 Agent-PRs aus 59.412 Repos, 107.026 per Merge-Simulation nachgespielt, 27,7 % mit Konflikt. Bei Copilot 15 %, bei Codex 32 %. Konfliktrate steigt mit der Diff-Größe: etwa 10 % bei 2 geänderten Zeilen, fast 30 % bei 25 Zeilen, 32 bis 33 % bei mittleren PRs (46 bis 185 Zeilen).
+Eine zweite Studie (Xu, Subramanian, Karthik, arXiv 2607.04697, Juli 2026, 33.596 Agent-PRs): Bei gleichzeitig offenen PR-Paaren desselben Agents 19,8 % Konflikte, bei Paaren verschiedener Agents 41,7 %. 84 % der Konflikte in Quellcode, nur 4 % in Lockfiles und Manifesten.
+62 auf 16 %: ParallACT (Mediratta et al., UT Austin, arXiv 2611.00314, Oktober 2026). Zwei Aufgaben, die sich berühren. Ein Agent mit beiden Aufgaben löst 62 %, zwei parallele Agents (Claude Opus 4.8) nur 16 %. 58 % der parallelen Fehlschläge sind Integrationsfehler: jede Hälfte besteht ihre Tests, die Kombination nicht. Eine einfache Übergabe nacheinander holt den Großteil zurück (54 %). Nachrichten zwischen den Agents helfen wenig.
+Dazu passt STALE (Xia, Wu, Park, arXiv 2609.25396, September 2026): Bei konstruierten Aufgaben in Django brechen blind gemergte Patches in 97 % der Läufe, ohne textuellen Konflikt. Eine Nachricht über die abgeschlossene Schnittstellenänderung rettet 82 %.
+Überleitung: Die nächsten beiden Folien zeigen, wie der Plan entscheidet, was parallel laufen darf.</aside>
+</section>
