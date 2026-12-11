@@ -50,6 +50,7 @@
   "sdk",
   "template",
   "factory-code",
+  "runtypes",
   "ex-setup",
   "d-refine",
   "garbage",

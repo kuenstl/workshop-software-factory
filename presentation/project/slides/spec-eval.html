@@ -8,5 +8,6 @@
 Ablauf: Wir haben einen festen Satz von 5 Beispiel-Ideen aus dem echten Backlog. Jede Prompt-Version (v1, v2) erzeugt daraus Specs. Ein Review-Agent mit frischem Kontext bewertet jede Spec nach einer festen Rubrik und gibt pro Punkt eine Note und eine Begründung. Die Summe ist der Score der Prompt-Version.
 Rubrik, Beispiel: Jede Anforderung folgt einem EARS-Muster. Jede Regel hat mindestens ein Gherkin-Szenario, auch für Fehlerfälle. Keine vagen Wörter wie „schnell“, „einfach“, „normalerweise“. Abgrenzung vorhanden. Jedes Szenario ist ohne Rückfrage testbar.
 Fairness: Was Code prüfen kann, prüft Code, nicht das LLM: Schema, EARS-Schlüsselwörter, Verknüpfung Regel zu Szenario, Liste verbotener Wörter. Der Review-Agent bewertet nur, was Urteil braucht (ist das Szenario wirklich testbar, passt es zur Regel?). LLM-Bewertungen streuen, deshalb jede Version zweimal laufen lassen und denselben Bewerter-Prompt verwenden.
-Ergebnis: Die bessere Version wird in Git eingecheckt; der Score steht im Run-Trace. Das ist dieselbe Methode wie im Prompt Lab an Tag 2, nur für Station 1.</aside>
+Ergebnis: Die bessere Version wird in Git eingecheckt; der Score steht im Run-Trace. Das ist dieselbe Methode wie im Prompt Lab an Tag 2, nur für Station 1.
+In unserer Factory nicht eingebaut: Die Bewertung der Specs machen die Teams in der Übung von Hand mit der Rubrik. Prompt-Versionen der Implementierung vergleicht die Factory dagegen automatisch (A/B auf der Metrics-Seite).</aside>
 </section>

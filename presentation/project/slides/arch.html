@@ -5,5 +5,6 @@
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Architektur: Die Desktop-App (Tauri-Fenster um die Web-UI) zeigt pro Idee (später pro Jira-Ticket) Refinement-Chat, Plan, Laufstatus jeder Station, Diff mit Risikomarkern und Handover. Menschen genehmigen hier an den Gates.
 Der Orchestrator ist ein kleiner .NET-Dienst, den die App beim Start im Hintergrund mitstartet und beim Schließen beendet; er ist nur für die App selbst erreichbar. Kein Browser, kein Server, keine Build-Agents. Er hält als einziger die Zugangsdaten zu Jira und Bitbucket, legt nach der Freigabe das Jira-Ticket an, baut das Context Bundle und startet Läufe.
-Agents bekommen nie Jira- oder Bitbucket-Tokens. Das begrenzt den Schaden einer Prompt Injection.</aside>
+Agents bekommen nie Jira- oder Bitbucket-Tokens. Das begrenzt den Schaden einer Prompt Injection.
+Weitere Varianten unserer Factory (nicht Teil des Workshop-Setups): Betrieb auf einem Windows Server mit Anmeldung über eine AD-Gruppe statt auf dem Laptop (REQ-018); GitHub statt Bitbucket (REQ-032); der Agent kann statt auf dem Laptop auch als Build auf TeamCity oder GitHub Actions laufen, dann bekommt der Build nur das Copilot-Token, nie die Jira- oder Bitbucket-Tokens (REQ-014, REQ-033). Grundsatz bleibt: Nur der Orchestrator schreibt nach außen.</aside>
 </section>

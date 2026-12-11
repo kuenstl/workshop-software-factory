@@ -6,5 +6,6 @@
 <aside>Frische Session pro Iteration: liest Spec, Plan, Fortschrittsdatei, macht genau eine Aufgabe und endet. Zustand in Dateien und Git.
 Die einfachste Form ist eine Endlosschleife, die dieselbe Prompt-Datei immer wieder an einen Agent gibt (der „Ralph-Loop“, Geoffrey Huntley 2025). Brutal einfach, und sie zeigt, warum die Fortschrittsdatei zählt.
 Ein bekanntes Harness für lange Läufe trennt einen Initialisierungs-Agent (legt Init-Skript, Fortschrittsdatei, JSON-Feature-Liste und den ersten Commit an) vom Coding-Agent (liest Fortschritt und Git-Log, wählt ein Feature, setzt um, testet End-to-End, committet, aktualisiert den Fortschritt).
-Quelle: Anthropic, Effective harnesses for long-running agents (November 2025).</aside>
+Quelle: Anthropic, Effective harnesses for long-running agents (November 2025).
+Stand unserer Factory heute (REQ-014): Ein Lauf ist eine Agent-Session für das ganze Ticket, mit dem freigegebenen Plan als plan.md im Bundle. Danach prüft Code: Patch Guard, Tests auf einem sauberen Checkout, alle Szenarien. Ergebnis ist ein Commit auf dem Branch factory/<ticket>-<lauf>. Die Schleife pro Aufgabe mit Fortschrittsdatei und Verifier ist in Arbeit; bis dahin bauen die Teams sie in der Übung im Prompt nach.</aside>
 </section>

@@ -9,5 +9,6 @@ Systemprompt kann ersetzt, ergänzt oder transformiert werden. Eigene Tools, Age
 Stolperfalle: Laut Fachpresse sind standardmäßig alle eingebauten CLI-Tools aktiv (Dateisystem, Git, Webzugriffe). Die Allowlist muss explizit sein.
 Quellen: GitHub Changelog (Jänner und April 2026); InfoQ zum Copilot SDK.
 Von der Folie verschoben (Stolperfalle): Die eingebauten Tools der CLI sind standardmäßig aktiv (Dateisystem, Git, Web-Requests). Deshalb die Allowlist immer selbst schreiben und vor jedem Upgrade die Defaults und die Abrechnung prüfen.
-Grafik: Unsere App spricht über das SDK per JSON-RPC mit der Copilot CLI im Server-Modus. Die CLI ruft das Modell und führt Tools aus, aber nur die aus unserer Allowlist; eigene Tools ruft die CLI über das SDK in unserem Code auf.</aside>
+Grafik: Unsere App spricht über das SDK per JSON-RPC mit der Copilot CLI im Server-Modus. Die CLI ruft das Modell und führt Tools aus, aber nur die aus unserer Allowlist; eigene Tools ruft die CLI über das SDK in unserem Code auf.
+In unserer Factory: Der CopilotSdkExecutor setzt die Allowlist über die Berechtigungs-Callbacks des SDK durch (keine Netz-Tools, kein git push). Als zweite Laufzeit gibt es Claude über die Anthropic Messages API mit denselben fünf Werkzeugen (Datei lesen, Ordner listen, Datei schreiben, Text ersetzen, Befehl ausführen). Jeder Lauf nennt seinen Executor; das Modell kann pro Laufart gesetzt werden.</aside>
 </section>

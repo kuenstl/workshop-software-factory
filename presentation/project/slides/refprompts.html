@@ -1,7 +1,8 @@
 <section id="refprompts">
 <p class="eyebrow">Station 1 · Refinement prompts</p>
-<h2>One prompt per job</h2>
-<table style="font-size:36px"><tr><th style="width:30%">Prompt</th><th>Job</th></tr><tr><td>find-gaps</td><td>Find gaps and ask questions</td></tr><tr><td>write-scenarios</td><td>Write Given/When/Then scenarios, including error cases</td></tr><tr><td>pick-hidden</td><td>Propose 1–2 scenarios to hold back</td></tr><tr><td>write-ticket</td><td>Turn the approved spec into a Jira ticket</td></tr></table>
+<h2>One prompt, one template, code for the rest</h2>
+<table style="font-size:36px"><tr><th style="width:38%">File or step</th><th>Job</th></tr><tr><td>refinement/system.md</td><td>Grill in rounds, propose each step’s answer</td></tr><tr><td>refinement/spec-template.md</td><td>The shape of the spec</td></tr><tr><td>Code: scenarios</td><td>One .feature per rule from the examples</td></tr><tr><td>Code: Jira</td><td>Spec comment and one sub-task per rule</td></tr></table>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Ein Prompt pro Aufgabe statt eines Mega-Prompts. Die Startversionen dieser Prompts liegen im Branch. In der Übung verbessern die Teams sie anhand der Fehler, die der Agent macht, und vergleichen sie danach. Die Ready-Prüfung ist kein Prompt mehr, sondern Code im Orchestrator (siehe Ready-Gate).</aside>
+<aside>So ist es in unserer Factory: Der Agent hat einen Prompt (factory/refinement/system.md), der die vier Schritte führt (Idee, Nutzen, Regeln, Beispiele) und vor jedem Vorschlag in Runden grillt. Die Form der Spec steht in spec-template.md. Alles mit genau einer richtigen Antwort macht Code: die Szenarien aus den Beispielen erzeugen, die Ready-Prüfung, das Schreiben nach Jira.
+In der Übung verbessern die Teams den Prompt anhand der Fehler, die der Agent macht. Wer ihn aufteilen will (zum Beispiel find-gaps, write-examples), kann das tun; dann pro Prompt eine Aufgabe, nicht ein Mega-Prompt.</aside>
 </section>
