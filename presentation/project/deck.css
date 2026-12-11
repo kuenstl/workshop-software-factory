@@ -5,7 +5,7 @@
 :root {
   --paper: #FFFFFF;
   --ink: #141414;
-  --stone: #575C58;
+  --stone: #464B47; /* darker than the site's #575C58: grey text must survive a projector */
   --green: #1F4D3A;
   --green-deep: #163A2B;
   --tint: #E9EFEB;
@@ -141,3 +141,14 @@ th { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spac
 td { padding: 14px 32px 14px 0; border-bottom: 2px solid var(--ash); vertical-align: top; }
 td:first-child { font-weight: 600; }
 table.dense td { padding-top: 10px; padding-bottom: 10px; }
+
+/* ---- Projector pass: grey only for sources, pale fills get an outline,
+   black boxes get a double frame so they never read as dark green ---- */
+.note { font-size: 36px; color: var(--ink); }
+.note.src, .src { font-size: 30px; color: var(--stone); }
+.box .s { font-size: 32px; }
+.box.tint { border-color: var(--green); }
+.tintbox { outline: 2px solid var(--green); outline-offset: -2px; }
+tr.hl { background: var(--mist); }
+.code { border-left: 8px solid var(--green); }
+.box.ink { outline: 3px solid var(--ink); outline-offset: 5px; }
