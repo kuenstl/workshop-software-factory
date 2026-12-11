@@ -6,5 +6,6 @@
 <aside>Stoppsignale: alle Aufgaben verifiziert, eine Aufgabe dreimal gescheitert, zwei Iterationen ohne Fortschritt, oder der Agent meldet einen Blocker. Eine gestoppte Schleife schreibt auf, warum sie gestoppt hat.
 Budgets: maximale Iterationen, Laufzeit, Token- oder Kostendecke. Schutz gegen Endlosschleifen, wenn niemand zusieht.
 Aus der Praxis: Ein großer Zahlungsdienstleister gibt dem Agent höchstens zwei CI-Runden, dann übernimmt ein Mensch (Stripe Minions, Februar 2026). Ein SDK-Team ordnet jedes Laufende einer Klasse zu: success, flawed (Prompt oder Kontext verbessern), blocked (Umgebung reparieren), manual (bewusst menschlich) (Vercel, August 2026).
-Vor dem Wrap-up prüft der Trainer: Hat jeder Lauf ein Budget? Kann kein Lauf auf main pushen?</aside>
+Vor dem Wrap-up prüft der Trainer: Hat jeder Lauf ein Budget? Kann kein Lauf auf main pushen?
+Stand unserer Factory: Ein Lauf stoppt bei Zeitüberschreitung (TimedOut), Token-Budget (BudgetExceeded) oder wenn der Agent ohne Änderung offene Fragen meldet (Blocked). Budgets stehen in budgets.yaml und pro Laufart in run-types.yaml. Gepusht wird nur vom Orchestrator, nie auf main. Maximale Iterationen und „dreimal gescheitert“ kommen mit der Schleife pro Aufgabe.</aside>
 </section>

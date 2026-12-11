@@ -1,10 +1,11 @@
 <section id="planautonomy">
 <p class="eyebrow">Station 2 · Autonomy level, effort and risk</p>
 <h2>The more exact the plan, the more autonomy</h2>
-<div class="cols2"><div class="rule"><p class="label">Plan detail</p><table><tr><td>Sketch</td><td>Level 3</td></tr><tr><td>Files and tests per step</td><td>Level 4</td></tr><tr><td>Feature list a verifier can check</td><td>Long runs</td></tr></table></div><div class="rule gr"><p class="label g">Tags per task</p><ul class="tight"><li>Size: S, M or L</li><li>Risk: from the risk-zone file</li><li>High risk: one level less autonomy</li></ul></div></div>
+<div class="cols2"><div class="rule"><p class="label">Plan detail</p><table><tr><td>No plan needed</td><td>report</td></tr><tr><td>Sketch, every diff reviewed</td><td>branch</td></tr><tr><td>Files and a check per task</td><td>pull-request</td></tr></table></div><div class="rule gr"><p class="label g">Tags per task</p><ul class="tight"><li>Size: S, M or L</li><li>Risk: from the risk-zone file</li><li>High risk: one level less autonomy</li></ul></div></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Je genauer der Plan (Dateinamen, Signaturen, Testfälle pro Schritt), desto höher die Autonomiestufe, auf der er sicher läuft. Ein vager Plan heißt Stufe 3 (jeder Diff wird reviewt), ein exakter Plan erlaubt unbeaufsichtigte Läufe auf Stufe 4.
 Ein bekanntes Beispiel für lange Läufe arbeitet mit einer Feature-Liste von über 200 Pass/Fail-Einträgen, die ein Verifier einzeln prüfen kann.
 Jede Aufgabe bekommt Aufwand (S, M, L) und Risiko (zum Beispiel Datenmigration, Security, öffentliche API). Hohes Risiko senkt automatisch eine Autonomiestufe.
+So heißen die Stufen in unserer Factory (REQ-024, run-types.yaml): report (der Agent ändert keinen Code, nur ein Bericht, kein Plan nötig), branch (geprüfter Branch, kein Pull Request), pull-request (Branch, Pull Request, Jira-Kommentar und KI-Review). Auto-Merge gibt es nicht. Die Stufe gilt pro Laufart; „hohes Risiko senkt eine Stufe“ ist noch Handarbeit: Das Team wählt für riskante Tickets eine Laufart mit niedrigerer Stufe.
 Quelle: Anthropic, Effective harnesses for long-running agents (November 2025).</aside>
 </section>
