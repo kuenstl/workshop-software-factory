@@ -1,0 +1,12 @@
+<section id="pbt-refactor">
+<p class="eyebrow">Station 4 · Properties for a refactoring</p>
+<h2>The best property: new code equals old code</h2>
+<div style="display:grid;grid-template-columns:620px 1fr;gap:64px"><div style="display:flex;flex-direction:column;gap:28px"><div class="rule gr"><p class="label g">Same as legacy</p><p>new(x) = old(x) for any x</p></div><div class="rule"><p class="label">Round trip</p><p>import(export(x)) = x</p></div><div class="rule"><p class="label">Invariant</p><p>Nothing lost, totals kept</p></div></div><div><p class="code" style="font-size:30px"><span class="c">// FsCheck: 1,000 random inputs</span><br>[Property(MaxTest = 1000)]<br><span class="k">public bool</span> Schedule_SameAsLegacy(<br>&#160;&#160;DayOfWeek day, byte hour)<br>&#160;&#160;=&gt; <span class="k">new</span> Schedule().Target(day, hour)<br>&#160;&#160;== LegacySchedule.Target(day, hour);</p><p class="small" style="margin-top:24px">Keep the old class in the test project until the merge.</p></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Drei Arten von Properties, nach Nutzen fürs Refactoring geordnet.
+(1) Gleich wie Legacy (differentielles Testen): Die alte Implementierung ist das Orakel. Man muss die fachliche Regel nicht kennen, nur sagen: Für jede Eingabe gibt die neue Version dasselbe zurück wie die alte. Genau so hat die Studie mit Differential Fuzzing die Verhaltensänderungen gefunden, die die Testsuiten übersehen haben. Ideal für Agents: einfach zu schreiben, schwer zu umgehen.
+(2) Round Trip: Exportieren und wieder importieren ergibt dieselben Daten. Gut für Formate, Parser, Mapper.
+(3) Invarianten: Es geht nichts verloren, Summen bleiben gleich, Reihenfolge bleibt erhalten. Gut für Collections und Geldbeträge.
+Praxis: Die alte Klasse wird vor dem Refactoring als LegacyX ins Testprojekt kopiert und nach dem Merge gelöscht. Wichtig sind die Generatoren: Sie müssen die echten Eingaben abdecken (z. B. Feiertage, Zeitumstellung), sonst testet man 1.000 Mal den Normalfall. Der Agent schlägt Generatoren vor, der Mensch prüft die Grenzen.
+Das Beispiel passt zum Refactoring ACME-105 (Heizplan) aus dem Demo-Repository; Klassen- und Methodennamen sind illustrativ.</aside>
+</section>

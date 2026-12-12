@@ -1,0 +1,10 @@
+<section id="mutation-agent">
+<p class="eyebrow">Station 4 · Mutation testing with an agent</p>
+<h2>Surviving mutants are the agent’s to-do list</h2>
+<div class="cols2"><div class="rule gr"><ol class="tight"><li>Stryker lists the survivors on the touched lines</li><li>The agent writes one test per survivor</li><li>Each test fails on the mutant and passes on the code</li><li>A human rejects mutants that change nothing, and tests that pin a bug</li></ol></div><div class="rule"><p class="label">Nine adversarial rounds</p><div style="display:flex;gap:56px;margin-top:16px"><div><p class="big" style="font-size:96px;line-height:1">35→68%</p><p class="small" style="margin-top:12px">bugs found</p></div><div><p class="big ink" style="font-size:96px;line-height:1">88→95%</p><p class="small" style="margin-top:12px">line coverage</p></div></div><p style="margin-top:28px">Coverage barely moves. Bug finding doubles.</p></div></div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Die Schleife ist einfach und lässt sich unbeaufsichtigt fahren: Stryker.NET erzeugt einen JSON-Report mit den überlebenden Mutanten. Der Agent bekommt pro Mutant die Stelle und die Änderung und schreibt einen Test, der auf dem Mutanten rot und auf dem echten Code grün ist. Der Orchestrator prüft beides mit Code, nicht der Agent.
+Was der Mensch entscheidet: Manche Mutanten ändern das Verhalten gar nicht (äquivalente Mutanten); dafür darf der Agent keinen Test erzwingen. Und bei Legacy-Code kann ein Test einen Fehler festschreiben; dann gehört er in die Liste „vermuteter Fehler“, nicht in die Spezifikation.
+Zahlen: AdverTest (Shanghai Jiao Tong University, arXiv 2602.08146, 2026) lässt einen Test-Agent und einen Mutanten-Agent gegeneinander arbeiten. Über neun Runden stieg die Fehlerfindung auf Defects4J von 35 % auf 68 %, die Zeilenabdeckung nur von 88 % auf 95 %. Ohne die Schleife halbierte sich die Fehlerfindung. Ähnlich MutGen (2026): Mutation Score 89 % gegenüber 70 % bzw. 59 % für EvoSuite.
+Botschaft für die Teams: Coverage ist das falsche Ziel für Agent-Tests. Überlebende Mutanten sind die bessere Aufgabenliste.</aside>
+</section>
