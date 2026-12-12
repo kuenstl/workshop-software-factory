@@ -1,0 +1,20 @@
+<section id="metric-pairs">
+<p class="eyebrow">Control room · When numbers go wrong (2/3)</p>
+<h2 style="margin-bottom:20px">Pair every number with its counterweight</h2>
+<table style="font-size:30px"><tr><th style="width:30%">Number you push</th><th style="width:33%">Its partner</th><th>What the pair catches</th></tr>
+<tr><td>Pull requests merged</td><td>Median pull request size</td><td>Work split into tiny pull requests</td></tr>
+<tr><td>Pull requests merged</td><td>Reverts, bugs after merge</td><td>Speed paid for with quality</td></tr>
+<tr><td>Runs without human help</td><td>Weakened tests, escaped bugs</td><td>Gates loosened to look autonomous</td></tr>
+<tr><td>Test coverage</td><td>Mutation score</td><td>Tests that check nothing</td></tr>
+<tr><td>AI review comments</td><td>Share acted on</td><td>Noise nobody reads</td></tr></table>
+<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:72px;margin-top:28px">
+<div class="rule gr"><p class="label g">Paired indicators</p><p style="font-size:30px;line-height:1.3">Measure the effect and its counter-effect.</p><p class="src" style="font-size:22px">Andy Grove, High Output Management, 1983</p></div>
+<div class="rule"><p class="label">Metrics in tension</p><p style="font-size:30px;line-height:1.3">At least three numbers from different dimensions, on purpose.</p><p class="src" style="font-size:22px">Forsgren et al., The SPACE of Developer Productivity, 2021</p></div>
+</div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Gegenmaßnahme gegen Goodhart: Zahlen paaren. Andy Grove (Intel) beschreibt in High Output Management (1983) „paired indicators“: Zu jeder Kennzahl gehört eine zweite, die die Nebenwirkung misst. Wer nur Menge misst, bekommt Menge auf Kosten der Qualität; wer beides misst, sieht das sofort.
+Die Idee aus der Diskussion: Anzahl PRs plus PR-Größe. Das fängt genau den Cobra-Trick der vorigen Folie ab: Wird Arbeit nur zerteilt, steigt die Anzahl und die mediane Größe fällt. Aber beide Zahlen messen Aktivität. Darum mindestens eine Ergebniszahl dazu, etwa Reverts, Fehler nach dem Merge oder Change Failure Rate, und die Durchlaufzeit pro Feature statt pro PR.
+Die weiteren Paare stammen aus diesem Workshop: unbeaufsichtigte Läufe gegen abgeschwächte Tests (Station 4), Abdeckung gegen Mutation Score (Refactoring-Lab), KI-Kommentare gegen den Anteil, der umgesetzt wird (Station 5).
+SPACE (Forsgren, Storey, Maddila, Zimmermann, Houck, Butler, ACM Queue 2021): mindestens drei Kennzahlen aus verschiedenen Dimensionen (Zufriedenheit, Leistung, Aktivität, Kommunikation, Effizienz). Die Spannung zwischen ihnen ist Absicht. Zu viele Kennzahlen verwirren und demotivieren.
+Weitere Regeln: Zahlen nur auf Team-Ebene, nie zur Bewertung einzelner Personen. Zahlen beobachten statt als Ziel vorgeben. Das Set jedes Quartal prüfen.</aside>
+</section>
