@@ -1,18 +1,33 @@
 {
  "v": 5,
+ "attachments": {},
+ "cover": "cover",
  "createdOnFiles": {
-  "v": 1,
-  "at": "2026-11-19T18:11:04Z"
+  "at": "2026-11-19T18:11:04Z",
+  "v": 1
  },
- "lists": "css",
+ "designSystems": [],
+ "faces": {
+  "josefin-sans": {
+   "family": "Josefin Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..700&display=swap"
+  },
+  "source-code-pro": {
+   "family": "Source Code Pro",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap"
+  },
+  "source-sans-3": {
+   "family": "Source Sans 3",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+  }
+ },
  "format": {
-  "v": 1,
   "shared": [
    "project/deck.css"
-  ]
+  ],
+  "v": 1
  },
- "title": "Your Own Software Factory",
- "cover": "cover",
+ "lists": "css",
  "order": [
   "cover",
   "myself",
@@ -64,7 +79,6 @@
   "hidden-why",
   "hidden-2026",
   "dor",
-  "gate-summary",
   "ref-artifacts",
   "spec2test",
   "speclevels",
@@ -75,11 +89,13 @@
   "spec-eval",
   "ex-refine",
   "d-plan",
+  "plan-late",
   "rpi",
   "ctxbudget",
   "planreview",
   "sizing",
   "task-anatomy",
+  "risk-idea",
   "zone-enforce",
   "conflicts-why",
   "parallel-or-not",
@@ -166,6 +182,30 @@
    "description": "Day 1: review of the last workshop, survey and sailboat clustering",
    "start": "d-review1"
   },
+  "s10": {
+   "description": "Day 2: prompt lab, prompt versions side by side on the laptop",
+   "start": "d-promptlab"
+  },
+  "s11": {
+   "description": "Day 2: Station 5, review and critic",
+   "start": "d-review"
+  },
+  "s12": {
+   "description": "Day 2: end-to-end factory run",
+   "start": "d-e2e"
+  },
+  "s13": {
+   "description": "Day 2: strategy and control room",
+   "start": "d-control"
+  },
+  "s13b": {
+   "description": "Day 2: discussion on culture, code review, the developer role and new colleagues",
+   "start": "d-discuss"
+  },
+  "s14": {
+   "description": "Day 2: lessons learned and closing",
+   "start": "d-close"
+  },
   "s2": {
    "description": "Day 1: what a software factory is",
    "start": "d-factory"
@@ -195,51 +235,13 @@
    "start": "d-impl"
   },
   "s8": {
-   "description": "Day 2: morning review of yesterday's runs",
+   "description": "Day 2: joint retro of Day 1 and review of every run, day or night",
    "start": "d-morning"
   },
   "s9": {
    "description": "Day 2: Station 4, verification",
    "start": "d-verify"
-  },
-  "s10": {
-   "description": "Day 2: prompt lab, prompt versions side by side on the laptop",
-   "start": "d-promptlab"
-  },
-  "s11": {
-   "description": "Day 2: Station 5, review and critic",
-   "start": "d-review"
-  },
-  "s12": {
-   "description": "Day 2: end-to-end factory run",
-   "start": "d-e2e"
-  },
-  "s13": {
-   "description": "Day 2: strategy and control room",
-   "start": "d-control"
-  },
-  "s13b": {
-   "description": "Day 2: discussion on culture, code review, the developer role and new colleagues",
-   "start": "d-discuss"
-  },
-  "s14": {
-   "description": "Day 2: lessons learned and closing",
-   "start": "d-close"
   }
  },
- "faces": {
-  "josefin-sans": {
-   "family": "Josefin Sans",
-   "href": "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..700&display=swap"
-  },
-  "source-sans-3": {
-   "family": "Source Sans 3",
-   "href": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
-  },
-  "source-code-pro": {
-   "family": "Source Code Pro",
-   "href": "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap"
-  }
- },
- "designSystems": []
+ "title": "Your Own Software Factory"
 }

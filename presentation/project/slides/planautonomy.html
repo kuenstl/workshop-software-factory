@@ -1,9 +1,16 @@
 <section id="planautonomy">
-<p class="eyebrow">Station 2 · Autonomy level, effort and risk</p>
-<h2>The more exact the plan, the more autonomy</h2>
-<div class="cols2"><div class="rule"><p class="label">Plan detail</p><table><tr><td>No plan needed</td><td>report</td></tr><tr><td>Sketch, every diff reviewed</td><td>branch</td></tr><tr><td>Files and a check per task</td><td>pull-request</td></tr></table></div><div class="rule gr"><p class="label g">Tags per task</p><ul class="tight"><li>Size: S, M or L</li><li>Risk: from the risk-zone file</li><li>High risk: one level less autonomy</li></ul></div></div>
+<p class="eyebrow">Station 2 · How far may a run go?</p>
+<h2>A sharper plan earns a longer leash</h2>
+<p style="font-size:38px;margin:-8px 0 28px">Autonomy here means one thing: <b>how far a run gets before a human looks.</b></p>
+<table style="font-size:36px"><tr><th style="width:36%">The plan has</th><th style="width:36%">The run may</th><th>You check</th></tr>
+<tr><td>only a goal</td><td><b>report</b>: research, no code</td><td>the findings, then plan</td></tr>
+<tr><td>a task list</td><td><b>branch</b>: code, no PR</td><td>every diff</td></tr>
+<tr class="hl"><td>files, a test and a risk tag per task</td><td><b>pull-request</b>: opens it alone</td><td>the PR, next morning</td></tr></table>
+<p class="note">A task in a high risk zone? The run drops one row.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Je genauer der Plan (Dateinamen, Signaturen, Testfälle pro Schritt), desto höher die Autonomiestufe, auf der er sicher läuft. Ein vager Plan heißt Stufe 3 (jeder Diff wird reviewt), ein exakter Plan erlaubt unbeaufsichtigte Läufe auf Stufe 4.
+<aside>Begriff klären, bevor wir ihn verwenden: Autonomie heißt in der Factory nur, wie weit ein Lauf kommt, bevor ein Mensch draufschaut. Die sechs Stufen vom Anfang (Folie Autonomiestufen) beschreiben, wie ein Team arbeitet; die drei Stufen hier sind die konkreten Einstellungen pro Laufart in run-types.yaml.
+Beispiel für die Zeilen: „CSV-Export soll schneller werden“ ist nur ein Ziel: Der Lauf darf einen Bericht schreiben, wo die Zeit verloren geht. Eine Aufgabenliste („Formatter umbauen, Header-Zeile, Spaltenreihenfolge“) reicht für einen Branch, auf dem jeder Diff angeschaut wird. Erst wenn jede Aufgabe ihre Dateien, ihren Test und ihre Risikozone nennt, darf der Lauf nachts allein bis zum Pull Request laufen.
+Je genauer der Plan (Dateinamen, Signaturen, Testfälle pro Schritt), desto höher die Autonomiestufe, auf der er sicher läuft. Ein vager Plan heißt Stufe 3 (jeder Diff wird reviewt), ein exakter Plan erlaubt unbeaufsichtigte Läufe auf Stufe 4.
 Ein bekanntes Beispiel für lange Läufe arbeitet mit einer Feature-Liste von über 200 Pass/Fail-Einträgen, die ein Verifier einzeln prüfen kann.
 Jede Aufgabe bekommt Aufwand (S, M, L) und Risiko (zum Beispiel Datenmigration, Security, öffentliche API). Hohes Risiko senkt automatisch eine Autonomiestufe.
 So heißen die Stufen in unserer Factory (REQ-024, run-types.yaml): report (der Agent ändert keinen Code, nur ein Bericht, kein Plan nötig), branch (geprüfter Branch, kein Pull Request), pull-request (Branch, Pull Request, Jira-Kommentar und KI-Review). Auto-Merge gibt es nicht. Die Stufe gilt pro Laufart; „hohes Risiko senkt eine Stufe“ ist noch Handarbeit: Das Team wählt für riskante Tickets eine Laufart mit niedrigerer Stufe.

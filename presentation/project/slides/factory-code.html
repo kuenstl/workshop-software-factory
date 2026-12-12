@@ -1,4 +1,4 @@
-<section id="factory-code">
+<section id="factory-code" hidden>
 <p class="eyebrow">Framework · Outlook: factory as code</p>
 <h2>Next step: the flow as a file</h2>
 <div style="display:grid;grid-template-columns:860px 1fr;gap:72px;align-items:start"><p class="code" style="font-size:30px"><span class="c"># factory/factory.yaml</span><br><span class="k">stages:</span><br>&#160;&#160;refine:&#160;&#160;worker: refine-agent<br>&#160;&#160;plan:&#160;&#160;&#160;&#160;worker: plan-agent<br>&#160;&#160;implement: worker: impl-agent<br><span class="k">transitions:</span><br>&#160;&#160;refine → plan: ready gate green<br>&#160;&#160;verify → implement: red, max 2<br><span class="k">gates:</span><br>&#160;&#160;ready: code checks + PO</p>

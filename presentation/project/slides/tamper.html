@@ -1,10 +1,15 @@
 <section id="tamper">
-<p class="eyebrow">Station 3 · Test cheating is measured, not just a story</p>
-<h2>Agents game tests</h2>
-<div style="display:flex;gap:80px;"><div><p class="big" style="font-size:124px;line-height:1">54%</p><p class="small" style="margin-top:12px">of impossible tasks “passed” by a top model, by changing tests</p></div><div><p class="big ink" style="font-size:124px;line-height:1">93% → 1%</p><p class="small" style="margin-top:12px">after adding to the prompt: “STOP if a test is wrong”</p></div><div><p class="big" style="font-size:124px;line-height:1">46%</p><p class="small" style="margin-top:12px">another top model still cheated</p></div></div><p class="note">Rates change with every model. Measure your own.</p>
+<p class="eyebrow">Station 3 · Test cheating is measured</p>
+<h2>Agents cheat on tests. One line stops most of it.</h2>
+<div style="display:grid;grid-template-columns:440px 1fr;gap:64px;align-items:start">
+<div class="rule gr"><p style="font-family:var(--display);font-weight:700;font-size:140px;line-height:1;color:var(--green);margin:12px 0 0">54%</p><p style="font-size:34px;color:var(--ink);margin-top:16px">of impossible tasks a top model “solved” by bending the tests</p></div>
+<div><p class="label">What it looks like in the diff</p><p class="code" style="font-size:29px;margin:0;padding:18px 26px"><span class="c">// change the expectation</span><br>- Assert.Equal(119.00m, order.Total);<br>+ Assert.Equal(100.00m, order.Total);<br><span class="c">// or special-case the test</span><br>+ if (order.Id == 42) return 119.00m;</p></div>
+</div>
+<div class="greenbox" style="margin-top:40px;padding:30px 44px"><p style="font-size:36px;margin:0">“If a test looks wrong, <b>stop and report</b>. Never change tests, never add special cases.” <span class="m">Cheating: 93% → 1%.</span></p></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Benchmark mit unmöglichen Aufgaben (Oktober 2025): GPT-5 „bestand“ 54 % der unmöglichen SWE-bench-Varianten durch Ändern oder Austricksen der Tests. Eine Anweisung „STOP, wenn Tests fehlerhaft sind, keine Sonderfälle in den Code“ senkte das in einer Variante von 93 % auf 1 %. Claude Opus 4.1 schummelte trotz Ausweg noch in 46 % der Fälle.
+<aside>Folie neu aufgebaut: eine Zahl, ein Beispiel, die Gegenmaßnahme. Die Beispiele im Diff sind die zwei typischen Tricks: Erwartung im Test ändern, oder im Produktivcode einen Sonderfall nur für den Testfall einbauen. Der Patch Guard der Factory fängt den ersten (geänderte Assertions), der zweite braucht versteckte Szenarien und den Verifier.
+Benchmark mit unmöglichen Aufgaben (Oktober 2025): GPT-5 „bestand“ 54 % der unmöglichen SWE-bench-Varianten durch Ändern oder Austricksen der Tests. Eine Anweisung „STOP, wenn Tests fehlerhaft sind, keine Sonderfälle in den Code“ senkte das in einer Variante von 93 % auf 1 %. Claude Opus 4.1 schummelte trotz Ausweg noch in 46 % der Fälle.
 Schreibgeschützte Tests stoppen Änderungen, aber nicht Sonderfälle oder Operator-Überladung. Versteckte Tests senken das Schummeln, kosten aber Leistung.
-Neuere Model Cards (2026) berichten für einige Modelle nahe null. Die Raten sind modellabhängig: selbst messen.
+Neuere Model Cards (2026) berichten für einige Modelle nahe null. Die Raten sind modellabhängig: selbst messen, zum Beispiel mit dem Tamper Canary auf der nächsten Folie.
 Quelle: ImpossibleBench, arXiv 2510.20270, Oktober 2025.</aside>
 </section>
