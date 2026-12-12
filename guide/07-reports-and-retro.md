@@ -1,0 +1,56 @@
+# 7. Reports and retrospective
+
+Not every run changes code. Report runs read the code or the factory's own runs and write a report.
+They need no plan and change nothing.
+
+## Tech-debt scan
+
+1. Open **Metrics** (the chart icon) and find **Report runs**.
+2. Choose issue 7, "Nightly tech-debt scan of the thermostat", and click **Scan tech debt**.
+3. When the run has finished, its findings appear on **Metrics** under **Improve the factory**.
+4. Compare it with what you saw in [2. The thermostat](02-the-thermostat.md):
+   - Which findings would you turn into tickets?
+   - Which are noise?
+   - What did the scan miss?
+
+## Factory retrospective
+
+1. On **Metrics**, choose issue 8, "Weekly factory retrospective", and click **Run retrospective**.
+2. The agent reads the factory's recent runs (yours from exercises 4 to 6) and proposes changes to
+   the factory's prompts, skills and run types.
+3. Discuss in your group: which one proposal would you adopt, and how would you know that it helped?
+
+## Metrics
+
+**Metrics** shows how your tickets moved through the stages:
+- **Lead time** and **Station times**: how long each stage took;
+- **Autonomy and quality**: how many runs finished without your help;
+- **Cost**;
+- **Gates and noise**: what the checks and the AI review caught.
+
+Find the stage where your tickets waited the longest. That is
+your bottleneck, and in most teams it is a human stage, not an agent's.
+
+## Start over
+
+To repeat an exercise from a clean state:
+
+- **Thermostat:** reset your fork's `main` to the original. In your clone:
+
+  ```bash
+  git fetch https://github.com/kuenstl/thermostat-demo.git main
+  ```
+
+  ```bash
+  git push --force origin FETCH_HEAD:main
+  ```
+
+  Close the issues and pull requests you no longer need on GitHub. Deleting the fork and forking
+  again works too, but then you enable Issues and Actions and create the issues again.
+- **Factory:** after you deleted issues, restart the factory. It drops the tickets that your fork no
+  longer lists; their runs stay in the history.
+
+## Done when
+
+- [ ] You turned one tech-debt finding into a new issue in your fork.
+- [ ] Your group picked one retrospective proposal and said how to measure it.
