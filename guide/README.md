@@ -26,11 +26,11 @@ every write.
 | --- | --- | --- | --- |
 | 1 | [Setup](01-setup.md) | Create your copy of the thermostat, install the factory, connect it with your repository's URL | 30 min |
 | 2 | [The thermostat](02-the-thermostat.md) | Get to know the product and its tests | 15 min |
-| 3 | [The backlog](03-backlog.md) | Create the workshop tickets as issues in your repository | 10 min |
-| 4 | [A new feature](04-new-feature.md) | "Boost": from an idea to a merged pull request, every stage | 60–90 min |
-| 5 | [Change an existing feature](05-refine-existing-feature.md) | "Adjustable holding band": refine a change to code that exists | 45–60 min |
-| 6 | [Bug, refactoring, judgement](06-bug-and-refactoring.md) | The same loop for a bug, a safe refactoring and two tricky tickets | 45–60 min |
-| 7 | [Reports and retrospective](07-reports-and-retro.md) | Tech-debt scan, factory retrospective, metrics, reset | 30 min |
+| 3 | [A new feature](03-new-feature.md) | "Boost": from an idea to a merged pull request, every stage | 60–90 min |
+| 4 | [Change an existing feature](04-refine-existing-feature.md) | "Adjustable holding band": refine a change to code that exists | 45–60 min |
+| 5 | [Bug, refactoring, judgement](05-bug-and-refactoring.md) | The same loop for a bug, a safe refactoring and two tricky tickets | 45–60 min |
+| 6 | [Reports and retrospective](06-reports-and-retro.md) | Tech-debt scan, factory retrospective, metrics, reset | 30 min |
 | – | [Troubleshooting](troubleshooting.md) | When something does not work | – |
 
-Each exercise ends with a **Done when** list. Check it before you move on.
+Each exercise creates the GitHub issues it needs at its start, with one `gh issue create` command
+per issue. Each exercise ends with a **Done when** list. Check it before you move on.

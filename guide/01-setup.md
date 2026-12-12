@@ -79,7 +79,7 @@ and download the artifact **desktop-Windows**.
    **Done**, click **Start in real mode**.
 
 The factory restarts in real mode and reads the issues of your repository. It has no issues yet,
-which is expected: you create them in [step 3](03-backlog.md).
+which is expected: each exercise creates the issues it needs.
 
 ## Done when
 
