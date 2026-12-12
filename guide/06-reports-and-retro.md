@@ -19,8 +19,7 @@ A standing ticket for the factory retrospective: the agent reads the recent runs
 proposes changes to its prompts, skills and run types. Nothing is changed; the team decides what to adopt.'
 ```
 
-Restart the factory so it reads the new issues: right-click its icon in the notification area,
-choose **Quit**, then start **Software Factory** again.
+The factory picks up the new issues by itself; there is no need to restart it.
 
 ## Tech-debt scan
 
@@ -68,8 +67,8 @@ To repeat an exercise from a clean state:
   the template works too, but then you connect the factory again (**Getting started → Run setup again**)
   and run the exercises'
   `gh issue create` commands again.
-- **Factory:** after you deleted issues, restart the factory. It drops the tickets that your repository no
-  longer lists; their runs stay in the history.
+- **Factory:** nothing to do. It drops the tickets that your repository no longer lists by itself;
+  their runs stay in the history.
 
 ## Done when
 
