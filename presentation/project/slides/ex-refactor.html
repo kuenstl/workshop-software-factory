@@ -2,10 +2,10 @@
 <p class="eyebrow">Hands-on · Refactoring lab · 45 min</p>
 <h2>Prove the net, then let the agent refactor</h2>
 <div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
-<ol class="tight"><li>Sort yesterday’s characterisation tests: spec, suspected bug, delete</li><li>Run Stryker.NET on the old code; the agent kills 3 survivors, you accept or reject</li><li>Start the refactor run; tests are read-only</li><li>While it runs: write the property new code equals old code</li><li>Check: snapshots green, property green, no new survivors</li></ol>
+<ol class="tight"><li>Sort yesterday’s characterisation tests: spec, suspected bug, delete</li><li>Run Stryker.NET on the old code; the agent kills 3 survivors, you accept or reject</li><li>Start the refactor run; tests are read-only</li><li>While it runs: write the property new code equals old code</li><li>Check: pinned tests green, property green, no new survivors</li></ol>
 <div>
 <p class="branch">ex-06b-refactoring</p>
-<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>The refactoring is green on snapshots and the property, and the mutation score of the old code is written down.</p></div>
+<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>The refactoring is green on the pinned tests and the property, and the mutation score of the old code is written down.</p></div>
 </div>
 </div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
@@ -14,6 +14,6 @@
 (2) dotnet stryker auf main mit genau diesen Tests. Überlebende Mutanten mit dem Prompt kill-mutants an den Agent; das Team nimmt jeden Test an oder verwirft ihn. Mutation Score notieren.
 (3) Auf der Plan-Seite die Laufart auf refactor stellen und „Approve and start“. Patch Guard und Test-Weakening-Check halten die Tests fest.
 (4) Alte Klasse als LegacyX ins Testprojekt kopieren, FsCheck-Property „neu gleich alt“ mit 1.000 Eingaben. Generatoren prüfen: Decken sie die echten Randfälle ab?
-(5) Ist der Lauf rot oder die Property findet ein Gegenbeispiel: Gegenbeispiel in die Snapshots aufnehmen und den Lauf erneut starten.
+(5) Ist der Lauf rot oder die Property findet ein Gegenbeispiel: Gegenbeispiel als Charakterisierungstest aufnehmen und den Lauf erneut starten.
 Langsamere Teams: Schritt 2 nur auf einer Datei, Schritt 4 als Demo des Trainers. Wer den Lauf nicht fertig bekommt, prüft das Ergebnis nach dem Prompt Lab.</aside>
 </section>
