@@ -1,0 +1,16 @@
+<section id="green-not-right">
+<p class="eyebrow">Station 4 · Why verification is hard</p>
+<h2>Green tests do not prove the code is right</h2>
+<div class="cols2" style="gap:72px">
+<div class="rule gr"><p class="big" style="font-size:130px;color:var(--green)">30%</p><p style="margin-top:16px">of “solved” benchmark patches <b>behave differently</b> from the human fix. All their tests were green.</p></div>
+<div class="rule gr"><p class="big" style="font-size:130px;color:var(--green)">~50%</p><p style="margin-top:16px">of test-passing agent PRs <b>would not be merged</b> by the project’s maintainers</p></div>
+</div>
+<div class="tintbox" style="margin-top:44px;padding:28px 44px"><p style="font-size:38px">“Testing shows the presence of bugs, <b>never their absence</b>.” <span style="color:var(--stone)">Edsger Dijkstra, 1969</span></p></div>
+<p class="note src" style="font-size:26px;margin-top:20px">Wang, Pradel, Liu, ICSE 2026 · METR, March 2026</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Einstieg in die Theorie der Station 4: Warum reicht „Tests grün“ nicht? Zwei aktuelle Befunde und ein alter Satz.
+Links, 30 %: Wang, Pradel und Liu haben die „gelösten“ Aufgaben aus SWE-bench nachgeprüft (Are „Solved Issues“ in SWE-bench Really Solved Correctly?, arXiv 2503.15223, ICSE 2026). 29,6 % der Patches, die alle Tests bestanden, verhielten sich anders als der Fix der Maintainer; 28,6 % dieser abweichenden Patches waren sicher falsch. Die Bestenlisten waren dadurch um 6,2 Prozentpunkte zu gut.
+Rechts, etwa 50 %: METR (Whitfill, Wu, Becker, Rush, 10. März 2026) ließ vier aktive Maintainer von scikit-learn, Sphinx und pytest 296 KI-PRs prüfen, die den automatischen Test bestanden hatten. Rund die Hälfte hätten sie nicht gemergt: Codequalität, bricht anderen Code, Kernfunktion falsch. Im Mittel lag die Merge-Rate 24 Prozentpunkte unter dem Testergebnis. Für Claude Sonnet 4.5 hieß das: laut Tests Aufgaben von etwa 50 Minuten, laut Maintainern etwa 8 Minuten. Einschränkung der Autoren: Die Agents hatten nur einen Versuch ohne Feedback.
+Dijkstra (NATO-Konferenz Software Engineering Techniques, Rom 1969; auch EWD 249, 1970): Tests zeigen, dass Fehler da sind, nie, dass keine da sind. Für neue Kolleginnen und Kollegen die Botschaft: Ein grüner Lauf ist ein Indiz, kein Beweis. Deshalb hat die Factory mehrere unabhängige Prüfungen, und am Ende liest ein Mensch.
+Überleitung: Wenn grün nicht reicht, woher weiß ein Test überhaupt, was richtig ist? Das ist die nächste Folie.</aside>
+</section>
