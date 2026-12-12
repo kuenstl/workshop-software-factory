@@ -48,10 +48,10 @@ turn it back down. A **Boost** button heats faster for a while and ends by itsel
      work later). Click **Accept examples**.
    - Disagree? **Send back** returns to the rules with your reason.
 6. Under **Today's code**, click **Check against today's code**. The factory runs the hidden scenarios
-   against your fork's `main`. At least one must **fail**: the code has no boost yet. A spec that
+   against your repository's `main`. At least one must **fail**: the code has no boost yet. A spec that
    changes nothing cannot be approved.
 7. Check the **Definition of Ready** list. Every item must be met.
-8. Click **Approve and create in GitHub Issues**. On GitHub, your fork now has:
+8. Click **Approve and create in GitHub Issues**. On GitHub, your repository now has:
    - a new issue with the feature;
    - one sub-issue per rule;
    - a comment with the spec and the visible scenarios.
@@ -69,7 +69,7 @@ turn it back down. A **Boost** button heats faster for a while and ends by itsel
 
 ## Stage III: Implementation
 
-Open **III Implementation** and choose the run. The agent works in its own copy of your fork; this
+Open **III Implementation** and choose the run. The agent works in its own copy of your repository; this
 takes a few minutes. Then read the run's page from top to bottom:
 
 | Section | What to look for |
@@ -81,7 +81,7 @@ takes a few minutes. Then read the run's page from top to bottom:
 | **Patch** | The change itself |
 | **Steps taken**, **Trajectory** | What the agent did, step by step |
 
-When the checks pass, the factory pushes a branch to your fork and opens a pull request. The agent
+When the checks pass, the factory pushes a branch to your repository and opens a pull request. The agent
 never pushes itself.
 
 ## Stage IV: Review
@@ -92,12 +92,12 @@ never pushes itself.
 3. Click **Run AI review**. Two independent review passes run, and only findings both agree on are
    kept. Accept or dismiss each finding.
 4. Click **Post … accepted finding(s) to the pull request**. The comments appear on GitHub.
-5. Merge the pull request **on GitHub** yourself. The factory never merges. Wait for the fork's
+5. Merge the pull request **on GitHub** yourself. The factory never merges. Wait for your repository's
    **build** check to be green first.
 
 ## Done when
 
-- [ ] The Boost issue on your fork has sub-issues and the spec comment.
+- [ ] The Boost issue on your repository has sub-issues and the spec comment.
 - [ ] The pull request is merged and the **build** check on `main` is green.
 - [ ] In your clone, `git pull` and `dotnet test` pass, and `Features/` has a scenario for Boost.
 - [ ] You can name one thing in the plan or the pull request that you would have done differently.

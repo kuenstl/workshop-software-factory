@@ -11,7 +11,7 @@ Today the thermostat holds the room within a fixed band of 0.5 °C around the ta
 
 ## Create the issue
 
-1. In your fork on GitHub, click **Issues → New issue** and create this issue:
+1. In your repository on GitHub, click **Issues → New issue** and create this issue:
 
    **Title**
 

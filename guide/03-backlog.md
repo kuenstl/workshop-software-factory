@@ -1,6 +1,6 @@
 # 3. The backlog
 
-Your fork starts without issues. Create the workshop's tickets as GitHub issues in **your fork**. The
+Your repository starts without issues. Create the workshop's tickets as GitHub issues in **your repository**. The
 factory reads them from there.
 
 > **The factory reads the issues when it starts.** After you created or changed issues on GitHub,
@@ -12,8 +12,8 @@ How the factory reads an issue:
 - The issue's title and text are the ticket.
 - The list under a heading **Acceptance criteria** is read as the ticket's acceptance criteria.
 - The label **bug** makes it a bug. The factory then picks the bug-fix run type for it.
-- Every issue gets a key, `THERMOSTAT-DEMO-<number>`, by default the repository name in capitals plus
-  the issue number.
+- Every issue gets a key: the repository name in capitals, without hyphens, plus the issue number.
+  For `thermostat-anna` issue 3 is `THERMOSTATANNA-3`.
 
 Create these issues with **Issues → New issue**, copying title and text exactly. Exercise 4 creates its
 issue from the factory itself, so it is not listed here.
@@ -112,7 +112,7 @@ changes to its prompts, skills and run types. Nothing is changed; the team decid
 
 ## Done when
 
-- [ ] Eight issues exist in your fork, and issue 6 has the label **bug**.
+- [ ] Eight issues exist in your repository, and issue 6 has the label **bug**.
 - [ ] After a restart of the factory they appear under **I Refine**.
 
 Next: [4. A new feature](04-new-feature.md)

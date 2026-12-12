@@ -35,7 +35,7 @@ your bottleneck, and in most teams it is a human stage, not an agent's.
 
 To repeat an exercise from a clean state:
 
-- **Thermostat:** reset your fork's `main` to the original. In your clone:
+- **Thermostat:** reset your repository's `main` to the original. In your clone:
 
   ```bash
   git fetch https://github.com/kuenstl/thermostat-demo.git main
@@ -45,12 +45,13 @@ To repeat an exercise from a clean state:
   git push --force origin FETCH_HEAD:main
   ```
 
-  Close the issues and pull requests you no longer need on GitHub. Deleting the fork and forking
-  again works too, but then you enable Issues and Actions and create the issues again.
-- **Factory:** after you deleted issues, restart the factory. It drops the tickets that your fork no
+  Close the issues and pull requests you no longer need on GitHub. Deleting your repository and creating a new one from
+  the template works too, but then you connect the factory again (**Getting started → Run setup again**)
+  and create the issues again.
+- **Factory:** after you deleted issues, restart the factory. It drops the tickets that your repository no
   longer lists; their runs stay in the history.
 
 ## Done when
 
-- [ ] You turned one tech-debt finding into a new issue in your fork.
+- [ ] You turned one tech-debt finding into a new issue in your repository.
 - [ ] Your group picked one retrospective proposal and said how to measure it.
