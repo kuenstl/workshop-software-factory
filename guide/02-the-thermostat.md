@@ -20,7 +20,7 @@ it: you can only judge a spec, a plan or a pull request if you know the code.
 | `tests/Acme.Thermostat.Tests/Features/*.feature` | Gherkin specs of today's behaviour (Reqnroll), one feature per behaviour |
 | `tests/Acme.Thermostat.Tests/Steps/` | The step bindings that connect the Gherkin to the code |
 
-Run them in your clone of the fork:
+Run them in your clone:
 
 ```bash
 dotnet test

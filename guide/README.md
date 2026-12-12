@@ -2,7 +2,7 @@
 
 This guide takes you through the Software Factory with the
 [Acme Thermostat](https://github.com/kuenstl/thermostat-demo) as your product. You work on your own
-fork of the thermostat, so your issues, branches and pull requests are yours alone.
+copy of the thermostat, so your issues, branches and pull requests are yours alone.
 
 ## The loop
 
@@ -13,7 +13,7 @@ under **Workflow**:
 | --- | --- | --- |
 | **I Refine** | You and the refinement agent turn an idea into rules and examples (a spec). | An approved spec on the GitHub issue |
 | **II Plan** | The agent researches the code and writes a plan; you check and approve it. | A running agent run |
-| **III Implementation** | The agent changes the code in its own workspace; the factory verifies, pushes and opens a pull request. | A pull request on your fork |
+| **III Implementation** | The agent changes the code in its own workspace; the factory verifies, pushes and opens a pull request. | A pull request in your repository |
 | **IV Review** | The factory sorts the changes by risk and runs two review passes; you decide. | Comments on the pull request; you merge |
 
 You decide at both ends: what gets built (Refine, Plan) and what gets merged (Review). The agents
@@ -24,9 +24,9 @@ every write.
 
 | # | Page | What you do | Time |
 | --- | --- | --- | --- |
-| 1 | [Setup](01-setup.md) | Fork the thermostat, install the factory, connect it with your fork's URL | 30 min |
+| 1 | [Setup](01-setup.md) | Create your copy of the thermostat, install the factory, connect it with your repository's URL | 30 min |
 | 2 | [The thermostat](02-the-thermostat.md) | Get to know the product and its tests | 15 min |
-| 3 | [The backlog](03-backlog.md) | Create the workshop tickets as issues in your fork | 10 min |
+| 3 | [The backlog](03-backlog.md) | Create the workshop tickets as issues in your repository | 10 min |
 | 4 | [A new feature](04-new-feature.md) | "Boost": from an idea to a merged pull request, every stage | 60–90 min |
 | 5 | [Change an existing feature](05-refine-existing-feature.md) | "Adjustable holding band": refine a change to code that exists | 45–60 min |
 | 6 | [Bug, refactoring, judgement](06-bug-and-refactoring.md) | The same loop for a bug, a safe refactoring and two tricky tickets | 45–60 min |

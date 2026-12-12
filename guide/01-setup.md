@@ -1,7 +1,7 @@
 # 1. Setup
 
-You fork the thermostat, install the Software Factory desktop app and connect it to your fork. The
-only thing you type into the factory is your fork's address. You do not create or paste any token.
+You create your own copy of the thermostat, install the Software Factory desktop app and connect it
+to your repository. The only thing you type into the factory is your repository's address. You do not create or paste any token.
 
 ## Before you start
 
@@ -20,21 +20,29 @@ Install these on your Windows PC:
   - **Claude**: install Claude Code and run `claude auth login`.
 - [ ] **.NET 10 SDK**: https://dotnet.microsoft.com/download, to run the thermostat's tests yourself.
 
-## 1. Fork the thermostat
+## 1. Create your own thermostat repository
 
-1. Open https://github.com/kuenstl/thermostat-demo and click **Fork**. Keep the name `thermostat-demo`.
-2. In your fork, open **Settings → General → Features** and tick **Issues**. Forks have issues
-   switched off, and the factory reads its tickets from them.
-3. Open the **Actions** tab of your fork and click **I understand my workflows, go ahead and enable them**.
-   The factory reads the CI result of every pull request from GitHub Actions.
-4. Clone your fork and run the tests once:
+You get your own copy of the thermostat from a template. A copy works in a company organization too:
+every attendee can have one there, it can be private, and Issues are on from the start.
+
+1. Open https://github.com/kuenstl/thermostat-demo and click **Use this template → Create a new repository**.
+2. Fill in the form:
+   - **Owner**: your personal account, or your company organization if you may create repositories there.
+   - **Repository name**: `thermostat-<your-name>`, unique within the owner.
+   - **Private** or **Public**: either works.
+
+   Then click **Create repository**.
+3. Open the **Actions** tab of your new repository. If GitHub asks, enable the workflows. The factory
+   reads the CI result of every pull request from GitHub Actions. In a company organization, Actions
+   must be allowed by its policy; ask your GitHub admin if the tab says they are disabled.
+4. Clone your repository and run the tests once:
 
    ```bash
-   git clone https://github.com/<your-name>/thermostat-demo.git
+   git clone https://github.com/<owner>/thermostat-<your-name>.git
    ```
 
    ```bash
-   cd thermostat-demo
+   cd thermostat-<your-name>
    dotnet test
    ```
 
@@ -49,16 +57,16 @@ The trainer hands out the installer. You can also download it yourself: on
 https://github.com/kuenstl/software-factory/actions open the latest green **build** run on `main`
 and download the artifact **desktop-Windows**.
 
-## 3. Connect the factory to your fork
+## 3. Connect the factory to your repository
 
 1. Start **Software Factory**. On its first start the setup wizard **Set up Software Factory** opens
    by itself.
 2. If the factory opens instead (for example after you clicked **Try the demo instead**), open
    **Getting started** in the left navigation (the flag icon) and click **Switch to real mode**.
-3. **Where is your code?** Paste your fork's address and click **Continue**:
+3. **Where is your code?** Paste your repository's address and click **Continue**:
 
    ```text
-   https://github.com/<your-name>/thermostat-demo
+   https://github.com/<owner>/thermostat-<your-name>
    ```
 
    From a GitHub address the factory chooses the rest by itself. Tickets come from **GitHub Issues**
@@ -70,14 +78,14 @@ and download the artifact **desktop-Windows**.
    the factory uses your GitHub CLI sign-in. When **Ready for real mode?** lists everything as
    **Done**, click **Start in real mode**.
 
-The factory restarts in real mode and reads the issues of your fork. Your fork has no issues yet,
+The factory restarts in real mode and reads the issues of your repository. It has no issues yet,
 which is expected: you create them in [step 3](03-backlog.md).
 
 ## Done when
 
 - [ ] **Getting started** shows the setup as done ("The setup works: all … checks pass").
-- [ ] **Health & settings** shows your fork as the repository and GitHub as the source of the token.
-- [ ] `dotnet test` passes in your clone of the fork.
+- [ ] **Health & settings** shows your repository and GitHub as the source of the token.
+- [ ] `dotnet test` passes in your clone.
 
 Something red? See [Troubleshooting](troubleshooting.md).
 
