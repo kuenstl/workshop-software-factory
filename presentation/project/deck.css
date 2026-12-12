@@ -153,3 +153,8 @@ tr.hl { background: var(--mist); }
 .code { border-left: 8px solid var(--green); }
 .box.ink { outline: 3px solid var(--ink); outline-offset: 5px; }
 table.compact td { padding-top: 6px; padding-bottom: 6px; } table.compact th { padding-bottom: 10px; }
+
+/* ---- Link from a hands-on slide to the workshop guide ----------------- */
+.guide { margin-top: 28px; border-top: 6px solid var(--stone); padding-top: 14px; }
+.guide p { margin: 0; }
+.guide a { font-family: var(--mono); font-size: 28px; line-height: 1.35; color: var(--green); text-decoration: underline; text-underline-offset: 6px; }

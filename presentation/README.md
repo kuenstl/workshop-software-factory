@@ -23,6 +23,14 @@ The files in `project/` are the published source:
 
 The slides are in English, as the course materials are. The notes are in German.
 
+## Link to the workshop guide
+
+Every hands-on slide (`section.handson`) links to the page of the [attendee guide](../guide/README.md) that
+holds the steps, with a `.guide` block under the "Done when" box (full GitHub URL behind a short path).
+The guide is GitHub-only (issues, pull requests, Actions); the theory slides keep Jira and Bitbucket as the
+customer example. When you add or move a guide page, update the table "Which page belongs to which slide" in
+`guide/README.md` and the slide's link. The speaker notes name the guide page in German on the last line.
+
 ## Style rules
 
 - The canvas is 1920 × 1080, sized for a large TV: body text is 36px, and no text is smaller than 26px.
