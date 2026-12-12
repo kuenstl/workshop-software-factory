@@ -1,0 +1,19 @@
+<section id="parallel-or-not">
+<p class="eyebrow">Station 2 · Sequential, stacked or parallel</p>
+<h2>Parallel only where tasks do not touch</h2>
+<table style="font-size:36px;margin-top:16px"><tr><th style="width:52%">When the work items …</th><th>Run them</th></tr>
+<tr><td>share files, or one builds on the other</td><td>one after the other, in one run or one lane</td></tr>
+<tr><td>form a chain of reviewable steps</td><td>as stacked PRs, each on the one before</td></tr>
+<tr class="hl"><td>touch disjoint files and no shared contract</td><td>in parallel, each on its own branch</td></tr>
+<tr><td>touch almost everything</td><td>in one run: parallel buys nothing here</td></tr></table>
+<p class="note">Parallel runs cost more tokens and more review. Use them where the plan proves they are independent.</p>
+<p class="note src" style="margin-top:0;padding-top:12px">Claude Code docs, agent teams · Co-Coder, UT Austin and Oxford, 2026 · ParallACT, Oct 2026</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Die Grundentscheidung vor jedem Lauf: nacheinander, gestapelt oder parallel.
+Nacheinander: Unsere Factory macht das innerhalb eines Tickets schon so: ein Lauf, ein Branch, ein Commit pro Aufgabe. Konflikte entstehen zwischen Tickets, die gleichzeitig laufen. Wenn zwei Tickets dieselben Dateien anfassen, kommen sie in dieselbe Spur: das zweite startet erst, wenn das erste gemergt ist.
+Gestapelt (stacked PRs): Jeder PR baut auf dem vorigen auf und bleibt klein und einzeln reviewbar. Gut für eine Kette wie Vertrag, dann Service, dann UI. In Bitbucket geht das mit PRs, deren Ziel-Branch der vorige Feature-Branch ist; komfortabler mit Werkzeugen wie Graphite oder git-town, aber nicht nötig.
+Parallel: nur wenn die Dateilisten im Plan disjunkt sind und kein gemeinsamer Vertrag (Interface, DTO, Datenbankschema) geändert wird.
+Belege: Die Claude-Code-Doku zu Agent Teams sagt wörtlich: Bei sequenziellen Aufgaben, Änderungen an derselben Datei oder vielen Abhängigkeiten ist eine einzelne Session effektiver; und: zwei Teammates an derselben Datei führen zu Überschreibungen, also jedem Teammate eigene Dateien geben.
+Co-Coder (Yang et al., UT Austin und Oxford, arXiv 2606.00953): Parallelität lohnt sich, wenn Abhängigkeiten dicht, aber in Cluster gruppierbar sind. Naives Aufteilen nach Dateien kostete 44 bis 60 % mehr bei kaum besserer Qualität. Hängt jede Datei an jeder, fällt alles in eine Gruppe und läuft sequenziell.
+UIUC-Studie zu parallelen Subagents (Lyu, Yin, Zhang, arXiv 2611.33893, November 2026): Bei gleichen Kosten ist ein einzelner Agent ebenso gut oder besser; Parallelität kostet das 2,6- bis 3,8-Fache für 1 bis 5 Punkte mehr.</aside>
+</section>

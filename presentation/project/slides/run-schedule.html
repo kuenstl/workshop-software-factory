@@ -1,0 +1,19 @@
+<section id="run-schedule">
+<p class="eyebrow">Station 2 · Scheduling the night’s runs</p>
+<h2>Schedule runs by the files they touch</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:8px">
+<div class="box ink"><p>Wave 0</p><p class="s">Contracts first: interfaces, DTOs, migration, DI registration</p></div>
+<div class="box on"><p>Wave 1 · parallel</p><p class="s">Tickets with disjoint file lists, one branch each</p></div>
+<div class="box"><p>Wave 2</p><p class="s">Overlapping tickets, after wave 1 is merged</p></div>
+</div>
+<div class="cols2" style="margin-top:44px"><div class="rule gr"><p class="label g">Planner rules</p><ul class="tight" style="font-size:34px"><li>Every task lists its files: we already do this</li><li>Shared files or producer → consumer? Same lane</li><li>Hot spots get their own task, in wave 0</li></ul></div><div class="rule"><p class="label">.NET hot spots</p><ul class="tight" style="font-size:34px"><li>Program.cs and DI registration</li><li>EF migrations and model snapshot</li><li>.csproj, Directory.Packages.props</li></ul></div></div>
+<p class="note src">NP-Bench scheduling planner: 13 → 0 merge conflicts, 1/9 → 9/9 clean integrations (Muku, Oct 2026)</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Vorschlag für einen neuen Schritt am Ende der Planung: ein Laufplan über alle Tickets, die heute Nacht laufen sollen.
+So geht es: Jeder freigegebene Plan nennt schon seine Dateien (Folie Aufgabenaufbau). Der Planer legt die Dateilisten aller Tickets übereinander. Überschneiden sich zwei Tickets oder baut eines auf dem anderen auf (Producer vor Consumer), kommen sie in dieselbe Spur und laufen nacheinander. Disjunkte Tickets laufen parallel. Die Merge-Reihenfolge folgt derselben Abhängigkeit.
+Welle 0, Verträge zuerst: Dateien, an denen alle hängen, bekommen eine eigene kleine Aufgabe, die zuerst gemergt wird: neue Interfaces, DTOs, die EF-Migration, die DI-Registrierung. Danach können die Feature-Tickets parallel dagegen bauen. Co-Coder macht genau das: Hub-Dateien mit vielen Abhängigen kommen in eigene Gruppen, damit sie keine Kette verlängern.
+.NET-Hotspots, die erfahrungsgemäß kollidieren: Program.cs bzw. Service-Registrierung, EF-Core-Migrationen und vor allem die ModelSnapshot-Datei (zwei parallele Migrationen kollidieren dort immer), .csproj und Directory.Packages.props, gemeinsame resx- und appsettings-Dateien. Hilfreich auch technisch: Registrierungen pro Feature in eigene Extension-Methoden auslagern, dann fasst jedes Ticket seine eigene Datei an.
+Beleg: NP-Bench (Sumanyu Muku, arXiv 2610.07261, Oktober 2026). Der Planer teilt Arbeit anhand deklarierter Dateibereiche in Batches ohne Überschneidung und ordnet Merges Producer vor Consumer. Ergebnis: saubere Integration in 9 von 9 Szenarien statt 1 von 9 ohne Koordination, 0 statt 13 Konflikte. Reaktive Konfliktwarnungen während des Laufs halfen kaum (4 von 9, 12 Konflikte): sie kommen zu spät. Einschränkung: Die Dateibereiche sind dort von Hand deklariert. Bei uns liefert sie der Plan.
+Weitere Praxis: Anthropic hat einen C-Compiler mit 16 parallelen Claude-Instanzen gebaut (Nicholas Carlini, Februar 2026). Koordination über Lock-Dateien pro Aufgabe in current_tasks/; Merge-Konflikte waren häufig. Beim Linux-Kernel haben alle Agents denselben Fehler gefunden und sich gegenseitig die Fixes überschrieben, bis die Arbeit nach Dateien aufgeteilt wurde. Cursor (Wilson Lin, Januar 2026): Locks auf eine gemeinsame Aufgabendatei machten aus 20 Agents effektiv zwei bis drei; geholfen hat die Trennung in Planer, die Aufgaben schneiden, und Worker, die sie ohne Abstimmung abarbeiten.
+Mögliche sechste Prüfung im Plan-Review: Sind die Dateilisten aller Tickets dieser Nacht verglichen?</aside>
+</section>
