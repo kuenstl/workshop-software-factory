@@ -105,6 +105,9 @@
   "ex-morning",
   "d-verify",
   "hiddenscen",
+  "weakening",
+  "ex-verify",
+  "d-refactor",
   "refactor-why",
   "charact",
   "refactor-loop",
@@ -113,8 +116,7 @@
   "pbt",
   "pbt-refactor",
   "safetyprompts",
-  "weakening",
-  "ex-verify",
+  "ex-refactor",
   "d-promptlab",
   "pl-anatomy",
   "pl-patterns",
@@ -199,7 +201,7 @@
    "start": "d-morning"
   },
   "s9": {
-   "description": "Day 2: Station 4, verification",
+   "description": "Day 2: Station 4, verification: hidden scenarios and test-weakening checks",
    "start": "d-verify"
   },
   "s10": {
@@ -225,6 +227,10 @@
   "s14": {
    "description": "Day 2: lessons learned and closing",
    "start": "d-close"
+  },
+  "s9b": {
+   "description": "Day 2: safe refactoring lab: pin, prove, refactor, compare",
+   "start": "d-refactor"
   }
  },
  "faces": {
