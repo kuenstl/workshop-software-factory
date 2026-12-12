@@ -2,7 +2,7 @@
 <p class="eyebrow">Station 5 · Noise rate</p>
 <h2 style="margin-bottom:20px">Measure noise, or people stop reading</h2>
 <div style="display:grid;grid-template-columns:1040px 1fr;column-gap:72px">
-<div style="display:grid;grid-template-columns:420px 1fr 150px;column-gap:28px;row-gap:8px;align-items:center">
+<div style="display:grid;grid-template-columns:420px 1fr 150px;column-gap:28px;row-gap:22px;align-items:center;align-content:start">
 <p class="label g" style="grid-column:1 / 4;margin:0">Review comments that led to a code change</p>
 <div><p style="font-size:30px;line-height:1.1;margin:0">AI review bots on GitHub</p><p class="src" style="font-size:22px;margin:0">16 tools, 22,326 comments · Sun et al., 2026</p></div>
 <div style="background:var(--tint);height:36px;display:flex"><div style="width:1%;background:var(--ink)"></div><div style="width:18%;background:var(--ink);opacity:.35"></div></div>
@@ -16,26 +16,24 @@
 <div><p style="font-size:30px;line-height:1.1;margin:0">AI reviewer at Beko</p><p class="src" style="font-size:22px;margin:0">4,335 PRs, 3 projects · Cihan et al., 2024</p></div>
 <div style="background:var(--tint);height:36px;display:flex"><div style="width:74%;background:var(--green)"></div></div>
 <p class="big" style="font-size:44px;margin:0">74%</p>
-<p class="label" style="grid-column:1 / 4;margin:14px 0 0">Target for in-house code checkers</p>
-<div><p style="font-size:30px;line-height:1.1;margin:0">Comments acted on</p><p class="src" style="font-size:22px;margin:0">or the checker is put on probation · 2018</p></div>
-<div style="background:var(--tint);height:36px;display:flex"><div style="width:90%;background:var(--ink)"></div></div>
-<p class="big ink" style="font-size:44px;margin:0">≥90%</p>
 </div>
 <div>
 <p class="label g" style="margin:0 0 14px">Time per pull request</p>
-<p class="big" style="font-size:96px;line-height:1">−31%</p>
-<p class="small" style="margin-top:8px">Atlassian: faster, with a tuned reviewer</p>
-<p class="big ink" style="font-size:96px;line-height:1;margin-top:36px">+42%</p>
-<p class="small" style="margin-top:8px">Beko: slower, 3.7 bot comments per PR and a new round after every fix</p>
+<p class="big" style="font-size:80px;line-height:1">−31%</p>
+<p class="small" style="margin-top:8px">Atlassian: 2.1 comments per PR. A second model and a trained filter drop weak comments before posting.</p>
+<p class="big ink" style="font-size:80px;line-height:1;margin-top:36px">+42%</p>
+<p class="small" style="margin-top:8px">Beko: 3.7 unfiltered comments per PR, and a new review round after every fix.</p>
 </div>
 </div>
-<p class="note">Set a target for useless comments and measure it.</p>
+<p class="note">Filter before posting. Track every AI comment: acted on, or ignored?</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Lesart: Jeder Balken ist der Anteil der Review-Kommentare, auf die eine Codeänderung folgte. Unten die Messlatte, die sich eine große Firma für ihre eigenen Code-Checker setzt.
 Rauschquote ist die Schlüsselzahl. Tricorder (Sadowski et al., CACM 2018): Analysatoren müssen unter 10 % „effective false positives“ bleiben (Kommentare, auf die Entwickler nicht reagieren); ab 10 % kommt ein Analysator auf Bewährung, insgesamt liegt die Quote knapp unter 5 %.
 GitHub, Open Source (Sun et al., arXiv 2508.18771, 2026): 16 KI-Review-Actions, 3.002 PRs, 22.326 Kommentare. Je nach Tool führten nur 0,9 % bis 19,2 % der gültigen Kommentare zu einer Änderung, bei menschlichen Kommentaren rund 60 %. Kommentare pro Hunk wirkten besser als pro Datei, manuell ausgelöste besser als automatische.
 Atlassian (Rovo Dev Code Reviewer, ICSE 2026 SEIP, arXiv 2601.01129): Ein-Jahres-Studie über 1.900 Repositories, 38,7 % der Kommentare führten im nächsten Commit zu einer Änderung, mediane PR-Durchlaufzeit −30,8 %, von Menschen geschriebene Kommentare −35,6 %. Das sind Herstellerzahlen. Läuft für Bitbucket Cloud und prüft gegen Jira-Akzeptanzkriterien.
 Beko (Cihan et al., arXiv 2412.18531, 2024): Qodo PR-Agent mit GPT-4 in 3 Projekten, 4.335 PRs. 73,8 % der Bot-Kommentare wurden als gelöst markiert, aber die mittlere Zeit bis zum Schließen eines PRs stieg von 5 h 52 min auf 8 h 20 min (+42 %). Gründe laut Entwicklern: irrelevante Vorschläge, übersehene Fehler und eine neue Review-Runde nach jedem Fix.
+Warum −31 % bei Atlassian und +42 % bei Beko? Der Hauptunterschied ist das Filtern vor dem Posten. Atlassian prüft jeden Kommentar mit einem zweiten Modell auf sachliche Richtigkeit (LLM-as-a-Judge) und filtert danach mit einem Klassifikator, der auf rund 50.000 früheren Kommentaren trainiert ist, ob ein Kommentar umsetzbar ist. Ergebnis: im Schnitt 2,1 Kommentare pro PR, ausgelöst einmal beim Erstellen des PRs. Beko nutzte PR-Agent ohne solchen Filter: 3,65 Kommentare pro PR, und nach jedem Fix lief eine neue Review-Runde. Die Entwickler nannten irrelevante Vorschläge und die wiederholten Runden als Hauptärgernis. In einem der drei Beko-Projekte wurden PRs trotzdem schneller, die Wirkung hängt also auch vom Team ab.
+Kommentare tracken: Für jeden KI-Kommentar festhalten, ob er zu einer Änderung geführt hat oder ignoriert wurde. Daraus ergibt sich die Rauschquote pro Regel und pro Reviewer-Prompt.
 Vorsicht beim Vergleich: unterschiedliche Tools, Modelle und Definitionen von „umgesetzt“. Die Balken zeigen Größenordnungen.
 Botschaft: Ohne gemessene Rauschquote kippt ein KI-Reviewer schnell ins Ignorieren. Ziel setzen (z. B. höchstens 10 bis 20 % nutzlose Kommentare), messen, Regeln nachschärfen.</aside>
 </section>
