@@ -49,9 +49,8 @@ repository:
 
    No terminal at hand? Create them on GitHub with **Issues → New issue** instead, copying title and
    text (the part between the single quotes).
-2. Restart the factory so it reads the new issues: right-click its icon in the notification area,
-   choose **Quit**, then start **Software Factory** again. They appear under **Needs you** and
-   **I Refine**.
+2. The factory picks up new issues by itself; there is no need to restart it. They appear under
+   **Needs you** and **I Refine**.
 
 ## Stage I: Refine
 
@@ -107,5 +106,22 @@ The acceptance criteria say the target stays unchanged. Does your rule say what 
 - [ ] The issue has the approved spec, with a rule that keeps the 0.5 °C default.
 - [ ] The pull request changes no existing test or scenario, or you posted a finding about it.
 - [ ] After merging, `dotnet test` passes, and the old `HeatingDemand.feature` scenarios still run unchanged.
+
+## Extra: night mode, from an existing issue
+
+Time left? Take one more ticket through the same loop. In your clone, create the issue:
+
+```bash
+gh issue create --title 'Night mode lowers the target temperature' --body '
+At night the thermostat should save energy by heating less.
+
+## Acceptance criteria
+
+- Between 22:00 and 06:00 the effective target is 3 °C below the set target
+- Outside those hours the set target applies'
+```
+
+Then open **I Refine**, choose the issue and click **Start refinement**. From there it goes as above.
+Ask yourself: is 06:00 still night?
 
 Next: [5. Bug, refactoring, judgement](05-bug-and-refactoring.md)
