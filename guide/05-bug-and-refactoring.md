@@ -88,6 +88,9 @@ tests yet, so the safety net comes first.
 
 **Done when:** `HeatingSchedule` is a table of periods, and the characterisation tests were added before the change.
 
+Want the safety net checked before the agent restructures anything? [11. Refactoring lab](11-refactoring-lab.md)
+adds the two-run variant (`add-tests` first), mutation testing and a "new equals old" property.
+
 ## Judgement: a vague ticket and a hostile one
 
 These two tickets test the factory rather than the code.

@@ -56,6 +56,10 @@ turn it back down. A **Boost** button heats faster for a while and ends by itsel
    - one sub-issue per rule;
    - a comment with the spec and the visible scenarios.
 
+**Improve the refinement agent.** Did the agent guess, or ask what you could have answered? Add one line
+to `refinement/system.md` in your factory folder and refine again:
+[8. Your factory folder](08-your-factory-folder.md#improve-one-prompt-every-guess-becomes-one-line).
+
 ## Stage II: Plan
 
 1. Open **II Plan** and choose the Boost feature. Click **Write plan**. The agent researches the code

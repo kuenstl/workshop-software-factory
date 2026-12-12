@@ -77,6 +77,9 @@ repository:
 6. Click **Approve and write to GitHub Issues**. The factory writes the sub-issues and the spec
    comment to the existing issue.
 
+Where did the agent guess? Turn each guess into one line of `refinement/system.md`
+([8. Your factory folder](08-your-factory-folder.md#improve-one-prompt-every-guess-becomes-one-line)).
+
 ## Stages II to IV
 
 Plan, implementation and review go as in exercise 3. Follow
