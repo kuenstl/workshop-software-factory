@@ -152,3 +152,4 @@ table.dense td { padding-top: 10px; padding-bottom: 10px; }
 tr.hl { background: var(--mist); }
 .code { border-left: 8px solid var(--green); }
 .box.ink { outline: 3px solid var(--ink); outline-offset: 5px; }
+table.compact td { padding-top: 6px; padding-bottom: 6px; } table.compact th { padding-bottom: 10px; }

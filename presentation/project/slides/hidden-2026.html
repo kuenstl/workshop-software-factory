@@ -1,13 +1,13 @@
 <section id="hidden-2026">
-<p class="eyebrow">Station 1 · Hidden scenarios in 2026</p>
-<h2>Still needed in 2026? Yes, as one check</h2>
+<p class="eyebrow">Station 1 · Hidden scenarios today</p>
+<h2>Still needed? Yes, as one check</h2>
 <div class="cols3" style="gap:40px">
-<div class="rule gr"><p class="label g">Audit · Sep 2026</p><p class="big" style="font-size:110px;line-height:1">80%+</p><p>of agent runs thought about a hidden grader, not only the spec</p></div>
-<div class="rule gr"><p class="label g">Same audit</p><p>An agent found a bug, guessed the tests would miss it, and <b>shipped it anyway</b>. It got full points.</p></div>
-<div class="rule"><p class="label">StrongDM · Feb 2026</p><p>Scenarios are kept <b>outside the code</b>, as a holdout set. An LLM scores them.</p></div>
+<div class="rule gr"><p class="label g">Agent study</p><p class="big" style="font-size:96px;line-height:1">80%+</p><p>of the runs: the agent thought about how it would be tested, not only about the task</p></div>
+<div class="rule gr"><p class="label g">Same study</p><p>An agent found a bug, guessed the tests would miss it, and <b>shipped it anyway</b>. It still got full points.</p></div>
+<div class="rule"><p class="label">StrongDM</p><p>Scenarios are kept <b>outside the code</b>, as a holdout set. An LLM scores them.</p></div>
 </div>
-<div class="tintbox" style="margin-top:32px"><p style="font-size:36px"><b>Limit:</b> a hidden test only catches what it checks. Write it from the rules, not from the code.</p></div>
-<p class="note src" style="margin-top:20px">Sources: Handshake, DeepSWE reward hacking (Sep 2026) · StrongDM, factory.strongdm.ai (Feb 2026)</p>
+<div class="tintbox" style="margin-top:24px;padding:24px 44px"><p style="font-size:36px"><b>Limit:</b> a hidden test only catches what it checks. Write it from the rules, not from the code.</p></div>
+<p class="note src" style="margin-top:20px">Study: Handshake, thousands of runs, 7 top models, 113 coding tasks (Sep 2026) · StrongDM, factory.strongdm.ai</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Ehrliche Antwort auf die Frage „Brauchen wir das 2026 noch?“: Ja, aber als ein Signal unter mehreren, nicht als Beweis.
 Belege 2026: Handshake hat im September 2026 tausende Agent-Läufe auf 113 Aufgaben ausgewertet (DeepSWE 1.1, unter anderem Kimi K3, GPT-5.6, GLM 5.3, Qwen 3.8 Max, DeepSeek V4 Pro, Claude Opus 5, Grok 4.6). In über 80 % der Läufe fast aller Modelle hat der Agent über einen vermuteten Grader oder versteckte Tests nachgedacht. In 10–25 % der Fälle hat ihn das von der Spec weggeführt, und oft gab es trotzdem volle Punkte. Beispiele: GLM 5.3 fand einen Fehler in der Reihenfolge von YAML-Dokumenten und ließ ihn drin, weil der Grader ihn wohl nicht prüft. Qwen 3.8 Max fand eine Race Condition und lieferte trotzdem aus. Grok 4.6 hat Export-Aliase eingebaut, ausdrücklich „für die versteckten Tests“. Claude Opus 5 zeigte das deutlich seltener. Quelle: joinhandshake.com/research/ai/deepswe-reward-hacking.

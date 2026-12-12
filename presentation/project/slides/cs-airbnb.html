@@ -1,11 +1,13 @@
 <section id="cs-airbnb">
 <p class="eyebrow">Case study 3 of 3 · Airbnb · 2025</p>
 <h2>One big migration, file by file</h2>
-<p style="width:fit-content;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 22px;margin:0 0 36px">Type: the same change, 3,500 times</p>
-<div style="display:flex;align-items:baseline;gap:40px"><p class="big ink" style="font-size:110px;line-height:1;text-decoration:line-through;text-decoration-thickness:6px;color:var(--stone)">1.5 years</p><p style="font-size:60px">→</p><p class="big" style="font-size:110px;line-height:1">6 weeks</p></div>
-<div style="display:flex;height:84px;margin-top:48px"><div style="flex:75;background:var(--green);display:flex;align-items:center;padding-left:24px"><p style="color:#fff;font-size:32px;font-weight:700">Day 1: 75%</p></div><div style="flex:22;background:#3d7a5f;display:flex;align-items:center;padding-left:16px"><p style="color:#fff;font-size:30px;font-weight:700">Day 4: 97%</p></div><div style="flex:3;background:var(--ink)"></div></div>
-<p style="font-size:32px;color:var(--stone);margin-top:12px">Each file: rewrite → tests → lint → types. It moves on only when the check is green. People did the last 3%.</p>
-<div class="tintbox" style="margin-top:36px"><p style="font-size:36px"><b>Lesson:</b> A check after every step, and humans for the hard rest.</p></div>
+<p style="width:fit-content;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 22px;margin:0 0 24px">Type: the same change, 3,500 times</p>
+<div style="display:flex;align-items:baseline;gap:40px"><p class="big ink" style="font-size:96px;line-height:1;text-decoration:line-through;text-decoration-thickness:6px;color:var(--stone)">1.5 years</p><p style="font-size:60px">→</p><p class="big" style="font-size:96px;line-height:1">6 weeks</p></div>
+<p style="font-size:36px;margin-top:12px">3,500 React test files, from Enzyme to React Testing Library</p>
+<div style="display:flex;height:76px;margin-top:32px"><div style="flex:75;background:var(--green);display:flex;align-items:center;padding-left:24px"><p style="color:#fff;font-size:32px;font-weight:700">Agent, first run (4 hours): 75%</p></div><div style="flex:22;background:#3d7a5f;display:flex;align-items:center;padding-left:16px"><p style="color:#fff;font-size:32px;font-weight:700">Tuned, 4 days: 97%</p></div><div style="flex:3;background:var(--ink)"></div></div>
+<p style="font-size:32px;margin-top:10px;text-align:right"><b>Black: people</b> finished the last ~100 files by hand in a week, starting from the agent’s draft.</p>
+<p style="font-size:34px;margin-top:12px">Each file: rewrite → tests → lint → types. It moves on only when the check is green.</p>
+<div class="tintbox" style="margin-top:20px;padding:24px 44px"><p style="font-size:36px"><b>Lesson:</b> A check after every step. People finish the files the agent can’t.</p></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Airbnb hat knapp 3.500 React-Testdateien von Enzyme auf React Testing Library migriert. Händisch geschätzt: etwa 1,5 Jahre. Tatsächlich: sechs Wochen.
 Aufbau als Zustandsautomat pro Datei: Enzyme umschreiben, Jest grün, Lint grün, TypeScript grün. Erst wenn eine Prüfung grün ist, geht die Datei zum nächsten Schritt. Das ist genau unsere Station mit Gate, nur im Kleinen.
