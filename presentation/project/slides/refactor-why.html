@@ -1,0 +1,11 @@
+<section id="refactor-why">
+<p class="eyebrow">Station 4 · Why a refactoring needs more than green tests</p>
+<h2>Agents change behaviour while refactoring, and tests miss it</h2>
+<div style="display:flex;gap:72px;"><div style="flex:1"><p class="big" style="font-size:112px;line-height:1">19–35%</p><p class="small" style="margin-top:12px">of model refactorings changed behaviour (six models)</p></div><div style="flex:1"><p class="big ink" style="font-size:112px;line-height:1">21%</p><p class="small" style="margin-top:12px">of those still passed the existing tests</p></div><div style="flex:1"><p class="big" style="font-size:112px;line-height:1">32%</p><p class="small" style="margin-top:12px">of its own behaviour changes, a model called “behaviour preserved”</p></div></div>
+<p class="note">Green tests and the agent’s own review are not enough. The safety net must be checked too.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Warum Refactoring eine eigene Absicherung braucht, mit zwei Studien von 2026.
+(1) Differential Fuzzing (Dristi und Dwyer, University of Virginia, arXiv 2602.15761, Februar 2026, FSE-2026-Workshop LLMTrust): Sechs Sprachmodelle refaktorierten Code; 19 bis 35 % der 3.538 Refactorings verhielten sich danach anders. Etwa 21 % dieser fehlerhaften Refactorings bestanden trotzdem die vorhandene Testsuite. Fazit der Autoren: Wer nur Tests zählt, überschätzt die Gleichwertigkeit.
+(2) Selbst-Review bei Modernisierung (AWS, „Articulate but Wrong“, arXiv 2605.21537, Mai 2026): In 83 von 262 Fällen mit Verhaltensänderung (31,7 %) erklärte dasselbe Modell, das Verhalten sei unverändert. Am häufigsten bei Zahlen-Semantik (Division, Rundung). Manche Modelle beschrieben den Unterschied korrekt und erklärten das Verhalten trotzdem als gleich.
+Einschränkung: Die Studien arbeiten mit kleinen Funktionen (HumanEval, MBPP, APPS) und älteren Modellen. Die Größenordnung reicht aber für die Botschaft: Beim Refactoring prüfen wir das Sicherheitsnetz selbst, nicht nur, ob es grün ist.</aside>
+</section>
