@@ -1,4 +1,4 @@
-# 5. Change an existing feature: adjustable holding band
+# 4. Change an existing feature: adjustable holding band
 
 This time the feature exists and you change it. That is harder than a new feature: the spec has to
 say what changes **and** what stays as it is, and the review has to catch a change that quietly
@@ -9,19 +9,23 @@ breaks today's behaviour.
 Today the thermostat holds the room within a fixed band of 0.5 °C around the target
 (`Thermostat.Hysteresis`). The `HeatingDemand.feature` spec pins exactly that behaviour.
 
-## Create the issue
+## Create the issues
 
-1. In your repository on GitHub, click **Issues → New issue** and create this issue:
+This time the ticket starts as a GitHub issue, written by someone else. The factory reads it from your
+repository:
 
-   **Title**
+- The issue's title and text are the ticket.
+- The list under a heading **Acceptance criteria** is read as the ticket's acceptance criteria.
+- The label **bug** makes it a bug. The factory then picks the bug-fix run type for it.
+- Every issue gets a key: the repository name in capitals, without hyphens, plus the issue number.
+  For `thermostat-anna` issue 3 is `THERMOSTATANNA-3`.
 
-   ```text
-   Let installers set the holding band per room
-   ```
+1. Open a terminal in your clone (`cd thermostat-<your-name>`). `gh` creates the issues in the
+   repository of the folder you are in. Run both commands; each one prints the new issue's address.
+   The second issue is for the [second example](#second-example-the-safe-target-range) at the end.
 
-   **Text**
-
-   ```markdown
+   ```bash
+   gh issue create --title 'Let installers set the holding band per room' --body '
    Today the thermostat holds the room within a fixed band of 0.5 °C around the target. In rooms
    with floor heating the heating switches on and off too often; in old buildings the band is too
    narrow to be comfortable. Installers want to set the band per thermostat, between 0.2 °C and
@@ -30,11 +34,24 @@ Today the thermostat holds the room within a fixed band of 0.5 °C around the ta
    ## Acceptance criteria
 
    - The band can be set per thermostat between 0.2 °C and 2.0 °C
-   - Without a setting the band is 0.5 °C, as today
+   - Without a setting the band is 0.5 °C, as today'
    ```
 
-2. Restart the factory so it reads the new issue: right-click its icon in the notification area,
-   choose **Quit**, then start **Software Factory** again.
+   ```bash
+   gh issue create --title 'Reject target temperatures outside the safe range' --body '
+   Users must not be able to set a target that is unsafe for the heating system or the room.
+
+   ## Acceptance criteria
+
+   - A target below 5 °C or above 30 °C is rejected
+   - A rejected target leaves the current target unchanged'
+   ```
+
+   No terminal at hand? Create them on GitHub with **Issues → New issue** instead, copying title and
+   text (the part between the single quotes).
+2. Restart the factory so it reads the new issues: right-click its icon in the notification area,
+   choose **Quit**, then start **Software Factory** again. They appear under **Needs you** and
+   **I Refine**.
 
 ## Stage I: Refine
 
@@ -63,10 +80,10 @@ Today the thermostat holds the room within a fixed band of 0.5 °C around the ta
 
 ## Stages II to IV
 
-Plan, implementation and review go as in exercise 4. Follow
-[Stage II: Plan](04-new-feature.md#stage-ii-plan),
-[Stage III: Implementation](04-new-feature.md#stage-iii-implementation) and
-[Stage IV: Review](04-new-feature.md#stage-iv-review).
+Plan, implementation and review go as in exercise 3. Follow
+[Stage II: Plan](03-new-feature.md#stage-ii-plan),
+[Stage III: Implementation](03-new-feature.md#stage-iii-implementation) and
+[Stage IV: Review](03-new-feature.md#stage-iv-review).
 
 In the review, check one thing more than last time. **Did the pull request change an existing test or
 an existing scenario?** Open `HeatingDemand.feature` and the `*Tests.cs` files in the diff. A
@@ -75,8 +92,9 @@ weakening a test. If it happened, post it as a finding and do not merge.
 
 ## Second example: the safe target range
 
-Issue 2 of the [backlog](03-backlog.md) changes `SetTarget`, which today accepts any value. Refine it
-the same way. The design question is what "rejected" means:
+The issue "Reject target temperatures outside the safe range", which you created above, changes
+`SetTarget`, which today accepts any value. Refine it the same way. The design question is what
+"rejected" means:
 
 - an exception;
 - a clamp to the nearest limit;
@@ -90,4 +108,4 @@ The acceptance criteria say the target stays unchanged. Does your rule say what 
 - [ ] The pull request changes no existing test or scenario, or you posted a finding about it.
 - [ ] After merging, `dotnet test` passes, and the old `HeatingDemand.feature` scenarios still run unchanged.
 
-Next: [6. Bug, refactoring, judgement](06-bug-and-refactoring.md)
+Next: [5. Bug, refactoring, judgement](05-bug-and-refactoring.md)

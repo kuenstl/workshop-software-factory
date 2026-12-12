@@ -130,6 +130,7 @@
   "refactor-why",
   "charact",
   "refactor-loop",
+  "mutation-explain",
   "mutation",
   "mutation-agent",
   "pbt",

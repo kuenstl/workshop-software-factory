@@ -43,4 +43,4 @@ check whether the agent kept to it.
 - [ ] You can explain when the thermostat answers Heat, Hold and Off for a target of 20 °C.
 - [ ] You found the class without tests and the method that misbehaves without data.
 
-Next: [3. The backlog](03-backlog.md)
+Next: [3. A new feature](03-new-feature.md)

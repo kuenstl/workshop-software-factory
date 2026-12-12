@@ -1,4 +1,4 @@
-# 4. A new feature: Boost
+# 3. A new feature: Boost
 
 You take one new feature through all four stages, from an idea in your own words to a merged pull
 request. The feature is new to the thermostat, so no issue exists yet: the factory creates it when
@@ -102,4 +102,24 @@ never pushes itself.
 - [ ] In your clone, `git pull` and `dotnet test` pass, and `Features/` has a scenario for Boost.
 - [ ] You can name one thing in the plan or the pull request that you would have done differently.
 
-Next: [5. Change an existing feature](05-refine-existing-feature.md)
+## Extra: night mode, from an existing issue
+
+Time left? Take a ticket that already exists as a GitHub issue through the same loop. In your clone,
+create the issue:
+
+```bash
+gh issue create --title 'Night mode lowers the target temperature' --body '
+At night the thermostat should save energy by heating less.
+
+## Acceptance criteria
+
+- Between 22:00 and 06:00 the effective target is 3 °C below the set target
+- Outside those hours the set target applies'
+```
+
+Restart the factory so it reads the new issue: right-click its icon in the notification area, choose
+**Quit**, then start **Software Factory** again. Then open **I Refine**, choose the issue and click
+**Start refinement**. From there it goes as above, except that the last button in Stage I writes the
+spec to the existing issue. Ask yourself: is 06:00 still night?
+
+Next: [4. Change an existing feature](04-refine-existing-feature.md)
