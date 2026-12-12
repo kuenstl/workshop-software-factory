@@ -10,5 +10,5 @@ Auf Stufe report ändert der Agent keinen Code: triage schlägt für ein Ticket 
 Wer wählt die Laufart? Niemand von Hand. In run-types.yaml steht pro Laufart, welche Jira-Vorgangstypen sie auslösen (issueTypes): Story und Task führen zu implement-ticket, Bug zu fix-bug, Refactoring zu refactor. Beim Schreiben des Plans steht die Laufart schon fest; auf der Plan-Seite kann man sie im Entwurf noch ändern. „Approve and start“ gibt den Plan frei und startet den Lauf sofort, mit der Standard-Promptversion und dem konfigurierten Executor (ADR-0049).
 Die drei Laufarten auf Stufe report brauchen keinen Plan und starten mit einem Knopf dort, wo die Aufgabe liegt: Triage auf der Ticket-Seite, Tech-Debt-Scan und Retrospektive auf der Metrik-Seite.
 Versionen gegeneinander testen (A/B) geht weiter im Prompt Lab; das ist ein Experiment, kein normaler Start.
-Für den Workshop reichen implement-ticket und refactor; die anderen zeigen, wohin die Linie wachsen kann.</aside>
+Für den Workshop reichen implement-ticket, add-tests und refactor: Das Refactoring-Beispiel läuft an Tag 1 als add-tests (nur Charakterisierungstests) und an Tag 2 im Refactoring-Lab als refactor; die anderen zeigen, wohin die Linie wachsen kann.</aside>
 </section>
