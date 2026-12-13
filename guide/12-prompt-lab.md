@@ -5,8 +5,8 @@ versions on the same ticket, and compare what each produced.
 
 ## Before you start
 
-You need a ticket with an **approved plan** (for example the Boost feature of
-[exercise 5](05-new-feature.md) or the holding band of [exercise 6](06-refine-existing-feature.md)).
+You need a ticket with an **approved plan** (for example the Boost feature or the holding band,
+refined in [exercise 5](05-refine.md) and planned in [exercise 6](06-implement.md#stage-ii-plan)).
 The prompt lab starts extra runs of such a ticket; it does not replace the run that starts when a
 plan is approved.
 

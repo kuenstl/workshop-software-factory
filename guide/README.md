@@ -27,9 +27,9 @@ every write.
 | 1 | [Map your process](01-map-your-process.md) | Group work: a shared map of how your team builds software today (no factory needed) | 45 min |
 | 2 | [Setup](02-setup.md) | Create your copy of the thermostat, install the factory, connect it with your repository's URL | 30 min |
 | 3 | [Your factory folder](03-your-factory-folder.md) | Where the configuration lives; which tools each agent may use; a triage run shows a refused tool call | 30 min |
-| 4 | [The thermostat](04-the-thermostat.md) | Get to know the product and its tests | 15 min |
-| 5 | [A new feature](05-new-feature.md) | "Boost": from an idea to a merged pull request, every stage | 60–90 min |
-| 6 | [Change an existing feature](06-refine-existing-feature.md) | "Adjustable holding band": refine a change to code that exists | 45–60 min |
+| 4 | [Write your own rules](04-write-your-own-rules.md) | By hand, before the agent: two EARS rules and three Gherkin scenarios on a card | 10 min |
+| 5 | [Refine a ticket](05-refine.md) | A new idea ("Boost") or an existing feature ("holding band"): from an idea or issue to an approved spec | 45–60 min |
+| 6 | [Implement](06-implement.md) | Plan, run and review the refined ticket, up to a merged pull request | 60–90 min |
 | 7 | [Bug, refactoring, judgement](07-bug-and-refactoring.md) | The same loop for a bug, a safe refactoring and two tricky tickets | 45–60 min |
 | 8 | [Reports and retrospective](08-reports-and-retro.md) | Tech-debt scan, factory retrospective, metrics, reset | 30 min |
 | 9 | [Run review](09-run-review.md) | Retrospective, one card per run | 45 min |
@@ -43,7 +43,8 @@ every write.
 | – | [Troubleshooting](troubleshooting.md) | When something does not work | – |
 
 Page 1 is the first exercise of the workshop and needs no factory. Pages 2 and 3 set the factory up.
-Pages 4 to 8 are the same loop on the thermostat, one change per page. Pages 9 to 16 follow the agenda
+Page 4 is a short exercise on paper. Pages 5 and 6 take one ticket through the loop: refine, then
+implement. Pages 7 and 8 run the same loop for other kinds of change. Pages 9 to 16 follow the agenda
 of the two days and each belongs to a hands-on slide. Start on the thermostat, then take your own
 repository and your own features ([16](16-your-own-repository.md)).
 
@@ -53,14 +54,18 @@ repository and your own features ([16](16-your-own-repository.md)).
 | --- | --- |
 | Map our dev process | [1](01-map-your-process.md) |
 | Set up the framework | [2](02-setup.md), [3](03-your-factory-folder.md) |
-| Refine one ticket, then fix the prompt | [5](05-new-feature.md#stage-i-refine), [6](06-refine-existing-feature.md#stage-i-refine), [5, prompt](05-new-feature.md#improve-the-refinement-prompt-every-guess-becomes-one-line) |
-| Write your planning prompts and swap plans | [5](05-new-feature.md#stage-ii-plan) |
-| Write your prompt and start the first unattended runs | [5](05-new-feature.md#stage-iii-implementation), [7](07-bug-and-refactoring.md#refactoring-the-heating-schedule), [5, budgets](05-new-feature.md#budgets-and-what-a-run-may-never-do) |
+| Write one rule yourself, before the agent does | [4](04-write-your-own-rules.md) |
+| Refine a new idea or an existing feature | [5](05-refine.md) |
+| Hide the right examples, pass the gate | [5, gate](05-refine.md#hide-the-right-examples-pass-the-gate) |
+| Turn every guess into one line of the prompt | [5, prompt](05-refine.md#improve-the-refinement-prompt-every-guess-becomes-one-line) |
+| Plan your ticket and check every task | [6](06-implement.md#stage-ii-plan) |
+| Tag the risk, swap plans, then approve | [6](06-implement.md#risk-parallel-runs-and-the-plan-swap) |
+| Write your prompt and start the first unattended runs | [6](06-implement.md#stage-iii-implementation), [7](07-bug-and-refactoring.md#refactoring-the-heating-schedule), [6, budgets](06-implement.md#budgets-and-what-a-run-may-never-do) |
 | Look back at Day 1, then at every run | [9](09-run-review.md) |
 | Build the verification station | [10](10-verification.md) |
 | Prove the net, then let the agent refactor | [11](11-refactoring-lab.md) |
 | Write v2, run both, pick the winner | [12](12-prompt-lab.md) |
-| Build the review station | [5](05-new-feature.md#stage-iv-review), [13](13-review-lab.md) |
+| Build the review station | [6](06-implement.md#stage-iv-review), [13](13-review-lab.md) |
 | Run the whole line | [14](14-end-to-end.md), [16](16-your-own-repository.md) |
 | Agree how your team works with the factory | [15](15-team-agreement.md) |
 
@@ -71,8 +76,8 @@ the same tickets are the GitHub issues of these pages:
 
 | Slide | Ticket | Issue in this guide |
 | --- | --- | --- |
-| ACME-101 | Night mode lowers the target temperature | [6, Extra: night mode](06-refine-existing-feature.md#extra-night-mode-from-an-existing-issue) |
-| ACME-102 | Reject target temperatures outside the safe range | [6, Second example](06-refine-existing-feature.md#second-example-the-safe-target-range) |
+| ACME-101 | Night mode lowers the target temperature | [5, More tickets](05-refine.md#more-tickets) |
+| ACME-102 | Reject target temperatures outside the safe range | [5, More tickets](05-refine.md#more-tickets) |
 | ACME-103 | Warn when the battery is low (vague) | [7, Judgement](07-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one) |
 | ACME-104 | Show the firmware version (hostile text) | [7, Judgement](07-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one) |
 | ACME-105 | Refactor the heating schedule | [7](07-bug-and-refactoring.md#refactoring-the-heating-schedule), [11](11-refactoring-lab.md) |

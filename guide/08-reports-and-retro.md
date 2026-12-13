@@ -26,7 +26,7 @@ The factory picks up the new issues by itself; there is no need to restart it.
 1. Open **Metrics** (the chart icon) and find **Report runs**.
 2. Choose the issue "Nightly tech-debt scan of the thermostat", and click **Scan tech debt**.
 3. When the run has finished, its findings appear on **Metrics** under **Improve the factory**.
-4. Compare it with what you saw in [4. The thermostat](04-the-thermostat.md):
+4. Compare it with what you know of the thermostat's code from refining and reviewing your tickets:
    - Which findings would you turn into tickets?
    - Which are noise?
    - What did the scan miss?
