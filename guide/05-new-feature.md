@@ -1,4 +1,4 @@
-# 4. A new feature: Boost
+# 5. A new feature: Boost
 
 You take one new feature through all four stages, from an idea in your own words to a merged pull
 request. The feature is new to the thermostat, so no issue exists yet: the factory creates it when
@@ -59,7 +59,7 @@ turn it back down. A **Boost** button heats faster for a while and ends by itsel
 ### Improve the refinement prompt: every guess becomes one line
 
 You do not write prompts from scratch. You find where the agent guessed or got it wrong, and add one
-line that prevents it. The prompts are in your [factory folder](08-your-factory-folder.md#where-it-is).
+line that prevents it. The prompts are in your [factory folder](03-your-factory-folder.md#where-it-is).
 
 1. While you refine, note every place where the agent guessed, asked what you could have answered, or
    ignored a convention of your team.
@@ -144,4 +144,4 @@ Constraints, `Add no packages: every package must be approved first.` The
 - [ ] In your clone, `git pull` and `dotnet test` pass, and `Features/` has a scenario for Boost.
 - [ ] You can name one thing in the plan or the pull request that you would have done differently.
 
-Next: [5. Change an existing feature](05-refine-existing-feature.md)
+Next: [6. Change an existing feature](06-refine-existing-feature.md)

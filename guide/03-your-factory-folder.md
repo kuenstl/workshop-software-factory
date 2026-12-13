@@ -1,9 +1,9 @@
-# 8. Your factory folder: what each agent may do
+# 3. Your factory folder: what each agent may do
 
 Everything a team changes in the factory lives in one folder, `factory/`, and not in C#: prompts,
 run types, budgets and risk zones. In this exercise you only **read** it: find the folder and check
 which tools each agent gets. You change prompts later, one station at a time
-([4. A new feature](04-new-feature.md)). The agents cannot change the folder themselves: `factory/` is
+([5. A new feature](05-new-feature.md)). The agents cannot change the folder themselves: `factory/` is
 a protected path of every run type.
 
 ## Where it is
@@ -31,7 +31,7 @@ always tell which prompts a run used.
 
 | File | What it controls | Used in |
 | --- | --- | --- |
-| `refinement/system.md` | The refinement agent: how it grills you, how it writes rules and examples | [4](04-new-feature.md#stage-i-refine), [5](05-refine-existing-feature.md#stage-i-refine) |
+| `refinement/system.md` | The refinement agent: how it grills you, how it writes rules and examples | [5](05-new-feature.md#stage-i-refine), [6](06-refine-existing-feature.md#stage-i-refine) |
 | `refinement/spec-template.md` | The form of the spec | Stage I |
 | `planning/research.md`, `plan.md`, `split.md` | Research, writing the plan, splitting a task that is too large | Stage II |
 | `prompts/<run type>/vN.md` | The prompt of a run, one folder per run type; only `implement-ticket` has v1 to v3 | Stage III |
@@ -100,4 +100,4 @@ use a machine and a repository that you may lose.
 - [ ] Your table says for every agent what it may read, write and run, and that none can push.
 - [ ] You wrote down the result of the web-access test.
 
-Next: [9. Run review](09-run-review.md)
+Next: [4. The thermostat](04-the-thermostat.md)

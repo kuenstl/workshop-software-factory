@@ -2,7 +2,7 @@
 
 A refactoring must not change behaviour, and `HeatingSchedule` has no tests. This exercise builds a
 safety net, tests the net, and only then lets the agent restructure the code. It takes the
-refactoring of [exercise 6](06-bug-and-refactoring.md#refactoring-the-heating-schedule) one step
+refactoring of [exercise 7](07-bug-and-refactoring.md#refactoring-the-heating-schedule) one step
 further: there the agent pins and restructures in one run; here you check the net in between.
 
 The steps:
@@ -21,7 +21,7 @@ and `dotnet-tools.json` are protected paths).
 
 ## Create the issues
 
-If you did not create the refactoring issue in exercise 6, create it now. Create the second one for
+If you did not create the refactoring issue in exercise 7, create it now. Create the second one for
 step 3:
 
 ```bash
@@ -37,7 +37,7 @@ Replace the conditions with a table of comfort and away periods per day. Behavio
 
 ## 1. Pin: the agent records today's behaviour
 
-1. Refine the issue as in exercise 6: tick **Behaviour must not change (refactoring)**, and **Check
+1. Refine the issue as in exercise 7: tick **Behaviour must not change (refactoring)**, and **Check
    against today's code** must pass for every scenario.
 2. In **II Plan**, under **Another run type**, choose **Add missing tests for existing behaviour
    without changing production code.** The run type shows as `add-tests`. Do this before you approve.

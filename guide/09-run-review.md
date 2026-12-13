@@ -28,7 +28,7 @@ Read in three steps, always in this order:
 2. **Evidence**: **How it stopped**, **Checks**, **Open questions**, **Tests**. The agent's own summary
    is a claim, not evidence.
 3. **Code**: the **Patch**, high-risk files first. Risk comes from the paths in
-   [`risk-zones.yaml`](08-your-factory-folder.md#what-is-in-it): `HeatingSchedule.cs` is high.
+   [`risk-zones.yaml`](03-your-factory-folder.md#what-is-in-it): `HeatingSchedule.cs` is high.
 
 A confident summary makes you accept too much. Your written guess keeps you honest.
 
@@ -44,7 +44,7 @@ Hang each failed run's card under the station where the cause lies. Do not blame
 | IV Review | A bad change would have gone through |
 
 A timeout or a laptop that went to sleep is a setup problem, not a station. The fix goes into the
-station's prompt or gate ([8. Your factory folder](08-your-factory-folder.md)), not into a bigger
+station's prompt or gate ([3. Your factory folder](03-your-factory-folder.md)), not into a bigger
 model.
 
 ## Metrics of the runs
