@@ -56,9 +56,22 @@ turn it back down. A **Boost** button heats faster for a while and ends by itsel
    - one sub-issue per rule;
    - a comment with the spec and the visible scenarios.
 
-**Improve the refinement agent.** Did the agent guess, or ask what you could have answered? Add one line
-to `refinement/system.md` in your factory folder and refine again:
-[8. Your factory folder](08-your-factory-folder.md#improve-one-prompt-every-guess-becomes-one-line).
+### Improve the refinement prompt: every guess becomes one line
+
+You do not write prompts from scratch. You find where the agent guessed or got it wrong, and add one
+line that prevents it. The prompts are in your [factory folder](08-your-factory-folder.md#where-it-is).
+
+1. While you refine, note every place where the agent guessed, asked what you could have answered, or
+   ignored a convention of your team.
+2. Add **one** line per gap to `refinement/system.md`, with the reason. For example, the agent asked
+   for the unit of the target again and again:
+   `Temperatures are in °C, one decimal; do not ask for the unit.`
+3. Check **Health & settings**: the factory folder must still be valid. Refine the same idea again and
+   compare.
+4. Share your best line with the other teams.
+
+The list of guesses is the real result: it shows which knowledge lives only in your team's heads and
+belongs in a prompt or a document such as the repository's `AGENTS.md`.
 
 ## Stage II: Plan
 
@@ -70,6 +83,11 @@ to `refinement/system.md` in your factory folder and refine again:
    - **Plan review**: five checks. All must pass before you can approve.
    - The **run type**: `implement-ticket` for a new feature. **Another run type** changes it.
 3. Click **Approve and start**. The run starts at once; **Follow it on Implementation** takes you there.
+
+**Improve the planning prompt.** Did the plan miss something you had to add by hand? Add one line to
+`planning/plan.md` (or `research.md`) in your factory folder, with the reason. For example, the plan
+named no test file: `Every task names the test file it changes, because a task without a test cannot
+be checked.`
 
 ## Stage III: Implementation
 
@@ -87,6 +105,26 @@ takes a few minutes. Then read the run's page from top to bottom:
 
 When the checks pass, the factory pushes a branch to your repository and opens a pull request. The agent
 never pushes itself.
+
+### Budgets and what a run may never do
+
+Before you leave a run alone, check what it is allowed:
+
+1. In `run-types.yaml` read the entry of `implement-ticket`: `budget` (`maxAiCredits` and
+   `timeoutMinutes`), `maxPatchLines` and `protectedPaths`. Set `timeoutMinutes` so that a run ends
+   within about 30 minutes.
+2. In `budgets.yaml` set `maxParallelRuns` to the number of runs your laptop handles at once.
+3. After the run, open the **Audit log** and find the push of its branch `factory/<ticket>-<run>`: only
+   the factory pushes, and never to `main`.
+
+### Improve the run prompt
+
+The prompt of a run is `prompts/implement-ticket/vN.md`. To change it, copy the newest version to the
+next number (for example `v3.md` to `v4.md`), add one line per gap you saw in the run, and set
+`defaultPromptVersion` of `implement-ticket` in `run-types.yaml` to the new version. Every run prompt keeps the sections `## Goal`, `## Constraints`,
+`## Definition of done` and `## When blocked`. For example, the run added a NuGet package: under
+Constraints, `Add no packages: every package must be approved first.` The
+[prompt lab](12-prompt-lab.md) compares two versions side by side.
 
 ## Stage IV: Review
 

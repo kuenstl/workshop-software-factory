@@ -78,7 +78,7 @@ repository:
    comment to the existing issue.
 
 Where did the agent guess? Turn each guess into one line of `refinement/system.md`
-([8. Your factory folder](08-your-factory-folder.md#improve-one-prompt-every-guess-becomes-one-line)).
+([4, Improve the refinement prompt](04-new-feature.md#improve-the-refinement-prompt-every-guess-becomes-one-line)).
 
 ## Stages II to IV
 

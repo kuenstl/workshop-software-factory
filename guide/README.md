@@ -31,7 +31,7 @@ every write.
 | 5 | [Change an existing feature](05-refine-existing-feature.md) | "Adjustable holding band": refine a change to code that exists | 45–60 min |
 | 6 | [Bug, refactoring, judgement](06-bug-and-refactoring.md) | The same loop for a bug, a safe refactoring and two tricky tickets | 45–60 min |
 | 7 | [Reports and retrospective](07-reports-and-retro.md) | Tech-debt scan, factory retrospective, metrics, reset | 30 min |
-| 8 | [Your factory folder](08-your-factory-folder.md) | Where the prompts, budgets and risk zones live; improve a prompt | 30 min |
+| 8 | [Your factory folder](08-your-factory-folder.md) | Where the configuration lives; which tools each agent may use; web-access test | 30 min |
 | 9 | [Run review](09-run-review.md) | Retrospective, one card per run | 45 min |
 | 10 | [Verification](10-verification.md) | Hidden scenarios, the patch guard, a cheat attempt | 20–30 min |
 | 11 | [Refactoring lab](11-refactoring-lab.md) | Pin, sort, prove (Stryker.NET), refactor, compare (FsCheck) | 45–60 min |
@@ -52,9 +52,9 @@ to a hands-on slide. Start on the thermostat, then take your own repository and 
 | --- | --- |
 | Map our dev process | [1](01-map-your-process.md) |
 | Set up the framework | [2](02-setup.md), [8](08-your-factory-folder.md) |
-| Refine one ticket, then fix the prompt | [4](04-new-feature.md#stage-i-refine), [5](05-refine-existing-feature.md#stage-i-refine), [8](08-your-factory-folder.md#improve-one-prompt-every-guess-becomes-one-line) |
-| Write your planning prompts and swap plans | [4](04-new-feature.md#stage-ii-plan), [8](08-your-factory-folder.md) |
-| Write your prompt and start the first unattended runs | [4](04-new-feature.md#stage-iii-implementation), [6](06-bug-and-refactoring.md#refactoring-the-heating-schedule), [8](08-your-factory-folder.md#budgets-and-what-a-run-may-never-do) |
+| Refine one ticket, then fix the prompt | [4](04-new-feature.md#stage-i-refine), [5](05-refine-existing-feature.md#stage-i-refine), [4, prompt](04-new-feature.md#improve-the-refinement-prompt-every-guess-becomes-one-line) |
+| Write your planning prompts and swap plans | [4](04-new-feature.md#stage-ii-plan) |
+| Write your prompt and start the first unattended runs | [4](04-new-feature.md#stage-iii-implementation), [6](06-bug-and-refactoring.md#refactoring-the-heating-schedule), [4, budgets](04-new-feature.md#budgets-and-what-a-run-may-never-do) |
 | Look back at Day 1, then at every run | [9](09-run-review.md) |
 | Build the verification station | [10](10-verification.md) |
 | Prove the net, then let the agent refactor | [11](11-refactoring-lab.md) |

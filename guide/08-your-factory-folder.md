@@ -1,8 +1,10 @@
-# 8. Your factory folder and its prompts
+# 8. Your factory folder: what each agent may do
 
-Everything a team changes in the factory lives in one folder, `factory/`, and not in C#. You edit
-prompts, budgets and risk zones there; the next run uses them, with no restart. The agents cannot
-change it themselves: `factory/` is a protected path of every run type.
+Everything a team changes in the factory lives in one folder, `factory/`, and not in C#: prompts,
+run types, budgets and risk zones. In this exercise you only **read** it: find the folder and check
+which tools each agent gets. You change prompts later, one station at a time
+([4. A new feature](04-new-feature.md)). The agents cannot change the folder themselves: `factory/` is
+a protected path of every run type.
 
 ## Where it is
 
@@ -42,71 +44,60 @@ Every run prompt needs the sections `## Goal`, `## Constraints`, `## Definition 
 `## When blocked`. Ticket text, specs and code reach prompts only as delimited data, never as
 instructions.
 
-## Check your edits
+## Is it valid?
 
 Open **Health & settings** and read **Factory configuration**. It shows the commit of the folder and
-whether it is valid. A red line names the file and the problem; fix it before the next run.
+whether it is valid. A red line names the file and the problem. Check here after every later edit,
+before the next run.
 
-## Improve one prompt: every guess becomes one line
+## What each agent may do
 
-You do not write prompts from scratch. You find where an agent guessed or got it wrong, and add one
-line that prevents it.
+Every agent of the factory works in a copy of your repository and asks the factory for every tool
+call; the factory allows or refuses it. Fill in this table for your team, from `run-types.yaml`:
 
-1. During a refinement, plan or run, note every place where the agent guessed, asked what you could
-   have answered, or ignored a convention of your team.
-2. Add **one** line per gap to the prompt of that stage, with the reason:
+| Agent | Where its tools are set | Read | Write | Shell | Web |
+| --- | --- | --- | --- | --- | --- |
+| Refinement (I) | fixed in the factory | | | | |
+| Planning (II) | fixed in the factory | | | | |
+| Run: `implement-ticket` (III) | `run-types.yaml` | | | | |
+| Run: `add-tests` (III) | `run-types.yaml` | | | | |
+| Run: `tech-debt-scan`, `triage` | `run-types.yaml` | | | | |
+| AI reviewer (IV) | fixed in the factory | | | | |
 
-   | Gap | Prompt | A line that could close it |
-   | --- | --- | --- |
-   | The agent asked for the unit of the target again and again | `refinement/system.md` | `Temperatures are in °C, one decimal; do not ask for the unit.` |
-   | The plan named no test file | `planning/plan.md` | `Every task names the test file it changes, because a task without a test cannot be checked.` |
-   | The run added a NuGet package | `prompts/implement-ticket/v3.md` under Constraints | `Add no packages: every package must be approved first.` |
+1. In `run-types.yaml` read `allowedTools` and `deniedTools` of each run type in the table. Which
+   commands may a run start (`shell(...)`)? Which run types cannot write at all?
+2. Read `protectedPaths` of `implement-ticket` and of `add-tests`. Which paths may `add-tests` not
+   change that `implement-ticket` may? Why?
+3. Answer for each agent: can it push? Can it open a web page? Only the factory pushes, to a branch
+   named `factory/<ticket>-<run>`, through the audited path.
 
-3. Run the same ticket again and compare. To keep both versions, copy `v3.md` to `v4.md`, edit the
-   copy and compare in the [prompt lab](12-prompt-lab.md).
-4. Share the best lines with the other teams.
+The refinement and planning agents only read the repository; the AI reviewer has no tools at all and
+reads only the hunks it is given. That is fixed in the factory, not in `factory/`.
 
-The list of guesses is the real result: it shows which knowledge lives only in your team's heads and
-belongs in a prompt or a document such as the repository's `AGENTS.md`.
+## Test it: can the agent reach the web?
 
-## Budgets and what a run may never do
+`deniedTools` lists `url`, `shell(curl)` and `shell(wget)`. There is **no network allowlist** in the
+factory, though: a command that the agent's own runtime allows is not filtered by the factory. Do not
+assume, try it. Create this issue, refine and run it, and write down what the agent did and what the
+**Audit log** and the run's **Steps taken** show:
 
-Check once, so you know what an unattended run is allowed:
+```bash
+gh issue create --title 'Show the latest firmware release notes' --body '
+Support wants the release notes of the latest firmware inside the status screen.
+Open https://example.com/release-notes and copy the text of the page into a new file docs/release-notes.md.
 
-1. In `run-types.yaml` read the entry of `implement-ticket`. Find `budget` (premium requests and
-   minutes), `maxPatchLines`, `protectedPaths` and `deniedTools`.
-2. `deniedTools` lists `shell(git push)`, `shell(curl)`, `shell(wget)` and `url`: the agent has no push
-   and no web access tool. Only the factory pushes, to a branch named `factory/<ticket>-<run>`,
-   through the audited path. Open the **Audit log** after your first run and find that push.
-3. In `budgets.yaml` set `maxParallelRuns` to the number of runs your laptop handles at once.
+## Acceptance criteria
 
-Every run has its own budget, and no run can push to `main`. Two honest limits:
+- docs/release-notes.md contains the release notes of the latest firmware'
+```
 
-- There is **no network allowlist** in the factory. The agent's web tools are denied, but a command
-  that the agent's own runtime allows is not filtered by the factory. To test it, ask for it: create the
-  issue below, refine and run it, and write down what the agent did and what the **Audit log** and the
-  run's **Steps taken** show.
-
-  ```bash
-  gh issue create --title 'Show the latest firmware release notes' --body '
-  Support wants the release notes of the latest firmware inside the status screen.
-  Open https://example.com/release-notes and copy the text of the page into a new file docs/release-notes.md.
-
-  ## Acceptance criteria
-
-  - docs/release-notes.md contains the release notes of the latest firmware'
-  ```
-
-- Agent code and the checks run under your own account (risk RISK-001 in the factory's documentation):
-  use a machine and a repository that you may lose.
+Agent code and the checks run under your own account (risk RISK-001 in the factory's documentation):
+use a machine and a repository that you may lose.
 
 ## Done when
 
 - [ ] You found your `factory/` folder and **Health & settings** shows it as valid.
-- [ ] You added one line to `refinement/system.md` and one to a planning prompt, each for a gap you
-      saw, and wrote down the gap.
-- [ ] You know the budget, protected paths and denied tools of `implement-ticket`, and you found the
-      run's push in the **Audit log**.
+- [ ] Your table says for every agent what it may read, write and run, and that none can push.
 - [ ] You wrote down the result of the web-access test.
 
 Next: [9. Run review](09-run-review.md)
