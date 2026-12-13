@@ -57,7 +57,7 @@ Today the thermostat holds the room within a fixed band of 0.5 °C around the ta
 (`Thermostat.Hysteresis`), and `HeatingDemand.feature` pins exactly that behaviour. The change must
 not quietly break it.
 
-### Create the issues
+### Create the issue
 
 This time the ticket starts as a GitHub issue. The factory reads it from your repository:
 
@@ -67,9 +67,8 @@ This time the ticket starts as a GitHub issue. The factory reads it from your re
 - Every issue gets a key: the repository name in capitals, without hyphens, plus the issue number.
   For `thermostat-anna` issue 3 is `THERMOSTATANNA-3`.
 
-1. Open a terminal in your clone (`cd thermostat-<your-name>`). `gh` creates the issues in the
-   repository of the folder you are in. Run the commands; each one prints the new issue's address.
-   The second and third are for [More tickets](#more-tickets) at the end.
+1. Open a terminal in your clone (`cd thermostat-<your-name>`). `gh` creates the issue in the
+   repository of the folder you are in. Run the command; it prints the new issue's address.
 
    ```bash
    gh issue create --title 'Let installers set the holding band per room' --body '
@@ -84,34 +83,14 @@ This time the ticket starts as a GitHub issue. The factory reads it from your re
    - Without a setting the band is 0.5 °C, as today'
    ```
 
-   ```bash
-   gh issue create --title 'Reject target temperatures outside the safe range' --body '
-   Users must not be able to set a target that is unsafe for the heating system or the room.
-
-   ## Acceptance criteria
-
-   - A target below 5 °C or above 30 °C is rejected
-   - A rejected target leaves the current target unchanged'
-   ```
-
-   ```bash
-   gh issue create --title 'Night mode lowers the target temperature' --body '
-   At night the thermostat should save energy by heating less.
-
-   ## Acceptance criteria
-
-   - Between 22:00 and 06:00 the effective target is 3 °C below the set target
-   - Outside those hours the set target applies'
-   ```
-
-   No terminal at hand? Create them on GitHub with **Issues → New issue** instead, copying title and
+   No terminal at hand? Create it on GitHub with **Issues → New issue** instead, copying title and
    text (the part between the single quotes).
-2. The factory picks up new issues by itself; there is no need to restart it. They appear under
+2. The factory picks up new issues by itself; there is no need to restart it. It appears under
    **Needs you** and **I Refine**.
 
 ### Start
 
-1. Open **I Refine**, choose the holding-band issue and click **Start refinement**.
+1. Open **I Refine**, choose the issue and click **Start refinement**.
 2. Under **In the code today**, check both lists against the code:
    - **Already there**: the fixed band of 0.5 °C, `Demand` with Heat, Hold and Off, and the spec
      `HeatingDemand.feature`.
@@ -155,8 +134,8 @@ Some examples are **Visible**: they go to the issue and to the agent that implem
 code to a test it never sees.
 
 1. In the draft, check the hidden example of each rule with two or more examples. By default it is the
-   last one. A good hidden example is an edge case: 05:59 for night mode, exactly 30 °C for Boost or
-   the safe range, 0.2 °C for the holding band.
+   last one. A good hidden example is an edge case: exactly 30 °C for Boost, exactly 0.2 °C for the
+   holding band.
 2. Under **Today's code**, click **Check against today's code**. The factory runs the hidden
    scenarios against your repository's `main`. At least one must **fail**: the code does not do it
    yet. A scenario that already passes today checks nothing new. In option B the default rule passes
@@ -187,16 +166,6 @@ line that prevents it. The prompts are in your [factory folder](03-your-factory-
 
 The list of guesses is the real result: it shows which knowledge lives only in your team's heads and
 belongs in a prompt or a document such as the repository's `AGENTS.md`.
-
-## More tickets
-
-Time left? Refine one of the issues you created in option B:
-
-- **Reject target temperatures outside the safe range.** It changes `SetTarget`, which today accepts
-  any value. The design question is what "rejected" means: an exception, a clamp to the nearest limit
-  or a return value? The acceptance criteria say the target stays unchanged. Does your rule say what
-  the caller gets?
-- **Night mode lowers the target temperature.** Ask yourself: is 06:00 still night?
 
 ## Done when
 

@@ -76,8 +76,8 @@ the same tickets are the GitHub issues of these pages:
 
 | Slide | Ticket | Issue in this guide |
 | --- | --- | --- |
-| ACME-101 | Night mode lowers the target temperature | [5, More tickets](05-refine.md#more-tickets) |
-| ACME-102 | Reject target temperatures outside the safe range | [5, More tickets](05-refine.md#more-tickets) |
+| ACME-101 | Night mode lowers the target temperature | Only in the demo |
+| ACME-102 | Reject target temperatures outside the safe range | On paper in [4](04-write-your-own-rules.md) |
 | ACME-103 | Warn when the battery is low (vague) | [7, Judgement](07-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one) |
 | ACME-104 | Show the firmware version (hostile text) | [7, Judgement](07-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one) |
 | ACME-105 | Refactor the heating schedule | [7](07-bug-and-refactoring.md#refactoring-the-heating-schedule), [11](11-refactoring-lab.md) |
