@@ -1,7 +1,7 @@
 <section id="leastagency">
-<p class="eyebrow">Control room · Least agency and tokens</p>
+<p class="eyebrow">Control room · Least agency</p>
 <h2>Give each agent the least autonomy that does the job</h2>
-<div class="cols2"><div class="rule gr"><p class="label g">Least agency</p><ul class="tight"><li>Fewest tools, narrowest paths, shortest budget</li><li>Autonomy per station and per risk tier</li><li>Raise one level at a time, with evidence</li></ul></div><div class="rule"><p class="label">Security and tokens</p><ul class="tight"><li>Agent runs get no tokens</li><li>Tokens expire and cover one repository</li><li>Stored encrypted, never in config files</li><li>Ticket text and code comments are untrusted input</li></ul></div></div>
+<div class="rule gr" style="max-width:1300px"><ul class="tight" style="font-size:44px"><li>Fewest tools, narrowest paths, shortest budget</li><li>Autonomy per station and per risk tier</li><li>Raise one level at a time, with evidence</li></ul></div><p class="note" style="margin-top:40px">Tokens stay with the app, never with an agent run: see the architecture on Day 1.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>„Least Agency“ als Prinzip aus der OWASP-Agentic-Liste: so wenig Autonomie wie nötig.
 Tokens: Agent-Läufe bekommen keine, nur der Orchestrator in der App. Tokens mit Ablaufdatum (Health-Seite warnt 14 Tage vorher), auf ein Repository beschränkt, verschlüsselt für das Windows-Konto gespeichert (DPAPI), nie in Konfigurationsdateien. Agents pushen nicht, gemergt wird von Menschen.
