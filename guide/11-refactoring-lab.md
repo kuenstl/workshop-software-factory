@@ -5,33 +5,99 @@ restructure the code.
 
 | # | Step | Who |
 | --- | --- | --- |
-| 1 | **Pin**: record what the code does today | agent, run type `add-tests` |
-| 2 | **Sort**: keep, mark as suspected bug, or delete | you |
+| 1 | **Pin**: tests that record what the code does today | agent, run type `add-tests` |
+| 2 | **Sort**: rename, mark as suspected bug, or delete each test | you, in your clone |
 | 3 | **Prove**: mutation testing; tests for the survivors | you and the agent |
 | 4 | **Refactor** behind read-only tests | agent, run type `refactor` |
 | 5 | **Compare**: old and new agree on 1,000 random inputs | you |
 
 You run the tools in steps 3 and 5 yourself: the agent may not add packages.
 
-## 1. Pin
+## Before you start
 
-Use the refactoring issue of [7](07-bug-and-refactoring.md#refactoring-the-heating-schedule) (create it
-there if you have not).
+Open `src/Acme.Thermostat/HeatingSchedule.cs` in your clone (after `git pull` on `main`).
 
-1. Refine it with **Behaviour must not change (refactoring)** ticked; all scenarios must pass on today's
-   code.
-2. In **II Plan**, under **Another run type**, choose **Add missing tests for existing behaviour without
-   changing production code.** (`add-tests`), then **Approve and start**.
-3. Review and merge the pull request when **build** is green.
+- **Nested `if`s, no tests for it:** go on.
+- **Already a table of periods** (you merged the refactoring in [7](07-bug-and-refactoring.md#refactoring-the-heating-schedule)):
+  reset `main` as in [8. Start over](08-reports-and-retro.md#start-over), then create the refactoring issue
+  again with the `gh issue create` command from [7](07-bug-and-refactoring.md).
 
-## 2. Sort
+## 1. Pin: the agent writes tests for today's code
 
-`git pull` and go through the new tests. Label each:
+The agent writes tests that record what `HeatingSchedule` returns today, right or wrong. It does not touch
+the class itself.
 
-- **Specification**: right behaviour. Rename the test after the rule.
-- **Suspected bug**: the code does it, but should not. Keep it, name it so, put it on your list. Try:
-  do `Describe` and `TargetFor` agree at 22:00 on a Wednesday?
-- **Delete**: no caller reaches it.
+1. On **I Refine**, open the issue **Refactor the heating schedule into a table of periods**.
+2. Tick **Behaviour must not change (refactoring)** and click **Check against today's code**. Every
+   scenario must **pass**: they describe today's behaviour. A red one is wrong: correct it with the agent.
+3. Approve the spec.
+4. On **II Plan**, open the plan. Under **Another run type**, choose **Add missing tests for existing
+   behaviour without changing production code.** (shows as `add-tests`). Click **Approve and start**.
+5. When the run has opened its pull request, check **Files changed** on GitHub: only files under `tests/`.
+6. Merge it on GitHub when **build** is green.
+
+The issue stays open: you use it again in step 4.
+
+## 2. Sort: you decide what each test means
+
+The agent pinned everything, including bugs and noise. Now you decide, test by test.
+
+1. Get the new tests:
+
+   ```bash
+   git switch main
+   ```
+
+   ```bash
+   git pull
+   ```
+
+2. Make a branch for your changes:
+
+   ```bash
+   git switch -c sort-heating-tests
+   ```
+
+3. Open the test files the pull request added, for example `tests/Acme.Thermostat.Tests/HeatingScheduleTests.cs`.
+   For each test, do one of three things:
+
+   | The test shows … | You do | Example |
+   | --- | --- | --- |
+   | Behaviour you want | **Keep.** Rename the method after the rule, as `Method_WhenCondition_ShouldResult` | `TargetFor_Monday7_Returns20` becomes `TargetFor_WhenWeekdayMorning_ShouldBeComfort` |
+   | Behaviour that looks wrong | **Keep it unchanged**, add `_SuspectedBug` to the name and a comment why. Write it on your bug list | `Describe_WhenHourIs24_ShouldBeNight_SuspectedBug`: `TargetFor` throws for hour 24, `Describe` does not |
+   | The same rule as another test | **Delete.** One test per rule; each boundary (7→8, 21→22) is its own rule | Five tests for 9, 10, 11, 12 and 13 o'clock on a Tuesday |
+
+   Never change an expected value. These tests record what the code does today, not what it should do.
+   Places to look for suspected bugs: hours outside 0 to 23, `HolidayMode` (it ignores `baseTarget`),
+   Friday afternoon.
+
+4. Check that all tests still pass, then push and open a pull request:
+
+   ```bash
+   dotnet test
+   ```
+
+   ```bash
+   git commit -am "Sort the heating schedule tests"
+   ```
+
+   ```bash
+   git push -u origin sort-heating-tests
+   ```
+
+   ```bash
+   gh pr create --fill
+   ```
+
+5. Merge it on GitHub when **build** is green, then update your clone:
+
+   ```bash
+   git switch main
+   ```
+
+   ```bash
+   git pull
+   ```
 
 ## 3. Prove
 
