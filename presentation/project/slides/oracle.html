@@ -6,9 +6,9 @@
 <div class="rule"><p class="label">Verification</p><p>Did we build it right? Code against the spec. <b style="color:var(--ink)">The factory checks this.</b></p></div>
 <div class="rule" style="margin-top:32px"><p class="label">Validation</p><p>Did we build the right thing? Spec against the user’s need. <b style="color:var(--ink)">Only people can check this.</b></p></div>
 </div>
-<div class="rule gr"><p class="label g">The oracle problem</p><p>A test must know the expected result. An agent that reads the code writes down <b style="color:var(--ink)">what the code does</b>, not what it should do.</p><p class="big" style="font-size:96px;margin-top:16px;color:var(--green)">45–63%</p><p class="small" style="margin-top:4px">of agent-built checks were faithful to the spec</p></div>
+<div class="rule gr"><p class="label g">The oracle problem</p><p>A test must know the expected result. An agent that reads the code writes down <b style="color:var(--ink)">what the code does</b>, not what it should do.</p></div>
 </div>
-<div class="greenbox" style="margin-top:28px;padding:26px 44px"><p style="font-size:36px">Expected values come from the spec and the scenarios, <b>never from the code</b>.</p></div>
+<div class="greenbox" style="margin-top:28px;padding:26px 44px;transform:translate(0, 36px)"><p style="font-size:36px">Expected values come from the spec and the scenarios, <b>never from the code</b>.</p></div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Zwei Grundbegriffe, die man für den Rest des Tages braucht.
 Verifikation und Validierung (Barry Boehm, IEEE Software 1984): Verifikation fragt „Bauen wir das Produkt richtig?“, also Code gegen Spec. Validierung fragt „Bauen wir das richtige Produkt?“, also Spec gegen den echten Bedarf. Die Factory kann Verifikation automatisieren: Gates, Szenarien, Mutation, Verifier. Validierung bleibt bei Menschen: Refinement in Station 1, Demo, Feedback von Nutzern. Eine perfekt verifizierte Factory baut im Zweifel sehr schnell das Falsche.

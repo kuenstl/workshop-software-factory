@@ -26,7 +26,7 @@ every write.
 | --- | --- | --- | --- |
 | 1 | [Map your process](01-map-your-process.md) | Group work: a shared map of how your team builds software today (no factory needed) | 45 min |
 | 2 | [Setup](02-setup.md) | Create your copy of the thermostat, install the factory, connect it with your repository's URL | 30 min |
-| 3 | [Your factory folder](03-your-factory-folder.md) | Where the configuration lives; which tools each agent may use; web-access test | 30 min |
+| 3 | [Your factory folder](03-your-factory-folder.md) | Where the configuration lives; which tools each agent may use; a triage run shows a refused tool call | 30 min |
 | 4 | [The thermostat](04-the-thermostat.md) | Get to know the product and its tests | 15 min |
 | 5 | [A new feature](05-new-feature.md) | "Boost": from an idea to a merged pull request, every stage | 60–90 min |
 | 6 | [Change an existing feature](06-refine-existing-feature.md) | "Adjustable holding band": refine a change to code that exists | 45–60 min |

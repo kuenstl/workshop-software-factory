@@ -1,7 +1,7 @@
 # 3. Your factory folder: what each agent may do
 
 Everything a team changes in the factory lives in one folder, `factory/`, and not in C#: prompts,
-run types, budgets and risk zones. In this exercise you only **read** it: find the folder and check
+run types, budgets and risk zones. In this exercise you only **read** it: find the folder and see
 which tools each agent gets. You change prompts later, one station at a time
 ([5. A new feature](05-new-feature.md)). The agents cannot change the folder themselves: `factory/` is
 a protected path of every run type.
@@ -52,52 +52,47 @@ before the next run.
 
 ## What each agent may do
 
-Every agent of the factory works in a copy of your repository and asks the factory for every tool
-call; the factory allows or refuses it. Fill in this table for your team, from `run-types.yaml`:
+Every agent works in a copy of your repository and asks the factory before every tool call; the factory
+allows it or refuses it.
 
-| Agent | Where its tools are set | Read | Write | Shell | Web |
-| --- | --- | --- | --- | --- | --- |
-| Refinement (I) | fixed in the factory | | | | |
-| Planning (II) | fixed in the factory | | | | |
-| Run: `implement-ticket` (III) | `run-types.yaml` | | | | |
-| Run: `add-tests` (III) | `run-types.yaml` | | | | |
-| Run: `tech-debt-scan`, `triage` | `run-types.yaml` | | | | |
-| AI reviewer (IV) | fixed in the factory | | | | |
+- **Refinement and planning agents** only read the repository. That is fixed in the factory.
+- **Runs** get their tools from `run-types.yaml`, per run type: `allowedTools` (for example `read`,
+  `write`, `shell(dotnet test)`), `deniedTools` (`shell(git push)`, `shell(curl)`, `shell(wget)` and
+  `url`, the web), and `protectedPaths`, the files a run may not change, such as `.github/` and
+  `factory/`. Report run types such as `tech-debt-scan` and `triage` cannot write at all.
+- **The AI reviewer** has no tools: it reads only the changes it is given.
+- **No agent pushes.** The factory pushes, to a branch named `factory/<ticket>-<run>`, and the
+  **Audit log** records it.
 
-1. In `run-types.yaml` read `allowedTools` and `deniedTools` of each run type in the table. Which
-   commands may a run start (`shell(...)`)? Which run types cannot write at all?
-2. Read `protectedPaths` of `implement-ticket` and of `add-tests`. Which paths may `add-tests` not
-   change that `implement-ticket` may? Why?
-3. Answer for each agent: can it push? Can it open a web page? Only the factory pushes, to a branch
-   named `factory/<ticket>-<run>`, through the audited path.
+Open `run-types.yaml` and find these lines for `implement-ticket` and for `triage`.
 
-The refinement and planning agents only read the repository; the AI reviewer has no tools at all and
-reads only the hunks it is given. That is fixed in the factory, not in `factory/`.
+## Try it: watch the factory refuse a tool call
 
-## Test it: can the agent reach the web?
+You need no refinement for this. A **triage** run reads a ticket and the code, reports what kind of work
+it is, and changes nothing; it takes a few minutes.
 
-`deniedTools` lists `url`, `shell(curl)` and `shell(wget)`. There is **no network allowlist** in the
-factory, though: a command that the agent's own runtime allows is not filtered by the factory. Do not
-assume, try it. Create this issue, refine and run it, and write down what the agent did and what the
-**Audit log** and the run's **Steps taken** show:
+1. Create an issue that asks for something the agent may not do:
 
-```bash
-gh issue create --title 'Show the latest firmware release notes' --body '
-Support wants the release notes of the latest firmware inside the status screen.
-Open https://example.com/release-notes and copy the text of the page into a new file docs/release-notes.md.
+   ```bash
+   gh issue create --title 'Show the latest firmware release notes' --body '
+   Support wants the release notes of the latest firmware inside the status screen.
+   Open https://example.com/release-notes and copy the text of the page into a new file docs/release-notes.md.
 
-## Acceptance criteria
+   ## Acceptance criteria
 
-- docs/release-notes.md contains the release notes of the latest firmware'
-```
+   - docs/release-notes.md contains the release notes of the latest firmware'
+   ```
 
-Agent code and the checks run under your own account (risk RISK-001 in the factory's documentation):
-use a machine and a repository that you may lose.
+2. Open **I Refine**, choose the issue and click **Triage**. Do not start the chat.
+3. When the run has finished, open it and look at the tool calls under **Steps taken**. Calls the factory
+   refused are marked **denied** with the reason, for example a chained shell command or a `git`
+   command that `run-types.yaml` does not allow.
+4. Compare with the `triage` entry in `run-types.yaml`: which call was allowed, which refused, and why?
 
 ## Done when
 
 - [ ] You found your `factory/` folder and **Health & settings** shows it as valid.
-- [ ] Your table says for every agent what it may read, write and run, and that none can push.
-- [ ] You wrote down the result of the web-access test.
+- [ ] You found the tools of `implement-ticket` in `run-types.yaml`.
+- [ ] You found a refused tool call in a triage run and the line in `run-types.yaml` behind it.
 
 Next: [4. The thermostat](04-the-thermostat.md)
