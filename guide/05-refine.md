@@ -44,7 +44,7 @@ the factory creates it when you approve the spec.
    | Does a boost survive a restart of the thermostat? | `No, after a restart there is no boost.` |
    | What if night mode or the schedule lowers the target during a boost? | `Boost wins for its 30 minutes.` |
    | Can a boost be cancelled? | `Setting a new target ends it; no extra cancel button.` |
-   | Does the heating demand use the boosted target? | `Yes, Demand uses the effective target.` |
+   | Does the heating follow the boosted target? | `Yes, during a boost the thermostat heats to the boosted target.` |
 
    A good rule here: "While a boost is active, the effective target shall be the set target plus
    2 °C, at most 30 °C."
@@ -118,13 +118,15 @@ This time the ticket starts as a GitHub issue. The factory reads it from your re
    - **To change**: a way to set the band, and the check of its range.
 
    If the agent missed something, say so in your first answer.
-3. Answers for the grilling rounds. Decide these design questions; do not let the agent guess:
+3. Answers for the grilling rounds. Decide these questions; do not let the agent guess. Answer as the
+   product owner would: what the installer and the residents notice, not classes or exceptions. How it is
+   built is decided in the plan.
 
    | Question | One possible answer |
    | --- | --- |
-   | What happens to a band outside 0.2–2.0 °C? | `Rejected with an ArgumentOutOfRangeException; the band stays as it was.` |
-   | Set when the thermostat is created, or later too? | `Both: a constructor parameter and a method.` |
-   | Is the band applied on both sides of the target? | `Yes, symmetrically, as today.` |
+   | What happens to a band outside 0.2–2.0 °C? | `The thermostat refuses it and keeps the band it had.` |
+   | Is the band set only at installation, or later too? | `The installer sets it at installation and can change it later.` |
+   | Is the band applied on both sides of the target? | `Yes, as today: the same distance above and below the target.` |
 
 4. In **Rules**, make sure there is a rule for the default: "Without a setting, the band shall be
    0.5 °C." That rule keeps today's behaviour, and with it `HeatingDemand.feature`, valid.
