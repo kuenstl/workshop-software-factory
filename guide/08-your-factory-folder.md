@@ -29,7 +29,7 @@ always tell which prompts a run used.
 
 | File | What it controls | Used in |
 | --- | --- | --- |
-| `refinement/system.md` | The refinement agent: how it grills you, how it writes rules and examples | [3](03-new-feature.md#stage-i-refine), [4](04-refine-existing-feature.md#stage-i-refine) |
+| `refinement/system.md` | The refinement agent: how it grills you, how it writes rules and examples | [4](04-new-feature.md#stage-i-refine), [5](05-refine-existing-feature.md#stage-i-refine) |
 | `refinement/spec-template.md` | The form of the spec | Stage I |
 | `planning/research.md`, `plan.md`, `split.md` | Research, writing the plan, splitting a task that is too large | Stage II |
 | `prompts/<run type>/vN.md` | The prompt of a run, one folder per run type; only `implement-ticket` has v1 to v3 | Stage III |

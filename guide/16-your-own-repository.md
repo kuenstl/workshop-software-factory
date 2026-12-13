@@ -24,7 +24,7 @@ definitions itself, and the pull request carries them with the feature files, in
 1. Sign in once: `gh auth login`. The factory takes its GitHub access from this sign-in.
 2. In the factory open **Getting started → Run setup again**.
 3. Paste your repository's address, `https://github.com/<owner>/<repository>`, and finish the wizard as
-   in [1. Setup](01-setup.md#3-connect-the-factory-to-your-repository).
+   in [2. Setup](02-setup.md#3-connect-the-factory-to-your-repository).
 4. Your tickets get keys from the repository name: for `Webshop` issue 42 it is `WEBSHOP-42`. The
    factory drops the tickets of the earlier repository from its lists; their runs stay in the history.
 

@@ -1,4 +1,4 @@
-# 6. Reports and retrospective
+# 7. Reports and retrospective
 
 Not every run changes code. Report runs read the code or the factory's own runs and write a report.
 They need no plan and change nothing.
@@ -26,7 +26,7 @@ The factory picks up the new issues by itself; there is no need to restart it.
 1. Open **Metrics** (the chart icon) and find **Report runs**.
 2. Choose the issue "Nightly tech-debt scan of the thermostat", and click **Scan tech debt**.
 3. When the run has finished, its findings appear on **Metrics** under **Improve the factory**.
-4. Compare it with what you saw in [2. The thermostat](02-the-thermostat.md):
+4. Compare it with what you saw in [3. The thermostat](03-the-thermostat.md):
    - Which findings would you turn into tickets?
    - Which are noise?
    - What did the scan miss?
@@ -34,7 +34,7 @@ The factory picks up the new issues by itself; there is no need to restart it.
 ## Factory retrospective
 
 1. On **Metrics**, choose the issue "Weekly factory retrospective", and click **Run retrospective**.
-2. The agent reads the factory's recent runs (yours from exercises 3 to 5) and proposes changes to
+2. The agent reads the factory's recent runs (yours from exercises 4 to 6) and proposes changes to
    the factory's prompts, skills and run types.
 3. Discuss in your group: which one proposal would you adopt, and how would you know that it helped?
 

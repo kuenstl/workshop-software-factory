@@ -1,4 +1,4 @@
-# 3. A new feature: Boost
+# 4. A new feature: Boost
 
 You take one new feature through all four stages, from an idea in your own words to a merged pull
 request. The feature is new to the thermostat, so no issue exists yet: the factory creates it when
@@ -106,4 +106,4 @@ never pushes itself.
 - [ ] In your clone, `git pull` and `dotnet test` pass, and `Features/` has a scenario for Boost.
 - [ ] You can name one thing in the plan or the pull request that you would have done differently.
 
-Next: [4. Change an existing feature](04-refine-existing-feature.md)
+Next: [5. Change an existing feature](05-refine-existing-feature.md)

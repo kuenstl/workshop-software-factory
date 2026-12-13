@@ -1,4 +1,4 @@
-# 4. Change an existing feature: adjustable holding band
+# 5. Change an existing feature: adjustable holding band
 
 This time the feature exists and you change it. That is harder than a new feature: the spec has to
 say what changes **and** what stays as it is, and the review has to catch a change that quietly
@@ -82,10 +82,10 @@ Where did the agent guess? Turn each guess into one line of `refinement/system.m
 
 ## Stages II to IV
 
-Plan, implementation and review go as in exercise 3. Follow
-[Stage II: Plan](03-new-feature.md#stage-ii-plan),
-[Stage III: Implementation](03-new-feature.md#stage-iii-implementation) and
-[Stage IV: Review](03-new-feature.md#stage-iv-review).
+Plan, implementation and review go as in exercise 4. Follow
+[Stage II: Plan](04-new-feature.md#stage-ii-plan),
+[Stage III: Implementation](04-new-feature.md#stage-iii-implementation) and
+[Stage IV: Review](04-new-feature.md#stage-iv-review).
 
 In the review, check one thing more than last time. **Did the pull request change an existing test or
 an existing scenario?** Open `HeatingDemand.feature` and the `*Tests.cs` files in the diff. A
@@ -127,4 +127,4 @@ At night the thermostat should save energy by heating less.
 Then open **I Refine**, choose the issue and click **Start refinement**. From there it goes as above.
 Ask yourself: is 06:00 still night?
 
-Next: [5. Bug, refactoring, judgement](05-bug-and-refactoring.md)
+Next: [6. Bug, refactoring, judgement](06-bug-and-refactoring.md)
