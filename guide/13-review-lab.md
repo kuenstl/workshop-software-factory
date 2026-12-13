@@ -17,7 +17,7 @@ request. The factory enforces no number of approvers; that is your repository's 
 ## 1. Review a real pull request
 
 1. Take a pull request of your earlier runs that is still open, or the one of
-   [exercise 5](05-new-feature.md#stage-iv-review).
+   [exercise 6](06-implement.md#stage-iv-review).
 2. **Run AI review**. For every finding decide:
    - **useful**: it points at a real problem. **Accept**.
    - **neutral**: true but not worth a comment.

@@ -3,7 +3,7 @@
 Everything a team changes in the factory lives in one folder, `factory/`, and not in C#: prompts,
 run types, budgets and risk zones. In this exercise you only **read** it: find the folder and see
 which tools each agent gets. You change prompts later, one station at a time
-([5. A new feature](05-new-feature.md)). The agents cannot change the folder themselves: `factory/` is
+([5. Refine](05-refine.md), [6. Implement](06-implement.md)). The agents cannot change the folder themselves: `factory/` is
 a protected path of every run type.
 
 ## Where it is
@@ -31,7 +31,7 @@ always tell which prompts a run used.
 
 | File | What it controls | Used in |
 | --- | --- | --- |
-| `refinement/system.md` | The refinement agent: how it grills you, how it writes rules and examples | [5](05-new-feature.md#stage-i-refine), [6](06-refine-existing-feature.md#stage-i-refine) |
+| `refinement/system.md` | The refinement agent: how it grills you, how it writes rules and examples | [5](05-refine.md#improve-the-refinement-prompt-every-guess-becomes-one-line) |
 | `refinement/spec-template.md` | The form of the spec | Stage I |
 | `planning/research.md`, `plan.md`, `split.md` | Research, writing the plan, splitting a task that is too large | Stage II |
 | `prompts/<run type>/vN.md` | The prompt of a run, one folder per run type; only `implement-ticket` has v1 to v3 | Stage III |
@@ -95,4 +95,4 @@ it is, and changes nothing; it takes a few minutes.
 - [ ] You found the tools of `implement-ticket` in `run-types.yaml`.
 - [ ] You found a refused tool call in a triage run and the line in `run-types.yaml` behind it.
 
-Next: [4. The thermostat](04-the-thermostat.md)
+Next: [4. Write your own rules](04-write-your-own-rules.md)

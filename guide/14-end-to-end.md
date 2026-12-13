@@ -15,7 +15,7 @@ constraint of your line.
 ## The two items
 
 1. **A new small idea.** Do not write a ticket. Open **I Refine → New feature** and describe the idea in
-   your own words, as in [exercise 5](05-new-feature.md#stage-i-refine). Thermostat ideas that fit: a
+   your own words, as in [exercise 5, option A](05-refine.md#option-a-a-new-idea-boost). Thermostat ideas that fit: a
    *vacation mode that sets 12 °C and returns by itself on a date*, or *a minimum comfort target while
    someone is home*.
 2. **A refactoring idea.** Pick a class you would like to clean up, for example `UsageStatistics`
