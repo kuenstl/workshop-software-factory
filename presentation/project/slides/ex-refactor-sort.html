@@ -2,14 +2,17 @@
 <p class="eyebrow">Hands-on · Refactoring lab · 10 min</p>
 <h2>Sort yesterday’s characterisation tests</h2>
 <div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
-<ol class="tight"><li>Open the tests from yesterday’s add-tests run</li><li>Each test: keep as spec and give it a business name</li><li>Or mark it as a suspected bug: it stays pinned and goes on the bug list</li><li>Or delete it, if no caller reaches that path</li></ol>
+<ol class="tight"><li>git pull on main, then a branch: sort-heating-tests</li><li>Right behaviour: keep, rename after the rule</li><li>Looks wrong: keep as is, add _SuspectedBug</li><li>Same rule as another test: delete</li><li>dotnet test, push, pull request, merge</li></ol>
 <div>
 <p class="branch">ex-06b-refactoring</p>
-<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>Every characterisation test is kept, marked or deleted.</p></div>
+<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>Every new test is renamed, marked or deleted, and merged to main.</p></div>
 <div class="guide"><p class="label">Workshop guide</p><p><a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/11-refactoring-lab.md">11 Refactoring lab</a></p></div></div>
 </div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Erster Schritt des Labs, direkt nach dem Ablauf „Pin, sort, prove, refactor, compare“. Jedes Ergebnis vom add-tests-Lauf gestern: als Spezifikation behalten und fachlich benennen, als vermuteten Fehler markieren (bleibt festgehalten, kommt auf die Fehlerliste) oder löschen, wenn kein Aufrufer den Pfad erreicht. Prompt characterise nur, wenn Lücken auffallen.
+<aside>Erster Schritt des Labs, direkt nach dem Ablauf „Pin, sort, prove, refactor, compare“. Voraussetzung: Der Pull Request des add-tests-Laufs ist gemergt. Wer ihn noch nicht hat: Guide Seite 11, Schritt 1.
+Ablauf im eigenen Clone: main pullen, Branch sort-heating-tests anlegen, die neuen Testdateien durchgehen. Pro Test eine von drei Entscheidungen: (1) Richtiges Verhalten: behalten und nach der Regel umbenennen (Method_WhenCondition_ShouldResult). (2) Sieht falsch aus: unverändert behalten, _SuspectedBug an den Namen hängen, Kommentar warum, auf die Fehlerliste. (3) Gleiche Regel wie ein anderer Test: löschen, ein Test pro Regel. Erwartete Werte nie ändern.
+Dann dotnet test, pushen, Pull Request, mergen, wenn build grün ist.
+Gute Fundstellen für vermutete Fehler: Describe wirft bei Stunde 24 keine Exception, TargetFor schon; HolidayMode ignoriert baseTarget.
 Hart bei 10 Minuten stoppen; danach kommt die Frage, ob diese Tests überhaupt etwas prüfen.
 Übung im Guide: 11-refactoring-lab.md.</aside>
 </section>
