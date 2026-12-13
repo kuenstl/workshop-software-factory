@@ -7,6 +7,6 @@
 Die Teile: run-types.yaml beschreibt jede Laufart (erlaubte Tools, Test-Befehl, Definition of Done, Autonomiestufe, Budget). prompts/<laufart>/v1.md, v2.md sind die versionierten Prompts; zwei Versionen kann man im A/B-Vergleich gegeneinander laufen lassen. budgets.yaml setzt Tokens, Laufzeit und Läufe pro Nacht. risk-zones.yaml ordnet Pfade einer Risikostufe zu. skills/ und review/ enthalten die Teamregeln für Agent und Reviewer; refinement/ und planning/ die Prompts der Stationen 1 und 2.
 Jeder Lauf speichert Prompt-Version, Commit von factory/, Tokens, Dauer, Trajektorie (JSON Lines) und Gate-Ergebnisse. Noch nicht drin: Export als OpenTelemetry-Trace (GenAI-Konventionen) für bestehendes Monitoring.
 Idee für später: ein Ordner pro Station mit prompt.md, context.yaml, tools.yaml, output.schema.json und gate.yaml. Unsere Factory bündelt das heute pro Laufart in run-types.yaml.
-Praxisbeispiel: Ein großer Musikstreaming-Dienst loggt seinen Hintergrund-Coding-Agent mit Tracing und bewertet Diffs mit einem LLM (über 1.500 gemergte Agent-PRs bis November 2025, laut Sekundärquellen mit bewusst wenigen Tools).
-Quellen: Spotify Engineering, Honk (November 2025); OpenTelemetry GenAI semantic conventions.</aside>
+Praxisbeispiel: Ein großer Musikstreaming-Dienst loggt seinen Hintergrund-Coding-Agent mit Tracing und bewertet Diffs mit einem LLM (über 1.500 gemergte Agent-PRs insgesamt, Stand November 2025, laut Sekundärquellen mit bewusst wenigen Tools).
+Quellen: Spotify Engineering, Honk, Teil 1 (6. November 2025), Teil 2 (24. November 2025), Teil 3 (9. Dezember 2025), Teil 4 (April 2026); OpenTelemetry GenAI semantic conventions.</aside>
 </section>
