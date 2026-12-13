@@ -1,17 +1,17 @@
 <section id="ex-impl" class="handson">
 <p class="eyebrow">Hands-on · Station 3 · 45 min</p>
-<h2>Write your loop and start the first unattended runs</h2>
+<h2>Write your prompt and start the first unattended runs</h2>
 <div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
-<ol class="tight"><li>Write the worker, verifier and handover prompts</li><li>Set stop signals and budgets; block pushes to main</li><li>Add your tamper canary: one wrong test on purpose</li><li>Test one iteration live</li><li>Approve both plans; switch the refactoring to add-tests: characterisation tests only</li><li>Check: every run has a budget, every run has its own branch</li></ol>
+<ol class="tight"><li>Write a new version of the implement-ticket prompt</li><li>Set stop signals and budgets; block pushes to main</li><li>Add your tamper canary: one wrong test on purpose</li><li>Watch one run live on its run page</li><li>Approve both plans; switch the refactoring to add-tests: characterisation tests only</li><li>Check: every run has a budget, every run has its own branch</li></ol>
 <div>
 <p class="branch">ex-04-implementation</p>
 <div class="done" style="margin-top:36px"><p class="label">Done when</p><p>Two unattended runs: the feature, and characterisation tests for the refactoring.</p></div>
-<div class="guide"><p class="label">Workshop guide</p><p><a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/03-new-feature.md#stage-iii-implementation">03 Run</a> · <a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/05-bug-and-refactoring.md#refactoring-the-heating-schedule">05 Refactor</a> · <a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/08-your-factory-folder.md#budgets-and-what-a-run-may-never-do">08 Budgets</a></p></div></div>
+<div class="guide"><p class="label">Workshop guide</p><p><a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/04-new-feature.md#stage-iii-implementation">04 Run</a> · <a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/06-bug-and-refactoring.md#refactoring-the-heating-schedule">06 Refactor</a> · <a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/08-your-factory-folder.md#budgets-and-what-a-run-may-never-do">08 Budgets</a></p></div></div>
 </div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Die Läufe arbeiten während des Wrap-ups auf dem Laptop weiter: Feature und Refactoring auf zwei unterschiedlichen Autonomiestufen.
 Wichtig beim Refactoring: Heute läuft nur add-tests, also Charakterisierungstests ohne Änderung am Produktionscode. Auf der Plan-Seite die Laufart im Entwurf von refactor auf add-tests umstellen. Umgebaut wird erst morgen im Refactoring-Lab, nachdem das Team die Tests sortiert und mit Mutation Testing geprüft hat. Sonst prüfen wir das Sicherheitsnetz erst, nachdem der Agent schon umgebaut hat.
 Kein Startformular: Das Feature-Ticket (Story) wird zu implement-ticket, das Refactoring-Ticket zu refactor. „Approve and start“ auf der Plan-Seite gibt frei und startet den Lauf; die Autonomiestufe kommt aus der Laufart in run-types.yaml (ADR-0049). Morgen früh vergleichen wir. Budget so setzen, dass jeder Lauf bis Tagesende fertig ist (etwa 30 Minuten).
-Stand unserer Factory heute (REQ-014): Ein Lauf ist eine Agent-Session für das ganze Ticket, mit dem freigegebenen Plan als plan.md im Bundle. Danach prüft Code: Patch Guard, Tests auf einem sauberen Checkout, alle Szenarien. Ergebnis ist ein Commit auf dem Branch factory/<ticket>-<lauf>. Die Schleife pro Aufgabe mit Fortschrittsdatei und Verifier ist in Arbeit; bis dahin bauen die Teams sie in der Übung im Prompt nach.
-Übung im Guide: 03 (Stage III), 05 (Refactoring, hier add-tests zuerst über „Another run type“) und 08 (Budgets, verbotene Werkzeuge). Worker-, Verifier- und Handover-Prompt gibt es in unserer Factory nicht einzeln: ein Lauf ist eine Session, der Prompt ist prompts/implement-ticket/vN.md.</aside>
+So läuft es (REQ-014): Ein Lauf ist eine Agent-Session pro Ticket mit dem freigegebenen Plan als plan.md im Bundle; danach prüft Code (Patch Guard, Tests auf einem sauberen Checkout, alle Szenarien), und der Orchestrator committet auf factory/<ticket>-<lauf>. Das Team verbessert einen Prompt: prompts/implement-ticket/vN.md.
+Übung im Guide: 04 (Stage III), 06 (Refactoring, hier add-tests zuerst über „Another run type“) und 08 (Budgets, verbotene Werkzeuge).</aside>
 </section>

@@ -1,4 +1,4 @@
-# 2. The thermostat
+# 3. The thermostat
 
 [Acme Thermostat](https://github.com/kuenstl/thermostat-demo) is a small C# library for a room
 thermostat. It is the product you change in this workshop. Read it before you ask an agent to change
@@ -43,4 +43,4 @@ check whether the agent kept to it.
 - [ ] You can explain when the thermostat answers Heat, Hold and Off for a target of 20 °C.
 - [ ] You found the class without tests and the method that misbehaves without data.
 
-Next: [3. A new feature](03-new-feature.md)
+Next: [4. A new feature](04-new-feature.md)

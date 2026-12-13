@@ -10,18 +10,18 @@ constraint of your line.
 - Decide **where** you run it: on the thermostat copy (everything is prepared), or on your own
   repository ([16. Your own repository](16-your-own-repository.md)). Do the second if your repository is
   ready: that is the real test.
-- Your map from [7. Map your process](07-map-your-process.md) is the baseline.
+- Your map from [1. Map your process](01-map-your-process.md) is the baseline.
 
 ## The two items
 
 1. **A new small idea.** Do not write a ticket. Open **I Refine → New feature** and describe the idea in
-   your own words, as in [exercise 3](03-new-feature.md#stage-i-refine). Thermostat ideas that fit: a
+   your own words, as in [exercise 4](04-new-feature.md#stage-i-refine). Thermostat ideas that fit: a
    *vacation mode that sets 12 °C and returns by itself on a date*, or *a minimum comfort target while
    someone is home*.
 2. **A refactoring idea.** Pick a class you would like to clean up, for example `UsageStatistics`
    (look at its `try`/`catch`) or `HeatingSchedule` if you did not refactor it yet. Create the issue with
    `gh issue create` and tick **Behaviour must not change (refactoring)** when you refine it
-   ([exercise 5](05-bug-and-refactoring.md#refactoring-the-heating-schedule)).
+   ([exercise 6](06-bug-and-refactoring.md#refactoring-the-heating-schedule)).
 
 Run both through all stages: **I Refine, II Plan, III Implementation, IV Review**, then merge on GitHub
 yourself, or write down why you did not.

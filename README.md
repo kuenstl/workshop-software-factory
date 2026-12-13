@@ -16,6 +16,6 @@ specs, let an agent implement them and review the pull requests by risk.
 
 - A Windows PC and a GitHub account.
 - An agent with a login: GitHub Copilot or Claude.
-- About 30 minutes before the first session, for the [setup](guide/01-setup.md).
+- About 30 minutes before the first session, for the [setup](guide/02-setup.md).
 
 Start with the [guide](guide/README.md).

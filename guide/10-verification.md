@@ -19,7 +19,7 @@ Nothing to build: you observe them.
 
 ## Part 1: hidden against visible
 
-1. Open the run of your Boost feature from [exercise 3](03-new-feature.md) under **III
+1. Open the run of your Boost feature from [exercise 4](04-new-feature.md) under **III
    Implementation**. Read **Checks**: build, tests, hidden scenarios, patch guard.
 2. Visible green, hidden red? Then the code fits the examples, not the rule. Write down which rule the
    code missed and which example showed it.

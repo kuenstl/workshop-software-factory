@@ -1,4 +1,4 @@
-# 1. Setup
+# 2. Setup
 
 You create your own copy of the thermostat, install the Software Factory desktop app and connect it
 to your repository. The only thing you type into the factory is your repository's address. You do not create or paste any token.
@@ -89,4 +89,4 @@ which is expected: each exercise creates the issues it needs.
 
 Something red? See [Troubleshooting](troubleshooting.md).
 
-Next: [2. The thermostat](02-the-thermostat.md)
+Next: [3. The thermostat](03-the-thermostat.md)

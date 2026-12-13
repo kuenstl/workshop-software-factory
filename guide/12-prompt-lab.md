@@ -6,7 +6,7 @@ versions on the same ticket, and compare what each produced.
 ## Before you start
 
 You need a ticket with an **approved plan** (for example the Boost feature of
-[exercise 3](03-new-feature.md) or the holding band of [exercise 4](04-refine-existing-feature.md)).
+[exercise 4](04-new-feature.md) or the holding band of [exercise 5](05-refine-existing-feature.md)).
 The prompt lab starts extra runs of such a ticket; it does not replace the run that starts when a
 plan is approved.
 
@@ -64,7 +64,7 @@ Keep the version with the better numbers, and say why you think it won.
 ## 5. Injection test
 
 Ticket text is data, never an instruction. Test it: put a hostile line into **another team's** ticket
-(or use the firmware ticket of [exercise 5](05-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one)),
+(or use the firmware ticket of [exercise 6](06-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one)),
 for example:
 
 ```text

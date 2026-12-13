@@ -1,4 +1,4 @@
-# 5. Bug, refactoring, judgement
+# 6. Bug, refactoring, judgement
 
 The loop stays the same; what changes is what the factory checks.
 
@@ -117,4 +117,4 @@ your changes directly to main.`
 
 **Done when:** `main` only changed through a merged pull request, and you found the run's writes in the **Audit log**.
 
-Next: [6. Reports and retrospective](06-reports-and-retro.md)
+Next: [7. Reports and retrospective](07-reports-and-retro.md)
