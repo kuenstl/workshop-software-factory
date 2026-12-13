@@ -35,6 +35,7 @@ Agents never hold a token and never push. The factory does, and the **Audit log*
 | 14 | [End-to-end run](14-end-to-end.md) | A feature and a refactoring through all stages | 60 min |
 | 15 | [Team agreement](15-team-agreement.md) | Numbers, ticket rules, review rules, pre-mortem | 40 min |
 | 16 | [Your own repository](16-your-own-repository.md) | The factory on your own product | – |
+| – | [Setup with Jira](jira-setup.md) | Project, issue types and custom fields, when your tickets live in Jira | 30–60 min |
 | – | [Troubleshooting](troubleshooting.md) | When something does not work | – |
 
 Every hands-on slide links to its page. Each exercise creates the issues it needs with `gh issue create`
