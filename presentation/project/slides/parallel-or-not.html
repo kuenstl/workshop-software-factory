@@ -10,7 +10,7 @@
 <p class="note src" style="margin-top:0;padding-top:12px">Claude Code docs, agent teams · Co-Coder, UT Austin and Oxford, 2026 · ParallACT, Oct 2026</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Die Grundentscheidung vor jedem Lauf: nacheinander, gestapelt oder parallel.
-Nacheinander: Unsere Factory macht das innerhalb eines Tickets schon so: ein Lauf, ein Branch, ein Commit pro Aufgabe. Konflikte entstehen zwischen Tickets, die gleichzeitig laufen. Wenn zwei Tickets dieselben Dateien anfassen, kommen sie in dieselbe Spur: das zweite startet erst, wenn das erste gemergt ist.
+Nacheinander: Unsere Factory macht das innerhalb eines Tickets schon so: ein Lauf, eine Session, ein Branch, ein Commit; die Aufgaben des Plans arbeitet der Agent nacheinander ab. Konflikte entstehen zwischen Tickets, die gleichzeitig laufen. Wenn zwei Tickets dieselben Dateien anfassen, kommen sie in dieselbe Spur: das zweite startet erst, wenn das erste gemergt ist.
 Gestapelt (stacked PRs): Jeder PR baut auf dem vorigen auf und bleibt klein und einzeln reviewbar. Gut für eine Kette wie Vertrag, dann Service, dann UI. In Bitbucket geht das mit PRs, deren Ziel-Branch der vorige Feature-Branch ist; komfortabler mit Werkzeugen wie Graphite oder git-town, aber nicht nötig.
 Parallel: nur wenn die Dateilisten im Plan disjunkt sind und kein gemeinsamer Vertrag (Interface, DTO, Datenbankschema) geändert wird.
 Belege: Die Claude-Code-Doku zu Agent Teams sagt wörtlich: Bei sequenziellen Aufgaben, Änderungen an derselben Datei oder vielen Abhängigkeiten ist eine einzelne Session effektiver; und: zwei Teammates an derselben Datei führen zu Überschreibungen, also jedem Teammate eigene Dateien geben.
