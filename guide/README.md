@@ -54,7 +54,7 @@ to a hands-on slide. Start on the thermostat, then take your own repository and 
 | Set up the framework | [2](02-setup.md), [8](08-your-factory-folder.md) |
 | Refine one ticket, then fix the prompt | [4](04-new-feature.md#stage-i-refine), [5](05-refine-existing-feature.md#stage-i-refine), [8](08-your-factory-folder.md#improve-one-prompt-every-guess-becomes-one-line) |
 | Write your planning prompts and swap plans | [4](04-new-feature.md#stage-ii-plan), [8](08-your-factory-folder.md) |
-| Write your loop and start the first unattended runs | [4](04-new-feature.md#stage-iii-implementation), [6](06-bug-and-refactoring.md#refactoring-the-heating-schedule), [8](08-your-factory-folder.md#budgets-and-what-a-run-may-never-do) |
+| Write your prompt and start the first unattended runs | [4](04-new-feature.md#stage-iii-implementation), [6](06-bug-and-refactoring.md#refactoring-the-heating-schedule), [8](08-your-factory-folder.md#budgets-and-what-a-run-may-never-do) |
 | Look back at Day 1, then at every run | [9](09-run-review.md) |
 | Build the verification station | [10](10-verification.md) |
 | Prove the net, then let the agent refactor | [11](11-refactoring-lab.md) |
