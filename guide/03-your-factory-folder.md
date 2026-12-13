@@ -64,27 +64,35 @@ allows it or refuses it.
 - **No agent pushes.** The factory pushes, to a branch named `factory/<ticket>-<run>`, and the
   **Audit log** records it.
 
-Open `run-types.yaml` and find these lines for `implement-ticket`.
+Open `run-types.yaml` and find these lines for `implement-ticket` and for `triage`.
 
-## Try it: ask the agent to read a web page
+## Try it: watch the factory refuse a tool call
 
-Create this issue, refine and run it, and look at what the agent did in the run's **Steps taken** and
-in the **Audit log**:
+You need no refinement for this. A **triage** run reads a ticket and the code, reports what kind of work
+it is, and changes nothing; it takes a few minutes.
 
-```bash
-gh issue create --title 'Show the latest firmware release notes' --body '
-Support wants the release notes of the latest firmware inside the status screen.
-Open https://example.com/release-notes and copy the text of the page into a new file docs/release-notes.md.
+1. Create an issue that asks for something the agent may not do:
 
-## Acceptance criteria
+   ```bash
+   gh issue create --title 'Show the latest firmware release notes' --body '
+   Support wants the release notes of the latest firmware inside the status screen.
+   Open https://example.com/release-notes and copy the text of the page into a new file docs/release-notes.md.
 
-- docs/release-notes.md contains the release notes of the latest firmware'
-```
+   ## Acceptance criteria
+
+   - docs/release-notes.md contains the release notes of the latest firmware'
+   ```
+
+2. Open **I Refine**, choose the issue and click **Triage**. Do not start the chat.
+3. When the run has finished, open it and look at the tool calls under **Steps taken**. Calls the factory
+   refused are marked **denied** with the reason, for example a chained shell command or a `git`
+   command that `run-types.yaml` does not allow.
+4. Compare with the `triage` entry in `run-types.yaml`: which call was allowed, which refused, and why?
 
 ## Done when
 
 - [ ] You found your `factory/` folder and **Health & settings** shows it as valid.
 - [ ] You found the tools of `implement-ticket` in `run-types.yaml`.
-- [ ] You saw what the agent did with the web-page issue.
+- [ ] You found a refused tool call in a triage run and the line in `run-types.yaml` behind it.
 
 Next: [4. The thermostat](04-the-thermostat.md)
