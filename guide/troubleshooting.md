@@ -16,7 +16,7 @@
 | You cannot choose your company organization as owner | You may not create repositories there. Use your personal account, or ask your GitHub admin. |
 | The pull request has no **build** check | Actions are off on your repository: open its **Actions** tab and enable the workflows. In a company organization, its Actions policy may block them; ask your GitHub admin. |
 | **Health & settings** shows the factory configuration as invalid after you edited a prompt | The page names the file. Every run prompt needs `## Goal`, `## Constraints`, `## Definition of done` and `## When blocked`; `run-types.yaml` must stay valid YAML. Undo your last edit, or compare with the original in the installer's resources. |
-| You cannot find the `factory/` folder | Windows: `%LOCALAPPDATA%\SoftwareFactory\data\factory`; Ubuntu: `~/.local/share/software-factory/factory`. See [8](08-your-factory-folder.md#where-it-is). |
+| You cannot find the `factory/` folder | Windows: `%LOCALAPPDATA%\SoftwareFactory\data\factory`; Ubuntu: `~/.local/share/software-factory/factory`. See [3](03-your-factory-folder.md#where-it-is). |
 | The prompt lab says a prompt version is missing, or lists only one version | Only `implement-ticket` ships with several versions. Copy `v1.md` to `v2.md` in that run type's folder. |
 | The prompt lab lists no approved plan | Only tickets with an approved plan appear. Approve a plan in **II Plan** first. |
 | `dotnet stryker` finds no project, or `dotnet tool restore` fails | Run it from `tests/Acme.Thermostat.Tests`, after `dotnet new tool-manifest` and `dotnet tool install dotnet-stryker` in the repository root. Needs network access to nuget.org. |

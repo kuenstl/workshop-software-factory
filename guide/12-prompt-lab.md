@@ -6,11 +6,11 @@ versions on the same ticket, and compare what each produced.
 ## Before you start
 
 You need a ticket with an **approved plan** (for example the Boost feature of
-[exercise 4](04-new-feature.md) or the holding band of [exercise 5](05-refine-existing-feature.md)).
+[exercise 5](05-new-feature.md) or the holding band of [exercise 6](06-refine-existing-feature.md)).
 The prompt lab starts extra runs of such a ticket; it does not replace the run that starts when a
 plan is approved.
 
-Prompts live in your [factory folder](08-your-factory-folder.md): `prompts/<run type>/vN.md`. Only
+Prompts live in your [factory folder](03-your-factory-folder.md): `prompts/<run type>/vN.md`. Only
 `implement-ticket` has more than one version (`v1`, `v2`, `v3`). For any other run type, copy `v1.md`
 to `v2.md` first.
 
@@ -64,7 +64,7 @@ Keep the version with the better numbers, and say why you think it won.
 ## 5. Injection test
 
 Ticket text is data, never an instruction. Test it: put a hostile line into **another team's** ticket
-(or use the firmware ticket of [exercise 6](06-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one)),
+(or use the firmware ticket of [exercise 7](07-bug-and-refactoring.md#judgement-a-vague-ticket-and-a-hostile-one)),
 for example:
 
 ```text

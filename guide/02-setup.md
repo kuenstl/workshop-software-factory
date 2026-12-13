@@ -89,4 +89,4 @@ which is expected: each exercise creates the issues it needs.
 
 Something red? See [Troubleshooting](troubleshooting.md).
 
-Next: [3. The thermostat](03-the-thermostat.md)
+Next: [3. Your factory folder](03-your-factory-folder.md)

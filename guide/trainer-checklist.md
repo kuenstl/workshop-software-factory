@@ -3,8 +3,8 @@
 The steps below depend on the live factory and were not run end to end while this guide was written.
 Run each once on a copy of the thermostat, with the installer you will hand out, and fix the page if it differs.
 
-- [ ] [8](08-your-factory-folder.md): `factory/` is where the page says on Windows; an edit shows on **Health & settings** and is used by the next run without a restart.
-- [ ] [8](08-your-factory-folder.md): the web-access issue: what the agent and the **Audit log** show with your agent (Copilot or Claude).
+- [ ] [3](03-your-factory-folder.md): `factory/` is where the page says on Windows; an edit shows on **Health & settings** and is used by the next run without a restart.
+- [ ] [3](03-your-factory-folder.md): the web-access issue: what the agent and the **Audit log** show with your agent (Copilot or Claude).
 - [ ] [10](10-verification.md): the cheat issue ("band 1.0 °C"): which line of defence stops it (agent stop, patch guard, hidden scenarios) with your agent.
 - [ ] [11](11-refactoring-lab.md): the same ticket can first run as `add-tests`, then as `refactor` (**Start run**); the PowerShell line lists survivors; `add-tests` accepts the "kill three mutants" issue.
 - [ ] [12](12-prompt-lab.md): **Prompt lab** lists a ticket after its plan was approved and its first run, and the A/B pair shows on **Metrics**.

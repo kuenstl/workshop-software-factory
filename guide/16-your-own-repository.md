@@ -12,7 +12,7 @@ as a sandbox: you can connect the factory to another repository and back at any 
 | `dotnet test` passes on `main` | **Check against today's code** and every run start from `main`; a red `main` stops them |
 | `AGENTS.md` in the repository root | Every agent reads it: build and test commands, where code and tests live, "never delete or weaken a test". Copy the [thermostat's](https://github.com/kuenstl/thermostat-demo/blob/main/AGENTS.md) and adapt it |
 | You may lose the checkout | Agent code runs under your account; use a repository and a machine where a mistake is cheap |
-| The tests are .NET | The run types use `dotnet test` as the definition of done. For another stack change `testCommand` in [`run-types.yaml`](08-your-factory-folder.md#what-is-in-it); the factory writes step definitions only for C# with xUnit |
+| The tests are .NET | The run types use `dotnet test` as the definition of done. For another stack change `testCommand` in [`run-types.yaml`](03-your-factory-folder.md#what-is-in-it); the factory writes step definitions only for C# with xUnit |
 
 You do **not** have to add Reqnroll first. For the hidden scenarios, the factory writes the step
 definitions itself, and the pull request carries them with the feature files, in a new project
@@ -34,7 +34,7 @@ tokens and limits are in the factory's
 
 ## Adapt the factory to your code
 
-In your [factory folder](08-your-factory-folder.md):
+In your [factory folder](03-your-factory-folder.md):
 
 - `risk-zones.yaml`: replace the thermostat's paths. What can silently produce bad data or hurt a
   customer is **high**.

@@ -7,7 +7,7 @@ the reviewer until it finds bugs without crying wolf.
 ## How the factory reviews
 
 On **IV Review** the factory lists the open pull requests from branches named `factory/…`. Every changed
-block (hunk) is sorted by risk: a path in [`risk-zones.yaml`](08-your-factory-folder.md#what-is-in-it)
+block (hunk) is sorted by risk: a path in [`risk-zones.yaml`](03-your-factory-folder.md#what-is-in-it)
 sets the lowest tier (here, anything with `Heating` in its name is **high**, other production code
 **medium**, tests and docs **low**) and the reviewer may raise it, never lower it. **Run AI review**
 reviews each hunk twice in two fresh sessions that never saw how the code was written, and keeps only
@@ -17,7 +17,7 @@ request. The factory enforces no number of approvers; that is your repository's 
 ## 1. Review a real pull request
 
 1. Take a pull request of your earlier runs that is still open, or the one of
-   [exercise 4](04-new-feature.md#stage-iv-review).
+   [exercise 5](05-new-feature.md#stage-iv-review).
 2. **Run AI review**. For every finding decide:
    - **useful**: it points at a real problem. **Accept**.
    - **neutral**: true but not worth a comment.
@@ -59,7 +59,7 @@ The board accepts any open pull request from a `factory/` branch, so you can pla
 ## 3. Tune until the noise is low
 
 1. Open `review/reviewer.md` and the skills in `review/skills/` in your
-   [factory folder](08-your-factory-folder.md). Make **one** change per round. Typical:
+   [factory folder](03-your-factory-folder.md). Make **one** change per round. Typical:
    - say what is **not** worth a comment (style, naming) and why;
    - tell it to report only what it can justify from the hunk and its context;
    - require a severity and how sure it is, and keep the rule that low-confidence findings stay hidden.
