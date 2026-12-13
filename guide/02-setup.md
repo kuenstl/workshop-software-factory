@@ -52,6 +52,8 @@ https://github.com/kuenstl/software-factory/actions.
 
 The factory restarts and finds no issues yet. That is expected: each exercise creates its own.
 
+Your team works with Jira? The workshop does not need it; for later, see [Setup with Jira](jira-setup.md).
+
 ## Done when
 
 - [ ] **Getting started** says "The setup works".

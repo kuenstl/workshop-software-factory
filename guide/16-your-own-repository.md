@@ -19,7 +19,8 @@ You do not need Reqnroll: the factory writes the step definitions for the hidden
 2. Paste `https://github.com/<owner>/<repository>` and finish as in
    [2](02-setup.md#3-connect-the-factory-to-your-repository).
 
-Jira and Bitbucket instead? **Use other systems** in the wizard; see the
+Jira instead of GitHub Issues? Prepare the project, its issue types and custom fields first:
+[Setup with Jira](jira-setup.md). Bitbucket and TeamCity: **Use other systems** in the wizard; see the
 [desktop app and server guide](https://github.com/kuenstl/software-factory/blob/main/docs/desktop-and-server.md).
 
 ## Adapt the factory
