@@ -2,18 +2,12 @@
 <p class="eyebrow">Hands-on · Refactoring lab · 20 min</p>
 <h2>The net holds: let the agent refactor</h2>
 <div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
-<ol class="tight"><li>Start the refactor run; tests are read-only</li><li>While it runs: write the property new code equals old code</li><li>Check: pinned tests green, property green, no new survivors</li><li>Red, or a counterexample? Add it as a test and run again</li></ol>
+<ol class="tight"><li>Start the refactor run; tests are read-only</li><li>While it runs: copy the old class, write the property new code equals old code</li><li>After the merge: dotnet test, pinned tests and property green</li><li>A counterexample? It becomes a new pinned test</li></ol>
 <div>
 <p class="branch">ex-06b-refactoring</p>
-<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>The refactoring is green on the pinned tests and the property, and the mutation score of the old code is written down.</p></div>
+<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>Pinned tests pass unedited on old and new code, new equals old on 1,000 inputs, and you have a list of suspected bugs.</p></div>
 <div class="guide"><p class="label">Workshop guide</p><p><a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/11-refactoring-lab.md">11 Refactoring lab</a></p></div></div>
 </div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Sortieren und Mutation Testing sind schon erledigt (die zwei kurzen Übungen davor). Jetzt baut der Agent um.
-(1) Auf der Plan-Seite die Laufart auf refactor stellen und „Approve and start“ (Budget etwa 20 Minuten). Patch Guard und Test-Weakening-Check halten die Tests fest.
-(2) Während der Lauf arbeitet: alte Klasse als LegacyX ins Testprojekt kopieren, FsCheck-Property „neu gleich alt“ mit 1.000 Eingaben. Generatoren prüfen: Decken sie die echten Randfälle ab?
-(3) Prüfen: festgehaltene Tests grün, Property grün, keine neuen überlebenden Mutanten.
-(4) Ist der Lauf rot oder findet die Property ein Gegenbeispiel: Gegenbeispiel als Charakterisierungstest aufnehmen und den Lauf erneut starten.
-Langsamere Teams: Property als Demo des Trainers. Wer den Lauf nicht fertig bekommt, prüft das Ergebnis nach dem Prompt Lab.
-Übung im Guide: 11-refactoring-lab.md. FsCheck läuft beim Menschen, nicht in der Factory; der Agent darf keine Pakete hinzufügen.</aside>
+<aside>Schritte 4 und 5 im Guide 11. Sortieren und Mutation Testing sind schon erledigt (die zwei kurzen Übungen davor).<br>(4) Refactor: In II Plan das Refactoring-Issue öffnen, unter „Another run type“ die Laufart refactor wählen und „Start run“. Die Factory lässt die Tests erst auf dem alten Code, dann auf dem Patch laufen und lehnt einen Patch ab, der die Tests ändert.<br>(5) Compare, während der Lauf arbeitet: alte Klasse kopieren mit git show main:src/Acme.Thermostat/HeatingSchedule.cs &gt; tests/Acme.Thermostat.Tests/LegacyHeatingSchedule.cs, in der Kopie Namespace auf Acme.Thermostat.Tests und Klassennamen auf LegacyHeatingSchedule setzen. FsCheck.Xunit 3.3.2 in Directory.Packages.props eintragen und im Testprojekt referenzieren. HeatingScheduleEquivalenceTests.cs anlegen: Property mit MaxTest = 1000 vergleicht TargetFor von neu und alt; dasselbe für Describe.<br>Nach dem Merge des Refactorings dotnet test. Ein Gegenbeispiel wird ein neuer festgehaltener Test.<br>Done when laut Guide: festgehaltene Tests laufen unverändert auf altem und neuem Code, beide Mutation Scores notiert, „neu gleich alt“ besteht 1.000 Eingaben, Liste vermuteter Fehler liegt vor.<br>Langsamere Teams: Property als Demo des Trainers. Wer den Lauf nicht fertig bekommt, prüft das Ergebnis nach dem Prompt Lab.<br>FsCheck läuft beim Menschen, nicht in der Factory; der Agent darf keine Pakete hinzufügen.<br>Übung im Guide: 11-refactoring-lab.md.</aside>
 </section>
