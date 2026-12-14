@@ -37,9 +37,9 @@ On your Windows PC:
 
 ## 2. Install the Software Factory
 
-Run the Windows installer `Software Factory_…_x64-setup.exe` (no admin rights needed). The trainer hands
-it out; or download the artifact **desktop-Windows** from the latest green **build** run on `main` at
-https://github.com/kuenstl/software-factory/actions.
+Run the Windows installer `Software Factory_…_x64-setup.exe` (no admin rights needed). Download it from the
+latest release: https://github.com/kuenstl/software-factory/releases/latest (Ubuntu: the `.deb` or
+`.AppImage` from the same page).
 
 ## 3. Connect the factory to your repository
 

@@ -2,7 +2,7 @@
 <p class="eyebrow">Hands-on · Framework setup · 60 min</p>
 <h2>Set up the framework and test the allowlist</h2>
 <div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
-<ol class="tight"><li>Create your own copy of the thermostat repository</li><li>Install the desktop app on your team laptop</li><li>Connect it with your repository’s address</li><li>Find your <code>factory/</code> folder: which tools may each agent use?</li><li><b>Triage test:</b> start a triage run and find a tool call the factory refused</li></ol>
+<ol class="tight"><li>Create your own copy of the thermostat repository</li><li>Install the desktop app from the <a href="https://github.com/kuenstl/software-factory/releases/latest" style="color:var(--green);text-decoration:underline;text-underline-offset:6px">factory release</a> on your team laptop</li><li>Connect it with your repository’s address</li><li>Find your <code>factory/</code> folder: which tools may each agent use?</li><li><b>Triage test:</b> start a triage run and find a tool call the factory refused</li></ol>
 <div>
 <p class="branch">ex-01-setup</p>
 <div class="done" style="margin-top:36px"><p class="label">Done when</p><p>Getting started shows the setup as done, and you know which tools each agent may use.</p></div>
@@ -11,6 +11,7 @@
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
 <aside>Setup-Risiko im Konzernnetz ist hoch. Deshalb eine Woche vorher Checkliste verschicken: CLI installiert und authentifiziert über den Proxy (HTTPS_PROXY, Firmen-CA), fein granulare Tokens mit Ablaufdatum, ein Factory-Laptop pro Team mit installierter Desktop-App, Test-Repo geklont, ein „Hello Agent“-Lauf. Das verkürzt das Setup auf etwa 30 Minuten.
 Fallback: Aufnahme eines funktionierenden Laufs bereithalten.
+Desktop-App: Installer im neuesten Release unter github.com/kuenstl/software-factory/releases/latest (Windows-Setup .exe, Ubuntu .deb und AppImage). Der Link zeigt immer auf das neueste Release, die Folie braucht bei neuen Versionen kein Update.
 Der Allowlist-Test ist der wichtigste Schritt: nicht annehmen, sondern ausprobieren, was das SDK wirklich blockiert.
 Übung im Guide: 02-setup.md und 03-your-factory-folder.md. In 03 wird nur gelesen: welche Werkzeuge jeder Agent hat (Refinement und Planung nur lesen, Reviewer keine, Läufe laut run-types.yaml). Prompts ändern die Teams erst an den Stationen. Im Workshop läuft alles auf GitHub (Issues, Pull Requests, Actions); Jira und Bitbucket bleiben das Beispiel in der Theorie.</aside>
 </section>
