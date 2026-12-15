@@ -1,0 +1,18 @@
+<section id="ex-hunk" class="handson">
+<p class="eyebrow">Hands-on · Station 5 · 15 min</p>
+<h2>Try Hunk: review an agent change with its why</h2>
+<div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
+<ol class="tight"><li>Install: <b>npm i -g hunkdiff</b> (Node 22+) and the hunk-review skill</li><li>Terminal 1: <b>hunk diff --watch</b> in your workshop repo</li><li>Terminal 2: ask your agent for a small change and to note the why on each hunk</li><li>Review hunk by hunk; press <b>a</b> for the notes</li><li>Note: did the notes make you faster, or only add text?</li></ol>
+<div>
+<div class="done" style="margin-top:12px"><p class="label">Done when</p><p>You reviewed one agent change in Hunk and can say whether the notes helped.</p></div>
+<p class="small" style="margin-top:28px">Skill:<br><span style="white-space:nowrap">npx skills add modem-dev/hunk</span><br><span style="white-space:nowrap">-g --skill hunk-review</span></p></div>
+</div>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Ziel: Hunk selbst ausprobieren, bevor wir die Review-Station bauen. 15 Minuten, hart stoppen.
+Schritt 1: npm i -g hunkdiff (Node 22 oder neuer; alternativ brew install hunk). Skill für den Agent: npx skills add modem-dev/hunk -g --skill hunk-review. Windows: über npm mit Node 22 oder in WSL; vorher selbst testen.
+Schritt 2: Im Workshop-Repo in einem Terminal hunk diff --watch starten. Die Ansicht folgt dem Arbeitsbaum live.
+Schritt 3: Im zweiten Terminal den Agent um eine kleine Änderung bitten, z. B. den CSV-Export auf InvariantCulture umstellen oder eine Validierung ergänzen, und dazu: „Nutze den hunk-review-Skill und schreibe zu jedem Hunk eine Notiz, warum du ihn geändert hast.“ Der Agent ruft dann hunk session comment add auf.
+Schritt 4: Hunk für Hunk lesen, mit a die Notizen einblenden. Stimmt das Warum mit dem Code überein?
+Schritt 5: Kurz im Plenum: Haben die Notizen beschleunigt oder nur mehr Lesestoff erzeugt? Das ist genau die offene Frage von Thoughtworks.
+Wer nicht installieren kann: zu zweit an einem Laptop arbeiten.</aside>
+</section>
