@@ -2,15 +2,12 @@
 <p class="eyebrow">Hands-on · Refactoring lab · 15 min</p>
 <h2>Do your tests notice a broken line?</h2>
 <div style="display:grid;grid-template-columns:1fr 600px;gap:72px">
-<ol class="tight"><li>Run Stryker.NET on the old code with exactly these tests</li><li>Write down the mutation score</li><li>Give the agent three surviving mutants with kill-mutants</li><li>Accept or reject each new test</li></ol>
+<ol class="tight"><li>Run Stryker.NET on HeatingSchedule, write down the score</li><li>Give the agent three survivors in an issue, run as add-tests</li><li>Reject a test that pins a bug</li><li>Merge, run Stryker again, write down the new score</li></ol>
 <div>
 <p class="branch">ex-06b-refactoring</p>
-<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>The mutation score of the old code is written down, and three survivors are killed or explained.</p></div>
+<div class="done" style="margin-top:36px"><p class="label">Done when</p><p>Both scores are written down, and three survivors are killed or explained.</p></div>
 <div class="guide"><p class="label">Workshop guide</p><p><a href="https://github.com/kuenstl/workshop-software-factory/blob/main/guide/11-refactoring-lab.md">11 Refactoring lab</a></p></div></div>
 </div>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>dotnet stryker auf main mit genau den sortierten Tests. Überlebende Mutanten mit dem Prompt kill-mutants an den Agent; das Team nimmt jeden Test an oder verwirft ihn. Mutation Score notieren: Er ist die Messlatte für den Vergleich nach dem Refactoring.
-Langsamere Teams: nur eine Datei.
-Stryker.NET läuft beim Menschen, nicht in der Factory; der Agent darf keine Pakete hinzufügen.
-Übung im Guide: 11-refactoring-lab.md.</aside>
+<aside>Schritt 3 (Prove) im Guide 11. Mutation Testing ändert den Code in kleinen Schritten (aus &lt; wird &lt;=) und lässt die Tests laufen. Ein überlebender Mutant ist eine Änderung, die kein Test bemerkt.<br>(1) Stryker.NET einmal im Repository-Root installieren: dotnet new tool-manifest, dann dotnet tool install dotnet-stryker.<br>(2) Aus tests/Acme.Thermostat.Tests starten: dotnet stryker --mutate "**/HeatingSchedule.cs" --reporter html --reporter json. Den Report unter StrykerOutput/&lt;Zeit&gt;/reports/mutation-report.html öffnen und den Score notieren.<br>(3) Überlebende auflisten: Der Guide hat dafür einen PowerShell-Einzeiler über mutation-report.json (Status Survived und NoCoverage).<br>(4) Drei Überlebende per gh issue create „Kill three surviving mutants in HeatingSchedule“ an den Agent geben, die Beispielzeilen durch die eigenen ersetzen. Pro Mutant ein Test, der auf dem Mutanten rot und auf dem aktuellen Code grün ist; ändert ein Mutant nichts, sagt der Agent das, statt einen Test zu erzwingen. Issue mit „Behaviour must not change“ verfeinern, als add-tests laufen lassen. Einen Test, der einen Fehler festschreibt, ablehnen.<br>(5) Mergen, Stryker erneut laufen lassen, neuen Score notieren. Beide Scores gehören zum Done-when.<br>Langsamere Teams: nur einen Mutanten.<br>Stryker.NET läuft beim Menschen, nicht in der Factory; der Agent darf keine Pakete hinzufügen.<br>Übung im Guide: 11-refactoring-lab.md.</aside>
 </section>

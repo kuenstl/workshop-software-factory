@@ -55,6 +55,7 @@
     "cs-airbnb",
     "bridge-process",
     "vsm",
+    "vsm-example",
     "ex-process",
     "d-framework",
     "arch",
@@ -112,26 +113,47 @@
     "implprompts",
     "ex-impl",
     "wrapup",
-    "d-morning",
-    "evidence",
-    "ex-detective",
-    "scorecard",
-    "failures",
-    "ex-morning",
+    "day2-cover",
+    "day1-review",
+    "agenda2-today",
+    "sailboat-d2",
+    "sailboat-result",
+    "ex-stationwall",
+    "trust-stack",
     "d-verify",
     "green-not-right",
     "oracle",
-    "judge",
-    "ex-verify",
-    "d-refactor",
-    "debt-scan",
+    "weakening",
+    "catch-matrix",
+    "e4cbd1c5",
+    "3faed708",
+    "fe34c09b",
+    "96d54fa1",
+    "sec-tools",
+    "hunk-why",
+    "bb2169b5",
+    "ex-hunk",
+    "1f3e49b7",
+    "noise-fix",
+    "36e9862c",
+    "2eb6e7dc",
     "refactor-why",
+    "tools-net",
     "refactor-loop",
     "strangler",
+    "cs-rust-port",
+    "8c39fa22",
+    "03438b6e",
+    "b19c43fd",
+    "fa4069e5",
+    "208df063",
+    "c0adf700",
+    "debt-scan",
     "ex-refactor-sort",
     "mutation-explain",
     "mutation-agent",
     "ex-refactor-mutants",
+    "d917f626",
     "pbt",
     "pbt-refactor",
     "safetyprompts",
@@ -145,15 +167,6 @@
     "pl-ab",
     "spec-eval",
     "ex-promptlab",
-    "d-review",
-    "freshrev",
-    "passes",
-    "secpass",
-    "zones",
-    "hunk",
-    "noise",
-    "revprompts",
-    "ex-review",
     "d-e2e",
     "flowsheet",
     "flowread",
@@ -170,6 +183,12 @@
     "leastagency",
     "theater",
     "ex-control",
+    "d-culture",
+    "culture-input",
+    "shift-map",
+    "culture-patterns",
+    "ex-culture",
+    "agreement",
     "d-discuss",
     "discuss",
     "discuss-method",
@@ -181,16 +200,20 @@
     "triage",
     "outlook-ona",
     "sources",
+    "sources-day2",
     "contact",
     "d-appendix",
+    "05191882",
+    "a545f2f9",
+    "85ff777a",
+    "2418b5d0",
     "history",
     "field",
     "mutation",
     "charact",
     "ears-gherkin",
     "paradox",
-    "trace",
-    "weakening"
+    "trace"
   ],
   "sections": {
     "s0": {
@@ -206,8 +229,10 @@
       "start": "d-promptlab"
     },
     "s11": {
+      "before": "d-e2e",
       "description": "Day 2: Station 5, review and critic",
-      "start": "d-review"
+      "seq": 0,
+      "start": null
     },
     "s12": {
       "description": "Day 2: end-to-end factory run",
@@ -220,6 +245,10 @@
     "s13b": {
       "description": "Day 2: discussion on culture, code review, the developer role and new colleagues",
       "start": "d-discuss"
+    },
+    "s13c": {
+      "description": "Day 2: culture shift, what changes for developers and a working agreement",
+      "start": "d-culture"
     },
     "s14": {
       "description": "Day 2: lessons learned and closing",
@@ -258,17 +287,31 @@
       "description": "Day 1: Station 3, implementation and the first unattended runs",
       "start": "d-impl"
     },
+    "s7b": {
+      "description": "Day 2: intro, Day 1 in review and today's agenda",
+      "start": "day2-cover"
+    },
     "s8": {
+      "before": "green-not-right",
       "description": "Day 2: joint retro of Day 1 and review of every run, day or night",
-      "start": "d-morning"
+      "seq": 0,
+      "start": null
     },
     "s9": {
+      "before": null,
       "description": "Day 2: Station 4, verification: hidden scenarios and test-weakening checks",
-      "start": "d-verify"
+      "start": "green-not-right"
     },
     "s9b": {
+      "before": null,
       "description": "Day 2: safe refactoring lab: pin, prove, refactor, compare",
-      "start": "d-refactor"
+      "start": "e4cbd1c5"
+    },
+    "s9hw": {
+      "before": "e4cbd1c5",
+      "description": "Day 2: hardware in the loop, input only",
+      "seq": 0,
+      "start": null
     }
   },
   "title": "Your Own Software Factory"

@@ -1,13 +1,56 @@
-<section id="cs-runway">
-<p class="eyebrow" style="transform:translate(0, -10px)">Case study · Runway · 2026</p>
-<h2>The whole line, one station at a time</h2>
-<p style="width:fit-content;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 22px;margin:0 0 36px">Type: the full delivery process</p>
-<div style="display:grid;grid-template-columns:960px 1fr;gap:64px"><div><p class="label">Risk decides who merges</p><div style="display:flex;align-items:center;margin-top:20px"><div style="width:400px;font-family:var(--display);font-weight:700;font-size:34px">Low risk</div><div class="arr"></div><div class="box on" style="width:460px"><p>AI reviewer approves</p></div></div><div style="display:flex;align-items:center;margin-top:20px"><div style="width:400px;font-family:var(--display);font-weight:700;font-size:34px">High risk</div><div class="arr"></div><div class="box ink" style="width:460px"><p>a person approves</p></div></div><div style="display:flex;align-items:center;margin-top:20px"><div style="width:400px;font-family:var(--display);font-weight:700;font-size:34px">Auth, secrets</div><div class="arr"></div><div class="box ink" style="width:460px"><p>code owners, always</p></div></div></div><div class="rule gr"><p class="label g">How they did it</p><ul class="tight" style="font-size:36px"><li>Hand over one station, measure it, then the next</li><li>Agents stay on a PR until CI is green</li><li>New agents first only watch</li></ul></div></div>
-<div class="tintbox" style="margin-top:44px"><p style="font-size:36px"><b>Lesson:</b> Hand over one station at a time, and let risk decide who approves.</p></div>
-<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Runway hat seine Lieferkette Station für Station an Agents übergeben, weil Agent-Code mehr Reviews erzeugte, als Menschen schafften. Für jede Station wurde vorher festgelegt, woran der Erfolg gemessen wird.
-Risiko-Gates: Niedriges Risiko mergt mit KI-Freigabe, hohes Risiko geht an einen Menschen, bestimmte Pfade immer an die Code Owner.
-Sicherheitsregeln kamen aus echten Fehlern: Ein Merge blieb an einer unbeaufsichtigten Rückfrage hängen, ein Rollback brauchte mehr als einen Schritt.
-Neue Rolle der Entwickler: entscheiden, was gebaut wird, Regeln setzen, Blocker bei Zugängen und Infrastruktur entfernen.
-Quelle: runway.com/news/engineering/building-a-software-factory (20. November 2026).</aside>
+<section id="cs-runway" data-flat style="display:flex; flex-direction:column; padding:96px 128px 200px; background:#ffffff">
+  <p style="flex:0 0 auto; margin:0 0 18px 0; font-family:'Josefin Sans', Arial, sans-serif; font-size:30px; font-weight:600; line-height:1.4; letter-spacing:4.2px; text-transform:uppercase; color:#1f4d3a; transform:translate(0, -10px)">Case study · Runway · 2026</p>
+  <h2 style="flex:0 0 auto; margin:0 0 40px 0; font-family:'Josefin Sans', Arial, sans-serif; font-size:72px; font-weight:700; line-height:1.06; letter-spacing:-0.7px; color:#141414">The whole line, one station at a time</h2>
+  <p style="flex:0 0 auto; margin:0 0 36px 0; padding:10px 22px; font-family:'Josefin Sans', Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.4; letter-spacing:2.4px; text-transform:uppercase; color:#ffffff; background:#141414">Type: the full delivery process</p>
+  <div style="display:grid; gap:64px; grid-template-columns:960px 1fr; flex:0 0 auto">
+    <div style="display:block; min-width:min-content">
+      <p style="flex:0 0 auto; margin:0 0 14px 0; font-family:'Josefin Sans', Arial, sans-serif; font-size:32px; font-weight:600; line-height:1.4; letter-spacing:4.5px; text-transform:uppercase; color:#141414">Risk decides who merges</p>
+      <div style="display:flex; flex-direction:row; align-items:center; flex:0 0 auto; margin:20px 0 0 0">
+        <div style="width:400px; display:block">
+          <p style="font-family:'Josefin Sans', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.4; color:#141414">Low risk</p>
+        </div>
+        <div style="width:56px; height:24px; display:block; flex:0 0 auto; background:#141414">
+        </div>
+        <div style="width:460px; display:block; padding:18px 20px; background:#1f4d3a; border:2px solid #1f4d3a">
+          <p style="flex:0 0 auto; font-family:'Josefin Sans', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.15; text-align:center; color:#ffffff">AI reviewer approves</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:row; align-items:center; flex:0 0 auto; margin:20px 0 0 0">
+        <div style="width:400px; display:block">
+          <p style="font-family:'Josefin Sans', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.4; color:#141414">Mid risk</p>
+        </div>
+        <div style="width:56px; height:24px; display:block; flex:0 0 auto; background:#141414">
+        </div>
+        <div style="width:460px; display:block; padding:18px 20px; background:#141414; border:2px solid #141414">
+          <p style="flex:0 0 auto; font-family:'Josefin Sans', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.15; text-align:center; color:#ffffff">a person approves</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:row; align-items:center; flex:0 0 auto; margin:20px 0 0 0">
+        <div style="width:400px; display:block">
+          <p style="font-family:'Josefin Sans', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.4; color:#141414">High risk</p>
+        </div>
+        <div style="width:56px; height:24px; display:block; flex:0 0 auto; background:#141414">
+        </div>
+        <div style="width:460px; display:block; padding:18px 20px; background:#141414; border:2px solid #141414">
+          <p style="flex:0 0 auto; font-family:'Josefin Sans', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.15; text-align:center; color:#ffffff">code owners, always</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:block; min-width:min-content; padding:24px 0 0; border-top:6px solid #1f4d3a">
+      <p style="flex:0 0 auto; margin:0 0 14px 0; font-family:'Josefin Sans', Arial, sans-serif; font-size:38px; font-weight:600; line-height:1.4; letter-spacing:5.3px; text-transform:uppercase; color:#141414">How they did it</p>
+      <ul style="display:flex; flex-direction:column; gap:12px; flex:0 0 auto; margin:0 0 12px 0; font-family:'Source Sans 3', Arial, sans-serif; font-size:36px; line-height:1.4; color:#141414; list-style-type:square">
+        <li>Coordinator agent manages factory</li>
+        <li>Agents stay on a PR until CI is green</li>
+        <li>QA agents clicks through live product</li>
+      </ul>
+    </div>
+  </div>
+  <div style="display:block; flex:0 0 auto; margin:44px 0 0 0; padding:36px 44px; background:#e9efeb">
+    <p style="flex:0 0 auto; font-family:'Source Sans 3', Arial, sans-serif; font-size:36px; line-height:1.4; color:#141414"><b>Lesson:</b> Hand over one station at a time, and let risk decide who approves.</p>
+  </div>
+  <div style="position:absolute; top:900px; left:128px; width:1664px; height:48px; display:flex; flex-direction:row; align-items:end; justify-content:space-between; border-top:2px solid #141414">
+    <p style="min-width:min-content; font-family:'Josefin Sans', Arial, sans-serif; font-size:26px; font-weight:600; line-height:1.4; letter-spacing:3.6px; text-transform:uppercase; color:#464b47">Your Own Software Factory</p>
+    <p style="min-width:min-content; font-family:'Josefin Sans', Arial, sans-serif; font-size:26px; font-weight:600; line-height:1.4; letter-spacing:3.6px; text-transform:uppercase; color:#464b47">23</p>
+  </div>
+  <aside>Runway hat seine Lieferkette Station für Station an Agents übergeben, weil Agent-Code mehr Reviews erzeugte, als Menschen schafften. Für jede Station wurde vorher festgelegt, woran der Erfolg gemessen wird.<br><br>Risiko-Gates: Niedriges Risiko mergt mit KI-Freigabe, hohes Risiko geht an einen Menschen, bestimmte Pfade immer an die Code Owner.<br>Sicherheitsregeln kamen aus echten Fehlern: Ein Merge blieb an einer unbeaufsichtigten Rückfrage hängen, ein Rollback brauchte mehr als einen Schritt.<br><br>Neue Rolle der Entwickler: entscheiden, was gebaut wird, Regeln setzen, Blocker bei Zugängen und Infrastruktur entfernen.<br>Quelle: runway.com/news/engineering/building-a-software-factory (20. November 2026).</aside>
 </section>
