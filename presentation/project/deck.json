@@ -124,7 +124,6 @@
     "green-not-right",
     "oracle",
     "judge",
-    "ex-verify",
     "d-hw",
     "hw-loop",
     "hw-setup",
@@ -177,6 +176,12 @@
     "leastagency",
     "theater",
     "ex-control",
+    "d-culture",
+    "culture-input",
+    "shift-map",
+    "culture-patterns",
+    "ex-culture",
+    "agreement",
     "d-discuss",
     "discuss",
     "discuss-method",
@@ -188,6 +193,7 @@
     "triage",
     "outlook-ona",
     "sources",
+    "sources-day2",
     "contact",
     "d-appendix",
     "history",
@@ -270,14 +276,15 @@
       "start": "day2-cover"
     },
     "s8": {
-      "before": "d-verify",
+      "before": "green-not-right",
       "description": "Day 2: joint retro of Day 1 and review of every run, day or night",
       "seq": 0,
       "start": null
     },
     "s9": {
+      "before": null,
       "description": "Day 2: Station 4, verification: hidden scenarios and test-weakening checks",
-      "start": "d-verify"
+      "start": "green-not-right"
     },
     "s9b": {
       "description": "Day 2: safe refactoring lab: pin, prove, refactor, compare",
@@ -286,6 +293,10 @@
     "s9hw": {
       "description": "Day 2: hardware in the loop, input only",
       "start": "d-hw"
+    },
+    "s13c": {
+      "description": "Day 2: culture shift, what changes for developers and a working agreement",
+      "start": "d-culture"
     }
   },
   "title": "Your Own Software Factory"
