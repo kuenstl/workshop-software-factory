@@ -38,6 +38,7 @@
     "d-review1",
     "recap",
     "sailboat",
+    "sailboat-result",
     "survey",
     "d-factory",
     "modes",
@@ -113,6 +114,8 @@
     "implprompts",
     "ex-impl",
     "wrapup",
+    "day1-review",
+    "agenda2-today",
     "d-morning",
     "evidence",
     "ex-detective",
@@ -271,6 +274,10 @@
     "s9b": {
       "description": "Day 2: safe refactoring lab: pin, prove, refactor, compare",
       "start": "d-refactor"
+    },
+    "s7b": {
+      "description": "Day 2: intro, Day 1 in review and today's agenda",
+      "start": "day1-review"
     }
   },
   "title": "Your Own Software Factory"
