@@ -124,11 +124,17 @@
     "green-not-right",
     "oracle",
     "judge",
-    "d-hw",
-    "hw-loop",
-    "hw-setup",
-    "hw-ladder",
-    "d-refactor",
+    "e4cbd1c5",
+    "3faed708",
+    "fe34c09b",
+    "96d54fa1",
+    "sec-tools",
+    "9dbeda21",
+    "hunk-why",
+    "bb2169b5",
+    "1f3e49b7",
+    "36e9862c",
+    "2eb6e7dc",
     "refactor-why",
     "debt-scan",
     "refactor-loop",
@@ -138,6 +144,7 @@
     "mutation-explain",
     "mutation-agent",
     "ex-refactor-mutants",
+    "d917f626",
     "pbt",
     "pbt-refactor",
     "safetyprompts",
@@ -151,15 +158,6 @@
     "pl-ab",
     "spec-eval",
     "ex-promptlab",
-    "d-review",
-    "freshrev",
-    "passes",
-    "secpass",
-    "zones",
-    "hunk",
-    "noise",
-    "revprompts",
-    "ex-review",
     "d-e2e",
     "flowsheet",
     "flowread",
@@ -196,6 +194,10 @@
     "sources-day2",
     "contact",
     "d-appendix",
+    "05191882",
+    "a545f2f9",
+    "85ff777a",
+    "2418b5d0",
     "history",
     "field",
     "mutation",
@@ -219,8 +221,10 @@
       "start": "d-promptlab"
     },
     "s11": {
+      "before": "d-e2e",
       "description": "Day 2: Station 5, review and critic",
-      "start": "d-review"
+      "seq": 0,
+      "start": null
     },
     "s12": {
       "description": "Day 2: end-to-end factory run",
@@ -233,6 +237,10 @@
     "s13b": {
       "description": "Day 2: discussion on culture, code review, the developer role and new colleagues",
       "start": "d-discuss"
+    },
+    "s13c": {
+      "description": "Day 2: culture shift, what changes for developers and a working agreement",
+      "start": "d-culture"
     },
     "s14": {
       "description": "Day 2: lessons learned and closing",
@@ -287,16 +295,15 @@
       "start": "green-not-right"
     },
     "s9b": {
+      "before": null,
       "description": "Day 2: safe refactoring lab: pin, prove, refactor, compare",
-      "start": "d-refactor"
+      "start": "e4cbd1c5"
     },
     "s9hw": {
+      "before": "e4cbd1c5",
       "description": "Day 2: hardware in the loop, input only",
-      "start": "d-hw"
-    },
-    "s13c": {
-      "description": "Day 2: culture shift, what changes for developers and a working agreement",
-      "start": "d-culture"
+      "seq": 0,
+      "start": null
     }
   },
   "title": "Your Own Software Factory"

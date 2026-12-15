@@ -1,0 +1,17 @@
+<section id="sec-tools">
+<p class="eyebrow">Station 5 · Security checks for .NET and C++</p>
+<h2>Cheap checks on every run, deep ones nightly</h2>
+<table style="font-size:34px;margin-top:20px;border-collapse:collapse">
+<tr style="border-bottom:2px solid var(--ink)"><th style="width:330px;padding:10px 0">When</th><th style="padding:10px 24px 10px 0">.NET</th><th style="padding:10px 0">C++</th></tr>
+<tr style="border-bottom:1px solid var(--stone)"><td style="padding:16px 0;vertical-align:top"><b>Every agent run</b><br><span style="color:var(--stone)">in the build, seconds</span></td><td style="padding:16px 24px 16px 0;vertical-align:top"><b>.NET analyzers</b> (CA security rules) as errors<br><b>NuGetAudit</b> on restore</td><td style="padding:16px 0;vertical-align:top"><b>Compiler warnings</b> as errors (/W4, -Wall)<br><b>clang-tidy</b> (bugprone, cert)</td></tr>
+<tr style="border-bottom:1px solid var(--stone)"><td style="padding:16px 0;vertical-align:top"><b>Every PR</b><br><span style="color:var(--stone)">in CI, minutes</span></td><td style="padding:16px 24px 16px 0;vertical-align:top"><b>Semgrep</b> or SonarQube<br><b>gitleaks</b> for secrets</td><td style="padding:16px 0;vertical-align:top"><b>cppcheck</b>, tests under <b>ASan + UBSan</b><br><b>gitleaks</b> for secrets</td></tr>
+<tr><td style="padding:16px 0;vertical-align:top"><b>Nightly, release</b><br><span style="color:var(--stone)">deep, 10–30 min</span></td><td style="padding:16px 24px 16px 0;vertical-align:top"><b>CodeQL</b>: data flow across files</td><td style="padding:16px 0;vertical-align:top"><b>CodeQL</b>, <b>fuzzing</b> (libFuzzer), MISRA tool if required</td></tr>
+</table>
+<p class="note" style="font-family:var(--display);font-weight:700;font-size:36px;color:var(--ink)">Start with the free checks in the build. Every finding goes back to the agent.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Die Lösung: Werkzeuge nach Zeitpunkt staffeln. Was Sekunden kostet, läuft bei jedem Agent-Lauf im Build; was Minuten kostet, im PR; was tief und langsam ist, nachts.
+.NET: Die eingebauten .NET-Analyzer (CA-Sicherheitsregeln, AnalysisLevel latest-all, Warnungen als Fehler) und NuGetAudit sind kostenlos und sofort aktiv. Im PR Semgrep CE oder SonarQube Community (Cross-File-Taint nur in Bezahlversionen) plus gitleaks. Nachts CodeQL: tiefe Datenflussanalyse, aber für private Repos nur mit GitHub Advanced Security. Security Code Scan wird kaum noch gepflegt, DevSkim prüft nur Muster.
+C++: Compiler-Warnungen als Fehler und clang-tidy bei jedem Lauf. Im PR cppcheck und die Tests mit AddressSanitizer und UndefinedBehaviorSanitizer. Nachts CodeQL, Fuzzing von Parsern mit libFuzzer, bei Bedarf MISRA-Tools (Axivion, Parasoft).
+Warum mehrere Ebenen: Studie „The Illusion of Safety“ (2026): Sanitizer fanden Fehler in 9,3 % der KI-Programme gegenüber 2,6 % bei menschlichem Code, die statische Analyse zeigte diesen Unterschied nicht. Die Ebenen finden kaum dieselben Fehler.
+Wichtig für die Factory: Befunde nicht nur melden, sondern dem Agent als nächsten Prompt zurückgeben (siehe vorige Folie: 19 % auf 56 %).</aside>
+</section>

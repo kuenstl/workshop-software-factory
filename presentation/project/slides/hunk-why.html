@@ -1,0 +1,25 @@
+<section id="hunk-why">
+<p class="eyebrow">Station 5 · Reading the diff · Why Hunk</p>
+<h2>Agents write diffs faster than we can read them</h2>
+<div class="cols3" style="margin-top:16px">
+<div class="rule"><p class="label">Big, fast</p><p style="font-size:32px;line-height:1.3">One run touches 20 files in minutes</p></div>
+<div class="rule"><p class="label">No why</p><p style="font-size:32px;line-height:1.3"><b>git diff</b> shows what changed, not why</p></div>
+<div class="rule gr"><p class="label g">Review stalls</p><p style="font-size:32px;line-height:1.3">The reviewer guesses the intent, line by line</p></div>
+</div>
+<p class="label" style="margin-top:52px">How Hunk works</p>
+<div class="flow">
+<div class="box" style="width:330px"><p>Agent<br><span class="s">with the hunk skill</span></p></div>
+<x-shape kind="arrow-right" class="arr" style="width:52px;align-self:center"></x-shape>
+<div class="box tint" style="width:560px"><p style="font-family:var(--mono);font-weight:400;font-size:27px;text-align:left">hunk session comment add<br>--file CsvWriter.cs --hunk 2<br>--summary "why"</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:52px;align-self:center"></x-shape>
+<div class="box" style="width:300px"><p>Local daemon<br><span class="s">loopback only</span></p></div>
+<x-shape kind="arrow-right" class="arr" style="width:52px;align-self:center"></x-shape>
+<div class="box on" style="width:300px"><p>Hunk view<br><span class="s">note beside the hunk</span></p></div>
+</div>
+<p class="note" style="font-size:30px">Watch mode: file events reload the diff while the agent writes. Works on git, jj and Sapling.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Das Problem: Ein Agent ändert in Minuten 20 Dateien. git diff zeigt eine Textwand, aber nicht, warum etwas geändert wurde. Der Reviewer muss die Absicht rekonstruieren; das Review wird zum Engpass der Factory.
+Wie Hunk es löst, technisch: Hunk ist ein Diff-Viewer im Terminal (TypeScript, läuft auf Node 22+). Die Ansicht meldet sich bei einem lokalen Daemon an, der nur auf localhost lauscht. Der Agent bekommt über den Hunk-Skill eine CLI: hunk session comment add hängt eine Notiz an Datei, Hunk oder Zeile; hunk session navigate springt zu einem Hunk; comment apply nimmt viele Notizen als JSON auf einmal. Die Sitzung ist nur für den eigenen Benutzer zugänglich.
+Watch-Modus (hunk diff --watch): Dateisystem-Events, sonst Polling, laden den Diff neu, während der Agent noch arbeitet. Optional --agent-context: eine JSON-Datei mit Zusammenfassung pro Datei.
+Ergebnis: Der Mensch liest Hunk für Hunk, mit dem Warum des Agents daneben. Nächste Folie: so sieht das aus.</aside>
+</section>

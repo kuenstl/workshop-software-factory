@@ -1,0 +1,12 @@
+<section id="96d54fa1">
+<p class="eyebrow">Station 5 · Why the security pass is mandatory</p>
+<h2>AI code compiles. Often it is not secure.</h2>
+<div class="cols3" style="margin-top:24px">
+<div class="rule gr"><p class="big" style="font-size:120px">38%</p><p style="margin-top:16px">of AI-written solutions had a security flaw</p><p class="src" style="margin-top:12px;font-size:28px;color:var(--stone)">100+ models, same tasks · Veracode, Oct 2026</p></div>
+<div class="rule gr"><p class="big" style="font-size:120px">1 in 4</p><p style="margin-top:16px">Copilot snippets in real GitHub projects had a weakness</p><p class="src" style="margin-top:12px;font-size:28px;color:var(--stone)">733 snippets · Fu et al., TOSEM 2025</p></div>
+<div class="rule"><p class="big ink" style="font-size:120px">19→56%</p><p style="margin-top:16px">fixed by the agent: plain “fix” vs. static-analysis findings in the prompt</p><p class="src" style="margin-top:12px;font-size:28px;color:var(--stone)">Fu et al., TOSEM 2025</p></div>
+</div>
+<p class="note" style="font-family:var(--display);font-weight:700;font-size:40px;color:var(--ink)">Security critic plus static analysis is a gate. Feed its findings back to the agent.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Kompilieren ist gelöst, Sicherheit nicht: Veracode ließ über 100 Modelle dieselben 80 Aufgaben lösen. 62 % der Lösungen waren sicher, also fast 4 von 10 nicht; auch die besten Modelle nur rund 73 %. Größere Modelle waren nicht sicherer.<br>Echte Projekte: In 733 Copilot-Snippets aus GitHub hatte rund jedes vierte eine Schwachstelle.<br><br>Der Hebel: Mit einem einfachen „fix“ behob der Agent 19 %, mit den Befunden der statischen Analyse im Prompt 56 %.<br>Darum: Security-Critic plus SAST als Pflicht-Gate, Befunde gehen zurück an den Agent.<br>Quellen: Veracode GenAI Code Security Report, Fall 2026 Update (29.10.2026); Fu et al., ACM TOSEM 2025 (arXiv 2310.02059).</aside>
+</section>
