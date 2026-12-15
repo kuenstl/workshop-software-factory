@@ -125,6 +125,10 @@
     "oracle",
     "judge",
     "ex-verify",
+    "d-hw",
+    "hw-loop",
+    "hw-setup",
+    "hw-ladder",
     "d-refactor",
     "refactor-why",
     "debt-scan",
@@ -278,6 +282,10 @@
     "s9b": {
       "description": "Day 2: safe refactoring lab: pin, prove, refactor, compare",
       "start": "d-refactor"
+    },
+    "s9hw": {
+      "description": "Day 2: hardware in the loop, input only",
+      "start": "d-hw"
     }
   },
   "title": "Your Own Software Factory"
