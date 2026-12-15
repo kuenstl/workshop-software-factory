@@ -1,8 +1,27 @@
 <section id="36e9862c">
 <p class="eyebrow">Station 5 · Review prompts</p>
 <h2>You write the critics. Code does the rest.</h2>
-<table class="compact" style="font-size:36px"><tr><th style="width:45%">Step</th><th style="width:24%">Done by</th><th style="width:31%">Where it lives</th></tr><tr><td>Find bugs, design flaws, spec gaps</td><td><span style="background:var(--green);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;padding:4px 14px">Agent</span></td><td><span style="font-family:var(--mono);font-size:32px">critic-bugs.md, …</span></td></tr><tr><td>One focused pass: security, performance</td><td><span style="background:var(--green);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;padding:4px 14px">Agent</span></td><td><span style="font-family:var(--mono);font-size:32px">pass-security.md, …</span></td></tr><tr><td>Set the minimum tier from the path</td><td><span style="background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;padding:4px 14px">Code</span></td><td><span style="font-family:var(--mono);font-size:32px">risk-zones.yaml</span></td></tr><tr><td>Sort findings: blocking or only a note</td><td><span style="background:var(--green);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;padding:4px 14px">Agent</span></td><td><span style="font-family:var(--mono);font-size:32px">review-rules.md</span></td></tr><tr><td>Post findings on the changed lines</td><td><span style="background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:30px;padding:4px 14px">Code</span></td><td><span style="color:var(--stone)">Bitbucket comments</span></td></tr></table>
+<div class="cols2" style="margin-top:8px">
+<div class="rule gr"><p class="label g">Agent: your prompts</p>
+<ul style="font-size:32px;line-height:1.3">
+<li><span style="font-family:var(--mono);font-size:28px">critic-bugs.md</span>: bugs, design flaws, spec gaps</li>
+<li><span style="font-family:var(--mono);font-size:28px">pass-security.md</span>: one angle per pass</li>
+<li><span style="font-family:var(--mono);font-size:28px">review-rules.md</span>: blocking, or only a note</li>
+<li>May raise the risk tier, <b>never lower it</b></li>
+</ul></div>
+<div class="rule"><p class="label">Code: the review station</p>
+<ul style="font-size:32px;line-height:1.3">
+<li>Reads <span style="font-family:var(--mono);font-size:28px">risk-zones.yaml</span>: minimum tier per path</li>
+<li>Splits the diff into hunks, <b>riskiest first</b></li>
+<li>Runs each critic <b>twice</b>, keeps what both find</li>
+<li>Posts accepted findings to <b>Bitbucket</b> on the changed lines</li>
+<li>Counts acted on or ignored: the <b>noise rate</b></li>
+</ul></div>
+</div>
 <p class="note">In the hands-on each team writes its own critics and decides what blocks a merge.</p>
 <div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Jedes Team schreibt seine Critic-Prompts, seine Risk-Zone-Datei und definiert, was ein blockierender Befund ist und was nur ein Hinweis.</aside>
+<aside>Links, was der Agent macht: Er liest den Diff mit den Prompts, die das Team schreibt. Jeder Critic-Prompt hat einen Blickwinkel (Bugs und Spec-Lücken, Security, Performance). review-rules.md legt fest, was blockiert und was nur ein Hinweis ist. Der Agent darf eine Stufe anheben, nie unter die Zone senken (REQ-007).
+Rechts, was die Review-Station als Code macht, deterministisch und ohne Modell: risk-zones.yaml lesen und die Mindeststufe pro Pfad setzen; den Diff in Hunks zerlegen und nach Risiko sortieren; jeden Critic zweimal unabhängig laufen lassen und nur behalten, was beide finden; der Mensch nimmt Befunde an oder verwirft sie, angenommene gehen als Kommentar an die geänderten Zeilen in Bitbucket (mit autoPost auch ohne Klick für eine Stufe); für jeden Kommentar wird gezählt, ob er zu einer Änderung führte. Daraus ergibt sich die Rauschquote pro Prompt.
+Merksatz: Urteil im Prompt, alles Wiederholbare im Code. Wie viele Menschen freigeben, setzen Merge Checks und Code Owner in Bitbucket durch, nicht die Factory.
+Jedes Team schreibt im Hands-on seine Critic-Prompts und seine Risk-Zone-Datei.</aside>
 </section>
