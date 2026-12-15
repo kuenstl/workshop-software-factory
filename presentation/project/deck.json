@@ -38,7 +38,6 @@
     "d-review1",
     "recap",
     "sailboat",
-    "sailboat-result",
     "survey",
     "d-factory",
     "modes",
@@ -117,12 +116,8 @@
     "day2-cover",
     "day1-review",
     "agenda2-today",
-    "d-morning",
-    "evidence",
-    "ex-detective",
-    "scorecard",
-    "failures",
-    "ex-morning",
+    "sailboat-d2",
+    "sailboat-result",
     "d-verify",
     "green-not-right",
     "oracle",
@@ -269,8 +264,10 @@
       "start": "day2-cover"
     },
     "s8": {
+      "before": "d-verify",
       "description": "Day 2: joint retro of Day 1 and review of every run, day or night",
-      "start": "d-morning"
+      "seq": 0,
+      "start": null
     },
     "s9": {
       "description": "Day 2: Station 4, verification: hidden scenarios and test-weakening checks",
