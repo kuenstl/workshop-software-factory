@@ -123,6 +123,8 @@
     "d-verify",
     "green-not-right",
     "oracle",
+    "weakening",
+    "catch-matrix",
     "judge",
     "e4cbd1c5",
     "3faed708",
@@ -205,8 +207,7 @@
     "charact",
     "ears-gherkin",
     "paradox",
-    "trace",
-    "weakening"
+    "trace"
   ],
   "sections": {
     "s0": {
