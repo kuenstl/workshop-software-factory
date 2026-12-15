@@ -1,12 +1,35 @@
-<section id="green-not-right">
-<p class="eyebrow">Station 4 · Why verification is hard</p>
-<h2>Green tests do not prove the code is right</h2>
-<div class="cols2" style="gap:72px">
-<div class="rule gr"><p class="big" style="font-size:130px;color:var(--green)">30%</p><p style="margin-top:16px">of “solved” benchmark patches <b>behave differently</b> from the human fix. All their tests were green.</p></div>
-<div class="rule gr fragment" data-fragment-index="1"><p class="big" style="font-size:130px;color:var(--green)">50%</p><p style="margin-top:16px">of test-passing agent PRs <b>would not be merged</b> by the project’s maintainers</p></div>
-</div>
-<div class="tintbox fragment" data-fragment-index="2" style="margin-top:44px;padding:28px 44px"><p style="font-size:38px">“Testing shows the presence of bugs, <b>never their absence</b>.” <span style="color:var(--stone)">Edsger Dijkstra, 1969</span></p></div>
-<p class="note src" style="font-size:26px;margin-top:20px">Wang, Pradel, Liu, ICSE 2026 · METR, March 2026</p>
-<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
-<aside>Einstieg in die Theorie der Station 4: Warum reicht „Tests grün“ nicht? Zwei aktuelle Befunde und ein alter Satz.<br>Links, 30 %: Wang, Pradel und Liu haben die „gelösten“ Aufgaben aus SWE-bench nachgeprüft (Are „Solved Issues“ in SWE-bench Really Solved Correctly?, arXiv 2503.15223, ICSE 2026). 29,6 % der Patches, die alle Tests bestanden, verhielten sich anders als der Fix der Maintainer; 28,6 % dieser abweichenden Patches waren sicher falsch. Die Bestenlisten waren dadurch um 6,2 Prozentpunkte zu gut.<br><br>Rechts, etwa 50 %: METR (Whitfill, Wu, Becker, Rush, 10. März 2026) ließ vier aktive Maintainer von scikit-learn, Sphinx und pytest 296 KI-PRs prüfen, die den automatischen Test bestanden hatten. Rund die Hälfte hätten sie nicht gemergt: Codequalität, bricht anderen Code, Kernfunktion falsch. Im Mittel lag die Merge-Rate 24 Prozentpunkte unter dem Testergebnis. Für Claude Sonnet 4.5 hieß das: laut Tests Aufgaben von etwa 50 Minuten, laut Maintainern etwa 8 Minuten. Einschränkung der Autoren: Die Agents hatten nur einen Versuch ohne Feedback.<br>Dijkstra (NATO-Konferenz Software Engineering Techniques, Rom 1969; auch EWD 249, 1970): Tests zeigen, dass Fehler da sind, nie, dass keine da sind. Für neue Kolleginnen und Kollegen die Botschaft: Ein grüner Lauf ist ein Indiz, kein Beweis. Deshalb hat die Factory mehrere unabhängige Prüfungen, und am Ende liest ein Mensch.<br>Überleitung: Wenn grün nicht reicht, woher weiß ein Test überhaupt, was richtig ist? Das ist die nächste Folie.</aside>
+<section id="green-not-right" data-flat style="display:flex; flex-direction:column; padding:96px 128px 200px; background:#ffffff">
+  <p style="flex:0 0 auto; margin:0 0 18px 0; font-family:'Josefin Sans', Arial, sans-serif; font-size:30px; font-weight:600; line-height:1.4; letter-spacing:4.2px; text-transform:uppercase; color:#1f4d3a">Station 4 · Why verification is hard</p>
+  <h2 style="flex:0 0 auto; margin:0 0 40px 0; font-family:'Josefin Sans', Arial, sans-serif; font-size:72px; font-weight:700; line-height:1.06; letter-spacing:-0.7px; color:#141414">Green tests do not prove the code is right</h2>
+  <div style="display:grid; gap:72px; grid-template-columns:1fr 1fr; flex:0 0 auto">
+    <div style="display:block; min-width:min-content; padding:24px 0 0; border-top:6px solid #1f4d3a">
+      <div style="display:grid; gap:28px; align-items:center; grid-template-columns:auto 1fr; flex:0 0 auto">
+        <p style="min-width:min-content; font-family:'Josefin Sans', Arial, sans-serif; font-size:110px; font-weight:700; line-height:1; letter-spacing:-2.2px; color:#1f4d3a">30%</p>
+        <p style="min-width:min-content; font-family:'Source Sans 3', Arial, sans-serif; font-size:38px; line-height:1.4; color:#141414">of “solved” benchmark patches <b>behave differently</b> from the human fix. All their tests were green.</p>
+      </div>
+      <ul style="display:flex; flex-direction:column; gap:12px; flex:0 0 auto; margin:18px 0 12px 0; font-family:'Source Sans 3', Arial, sans-serif; font-size:30px; line-height:1.4; color:#464b47; list-style-type:square">
+        <li>SWE-bench patches re-checked against the maintainers’ fix</li>
+        <li>Over a quarter of these were plainly wrong</li>
+      </ul>
+    </div>
+    <div data-build-in="play 1" style="display:block; min-width:min-content; padding:24px 0 0; border-top:6px solid #1f4d3a; opacity:1">
+      <div style="display:grid; gap:28px; align-items:center; grid-template-columns:auto 1fr; flex:0 0 auto">
+        <p style="min-width:min-content; font-family:'Josefin Sans', Arial, sans-serif; font-size:110px; font-weight:700; line-height:1; letter-spacing:-2.2px; color:#1f4d3a">50%</p>
+        <p style="min-width:min-content; font-family:'Source Sans 3', Arial, sans-serif; font-size:38px; line-height:1.4; color:#141414">of test-passing agent PRs <b>would not be merged</b> by the project’s maintainers</p>
+      </div>
+      <ul style="display:flex; flex-direction:column; gap:12px; flex:0 0 auto; margin:18px 0 12px 0; padding:0 0 0 40px; font-family:'Source Sans 3', Arial, sans-serif; font-size:30px; line-height:1.4; color:#464b47; transform:translate(0, 62px); list-style-type:square">
+        <li>4 maintainers of scikit-learn, Sphinx, pytest read 296 PRs</li>
+        <li>Why: code quality, broke other code, wrong core logic</li>
+      </ul>
+    </div>
+  </div>
+  <div data-build-in="play 2" style="display:block; flex:0 0 auto; margin:24px 0 0 0; padding:20px 44px; background:#e9efeb; opacity:1; transform:translate(0, 39px)">
+    <p style="flex:0 0 auto; font-family:'Source Sans 3', Arial, sans-serif; font-size:38px; line-height:1.4; color:#141414">“Testing shows the presence of bugs, <b>never their absence</b>.” <span style="color:#464b47">Edsger Dijkstra, 1969</span></p>
+  </div>
+  <p style="flex:0 0 auto; margin:12px 0 0 0; padding:24px 0 0; font-family:'Source Sans 3', Arial, sans-serif; font-size:26px; line-height:1.4; color:#464b47; transform:translate(0, 54px)">Wang, Pradel, Liu, ICSE 2026 · METR, March 2026</p>
+  <div style="position:absolute; top:900px; left:128px; width:1664px; height:48px; display:flex; flex-direction:row; align-items:end; justify-content:space-between; border-top:2px solid #141414">
+    <p style="min-width:min-content; font-family:'Josefin Sans', Arial, sans-serif; font-size:26px; font-weight:600; line-height:1.4; letter-spacing:3.6px; text-transform:uppercase; color:#464b47">Your Own Software Factory</p>
+    <p style="min-width:min-content; font-family:'Josefin Sans', Arial, sans-serif; font-size:26px; font-weight:600; line-height:1.4; letter-spacing:3.6px; text-transform:uppercase; color:#464b47">92</p>
+  </div>
+  <aside>Einstieg in die Theorie der Station 4: Warum reicht „Tests grün“ nicht? Zwei aktuelle Befunde und ein alter Satz.<br>Links, 30 %: Wang, Pradel und Liu haben die „gelösten“ Aufgaben aus SWE-bench nachgeprüft (Are „Solved Issues“ in SWE-bench Really Solved Correctly?, arXiv 2503.15223, ICSE 2026). 29,6 % der Patches, die alle Tests bestanden, verhielten sich anders als der Fix der Maintainer; 28,6 % dieser abweichenden Patches waren sicher falsch. Die Bestenlisten waren dadurch um 6,2 Prozentpunkte zu gut.<br><br>Rechts, etwa 50 %: METR (Whitfill, Wu, Becker, Rush, 10. März 2026) ließ vier aktive Maintainer von scikit-learn, Sphinx und pytest 296 KI-PRs prüfen, die den automatischen Test bestanden hatten. Rund die Hälfte hätten sie nicht gemergt: Codequalität, bricht anderen Code, Kernfunktion falsch. Im Mittel lag die Merge-Rate 24 Prozentpunkte unter dem Testergebnis. Für Claude Sonnet 4.5 hieß das: laut Tests Aufgaben von etwa 50 Minuten, laut Maintainern etwa 8 Minuten. Einschränkung der Autoren: Die Agents hatten nur einen Versuch ohne Feedback.<br>Dijkstra (NATO-Konferenz Software Engineering Techniques, Rom 1969; auch EWD 249, 1970): Tests zeigen, dass Fehler da sind, nie, dass keine da sind. Für neue Kolleginnen und Kollegen die Botschaft: Ein grüner Lauf ist ein Indiz, kein Beweis. Deshalb hat die Factory mehrere unabhängige Prüfungen, und am Ende liest ein Mensch.<br>Überleitung: Wenn grün nicht reicht, woher weiß ein Test überhaupt, was richtig ist? Das ist die nächste Folie.</aside>
 </section>
