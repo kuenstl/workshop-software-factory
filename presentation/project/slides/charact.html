@@ -1,4 +1,4 @@
-<section id="charact">
+<section id="charact" hidden>
 <p class="eyebrow">Refactoring lab · Characterisation tests</p>
 <h2>Pin the behaviour before the agent refactors</h2>
 <div class="cols2"><div class="rule gr"><ul class="tight"><li>The agent pins what the code does today, over many inputs</li><li>A human sorts each result: keep as spec, pin as suspected bug, or delete</li><li>The factory runs the new tests on the old code: they must pass there</li><li>The refactoring must keep them green</li></ul></div><div><p class="code" style="font-size:28px">[Fact]<br><span style="color:#1f4d3a"><b>public void</b></span> Week_KeepsTodaysTargets()<br>{<br>&nbsp;&nbsp;var week = Schedule.Week(Home);<br>&nbsp;&nbsp;var json = Json.Indented(week);<br>&nbsp;&nbsp;Assert.Equal(Read(<span style="color:#1f4d3a"><b>"week.json"</b></span>), json);<br>}</p><p class="small" style="margin-top:24px">Wide objects: serialise to indented JSON and compare with a committed file.</p></div></div>
