@@ -1,48 +1,42 @@
-# 11. Refactoring lab: prove the net, then refactor
+# 11. Refactoring lab: build the net, then refactor
 
-`HeatingSchedule` has no tests. Build a safety net, test the net, and only then let the agent
-restructure the code.
+Day 2, after Station 4. `HeatingSchedule` has no tests. Before an agent restructures it, you build a
+safety net and check that the net holds.
 
-| # | Step | Who |
-| --- | --- | --- |
-| 1 | **Pin**: tests that record what the code does today | agent, run type `add-tests` |
-| 2 | **Sort**: rename, mark as suspected bug, or delete each test | you, in your clone |
-| 3 | **Prove**: mutation testing; tests for the survivors | you and the agent |
-| 4 | **Refactor** behind read-only tests | agent, run type `refactor` |
-| 5 | **Compare**: old and new agree on 1,000 random inputs | you |
-
-You run the tools in steps 3 and 5 yourself: the agent may not add packages.
+| # | Step | Who | Today |
+| --- | --- | --- | --- |
+| 1 | **Pin**: tests that record what the code does today | agent (`add-tests`) | [Part A](#part-a-pin-and-sort-10-min) |
+| 2 | **Sort**: keep, mark as bug, or delete each test | you | [Part A](#part-a-pin-and-sort-10-min) |
+| 3 | **Prove**: mutation testing with Stryker.NET | you | [Part B](#part-b-try-stryker-and-fscheck-20-min) |
+| 4 | **Refactor** behind read-only tests | agent (`refactor`) | [Afterwards](#afterwards-let-the-agent-refactor) |
+| 5 | **Compare**: old and new give the same result | you, with FsCheck | [Part B](#part-b-try-stryker-and-fscheck-20-min) |
 
 ## Before you start
 
-Open `src/Acme.Thermostat/HeatingSchedule.cs` in your clone (after `git pull` on `main`).
+Open `src/Acme.Thermostat/HeatingSchedule.cs` in your clone after `git pull`.
 
-- **Nested `if`s, no tests for it:** go on.
+- **Nested `if`s:** go on.
 - **Already a table of periods** (you merged the refactoring in [7](07-bug-and-refactoring.md#refactoring-the-heating-schedule)):
   reset `main` as in [8. Start over](08-reports-and-retro.md#start-over), then create the refactoring issue
-  again with the `gh issue create` command from [7](07-bug-and-refactoring.md).
+  again as in [7](07-bug-and-refactoring.md).
 
-## 1. Pin: the agent writes tests for today's code
+## Part A: Pin and sort (10 min)
 
-The agent writes tests that record what `HeatingSchedule` returns today, right or wrong. It does not touch
-the class itself.
+### 1. Pin
 
-1. On **I Refine**, open the issue **Refactor the heating schedule into a table of periods**.
-2. Tick **Behaviour must not change (refactoring)** and click **Check against today's code**. Every
-   scenario must **pass**: they describe today's behaviour. A red one is wrong: correct it with the agent.
-3. Approve the spec.
-4. On **II Plan**, open the plan. Under **Another run type**, choose **Add missing tests for existing
-   behaviour without changing production code.** (shows as `add-tests`). Click **Approve and start**.
-5. When the run has opened its pull request, check **Files changed** on GitHub: only files under `tests/`.
-6. Merge it on GitHub when **build** is green.
+Skip this step if the `add-tests` run already ran yesterday.
 
-The issue stays open: you use it again in step 4.
+1. On **I Refine**, open **Refactor the heating schedule into a table of periods**.
+2. Tick **Behaviour must not change (refactoring)**, click **Check against today's code**. All scenarios
+   must pass. Approve the spec.
+3. On **II Plan**, under **Another run type**, choose `add-tests`. Click **Approve and start**.
+4. In the pull request, only files under `tests/` may change. Merge it when **build** is green.
 
-## 2. Sort: you decide what each test means
+Leave the issue open. You need it again afterwards.
 
-The agent pinned everything, including bugs and noise. Now you decide, test by test.
+### 2. Sort
 
-1. Get the new tests:
+1. Get the tests and make a branch:
 
    ```bash
    git switch main
@@ -52,26 +46,21 @@ The agent pinned everything, including bugs and noise. Now you decide, test by t
    git pull
    ```
 
-2. Make a branch for your changes:
-
    ```bash
    git switch -c sort-heating-tests
    ```
 
-3. Open the test files the pull request added, for example `tests/Acme.Thermostat.Tests/HeatingScheduleTests.cs`.
-   For each test, do one of three things:
+2. Open `tests/Acme.Thermostat.Tests/HeatingScheduleTests.cs`. For each test, choose one:
 
-   | The test shows … | You do | Example |
-   | --- | --- | --- |
-   | Behaviour you want | **Keep.** Rename the method after the rule, as `Method_WhenCondition_ShouldResult` | `TargetFor_Monday7_Returns20` becomes `TargetFor_WhenWeekdayMorning_ShouldBeComfort` |
-   | Behaviour that looks wrong | **Keep it unchanged**, add `_SuspectedBug` to the name and a comment why. Write it on your bug list | `Describe_WhenHourIs24_ShouldBeNight_SuspectedBug`: `TargetFor` throws for hour 24, `Describe` does not |
-   | The same rule as another test | **Delete.** One test per rule; each boundary (7→8, 21→22) is its own rule | Five tests for 9, 10, 11, 12 and 13 o'clock on a Tuesday |
+   | The test shows … | You do |
+   | --- | --- |
+   | Behaviour you want | **Rename** it after the rule: `TargetFor_WhenWeekdayMorning_ShouldBeComfort` |
+   | Behaviour that looks wrong | **Keep it**, add `_SuspectedBug` to the name, and note it on your bug list |
+   | The same rule as another test | **Delete** it. One test per rule |
 
-   Never change an expected value. These tests record what the code does today, not what it should do.
-   Places to look for suspected bugs: hours outside 0 to 23, `HolidayMode` (it ignores `baseTarget`),
-   Friday afternoon.
+   Never change an expected value. Good places for bugs: hour 24, `HolidayMode`, Friday afternoon.
 
-4. Check that all tests still pass, then push and open a pull request:
+3. Run the tests, then push:
 
    ```bash
    dotnet test
@@ -89,22 +78,27 @@ The agent pinned everything, including bugs and noise. Now you decide, test by t
    gh pr create --fill
    ```
 
-5. Merge it on GitHub when **build** is green, then update your clone:
+4. Merge when **build** is green. Then `git switch main` and `git pull`.
 
-   ```bash
-   git switch main
-   ```
+**Done when:** every test is renamed, marked or deleted, and you have a list of suspected bugs.
 
-   ```bash
-   git pull
-   ```
+## Part B: Try Stryker and FsCheck (20 min)
 
-## 3. Prove
+No agent here. You try both tools yourself.
 
-Mutation testing makes small changes to the code (`<` becomes `<=`) and runs your tests. A **surviving**
-mutant is a change no test noticed.
+- **Stryker** breaks the code on purpose (`<` becomes `<=`) and runs your tests. A change that no test
+  notices **survives**: a missing test.
+- **FsCheck** tries 1,000 random inputs and checks one rule: the new code returns the same as the old code.
 
-1. Install Stryker.NET once, in the repository root:
+Make a branch for your work:
+
+```bash
+git switch -c prove-heating-tests
+```
+
+### 3. Stryker: is the net good?
+
+1. Install it once, in the repository root:
 
    ```bash
    dotnet new tool-manifest
@@ -121,53 +115,25 @@ mutant is a change no test noticed.
    ```
 
    ```bash
-   dotnet stryker --mutate "**/HeatingSchedule.cs" --reporter html --reporter json
+   dotnet stryker --mutate "**/HeatingSchedule.cs" --reporter html
    ```
 
-   Open `StrykerOutput/<time>/reports/mutation-report.html` and write down the score.
-3. List the survivors (PowerShell):
+3. Open `StrykerOutput/<time>/reports/mutation-report.html`. **Write down the score.**
+4. Pick one survivor in the report, for example `hour >= 8` becomes `hour > 8`. Write a test for exactly
+   that case (here: 8 o'clock on a weekday).
+5. Run Stryker again. **Write down the second score.**
 
-   ```powershell
-   (Get-Content StrykerOutput\*\reports\mutation-report.json | ConvertFrom-Json).files.PSObject.Properties | ForEach-Object { $_.Value.mutants | Where-Object { $_.status -in 'Survived','NoCoverage' } | ForEach-Object { "line $($_.location.start.line): $($_.mutatorName) -> $($_.replacement)" } }
-   ```
+### 5. FsCheck: new equals old
 
-4. Give three survivors to the agent. Replace the three example lines with yours:
-
-   ```bash
-   gh issue create --title 'Kill three surviving mutants in HeatingSchedule' --body '
-   Mutation testing shows holes in the tests of HeatingSchedule. For each mutant below, write one test that
-   fails on the mutant and passes on the current code. If a mutant changes nothing, say so; do not force a test.
-
-   - line 31: `hour >= 8` becomes `hour > 8`
-   - line 44: `baseTarget - 2.0` becomes `baseTarget + 2.0`
-   - line 52: `hour < 22` becomes `hour <= 22`
-
-   ## Acceptance criteria
-
-   - Each listed mutant is killed by a new test, or the report says it changes nothing'
-   ```
-
-   Refine with **Behaviour must not change** ticked, run as `add-tests`. Reject a test that pins a bug.
-5. Merge, run Stryker again, write down the new score.
-
-## 4. Refactor
-
-1. In **II Plan**, open the refactoring issue, choose the run type `refactor` under **Another run type**
-   and click **Start run**.
-2. The factory runs your tests on the old code, then on the patch, and rejects a patch that changes them.
-3. Meanwhile, do step 5.
-
-## 5. Compare: new equals old
-
-1. Copy the old class into the test project:
+1. Copy the old class into the test project. Go back to the repository root first (`cd ../..`):
 
    ```bash
    git show main:src/Acme.Thermostat/HeatingSchedule.cs > tests/Acme.Thermostat.Tests/LegacyHeatingSchedule.cs
    ```
 
-   In the copy, set the namespace to `Acme.Thermostat.Tests` and the class name to `LegacyHeatingSchedule`.
+   In the copy, change the namespace to `Acme.Thermostat.Tests` and the class name to `LegacyHeatingSchedule`.
 2. Add FsCheck: `<PackageVersion Include="FsCheck.Xunit" Version="3.3.2" />` in
-   `Directory.Packages.props`, `<PackageReference Include="FsCheck.Xunit" />` in the test project.
+   `Directory.Packages.props`, and `<PackageReference Include="FsCheck.Xunit" />` in the test project.
 3. Add `tests/Acme.Thermostat.Tests/HeatingScheduleEquivalenceTests.cs`:
 
    ```csharp
@@ -178,24 +144,31 @@ mutant is a change no test noticed.
    public class HeatingScheduleEquivalenceTests
    {
      [Property(MaxTest = 1000)]
-     public bool TargetFor_WhenAnyInput_ShouldMatchLegacy(DayOfWeek day, byte hourByte, bool holiday)
+     public bool TargetFor_ShouldMatchLegacy(DayOfWeek day, byte h, bool holiday)
      {
-       var hour = hourByte % 24;
-       var current = new HeatingSchedule { HolidayMode = holiday };
-       var legacy = new LegacyHeatingSchedule { HolidayMode = holiday };
-       return current.TargetFor(day, hour, 20.0) == legacy.TargetFor(day, hour, 20.0);
+       var cur = new HeatingSchedule { HolidayMode = holiday };
+       var old = new LegacyHeatingSchedule { HolidayMode = holiday };
+       return cur.TargetFor(day, h % 24, 20.0) == old.TargetFor(day, h % 24, 20.0);
      }
    }
    ```
 
-   Add the same for `Describe`.
-4. After the refactoring is merged, run `dotnet test`. A counterexample becomes a new pinned test.
+4. Run `dotnet test`: green.
+5. Now break one line in `HeatingSchedule.cs`, for example `<` to `<=`. Run `dotnet test` again. FsCheck
+   shows the smallest input that fails. Undo your change.
 
-## Done when
+Faster than the others? Add the same property for `Describe`.
 
-- [ ] The pinned tests pass on the old and the new code, unedited.
-- [ ] Mutation scores before and after step 3 are written down.
-- [ ] "New equals old" passes 1,000 inputs.
-- [ ] You have a list of suspected bugs.
+**Done when:** two Stryker scores are written down, and FsCheck caught your broken line.
+
+## Afterwards: let the agent refactor
+
+Now the net is tested, so the agent can do step 4, also unattended:
+
+1. Commit your new test and the FsCheck property, push, open a pull request, merge.
+2. On **II Plan**, open the refactoring issue, choose `refactor` under **Another run type**, click **Start run**.
+3. The factory runs your tests on the old code, then on the patch. It rejects a patch that changes a test.
+4. After the merge, run `dotnet test`. FsCheck compares new and old. A counterexample becomes a new pinned
+   test. Delete `LegacyHeatingSchedule` when you are done.
 
 Next: [12. Prompt lab](12-prompt-lab.md)

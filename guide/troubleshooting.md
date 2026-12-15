@@ -18,7 +18,7 @@
 | Cannot find `factory/` | See [3](03-your-factory-folder.md#where-it-is). |
 | Prompt lab: version missing | Only `implement-ticket` has several. Copy `v1.md` to `v2.md`. |
 | Prompt lab: no plan listed | Approve a plan in **II Plan** first. |
-| `dotnet stryker` fails | Run it from `tests/Acme.Thermostat.Tests`, after installing it in the root ([11](11-refactoring-lab.md#3-prove)). Needs nuget.org. |
-| FsCheck not found | Add the two package lines of [11](11-refactoring-lab.md#5-compare-new-equals-old). |
+| `dotnet stryker` fails | Run it from `tests/Acme.Thermostat.Tests`, after installing it in the root ([11](11-refactoring-lab.md#3-stryker-is-the-net-good)). Needs nuget.org. |
+| FsCheck not found | Add the two package lines of [11](11-refactoring-lab.md#5-fscheck-new-equals-old). |
 | Review board misses your pull request | Its branch must start with `factory/`. |
 | Anything else | **Health & settings**, then the factory's docs: [desktop app and server](https://github.com/kuenstl/software-factory/blob/main/docs/desktop-and-server.md), [agents](https://github.com/kuenstl/software-factory/blob/main/docs/copilot-executor.md). |
