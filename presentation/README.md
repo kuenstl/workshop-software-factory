@@ -1,15 +1,16 @@
 # Your Own Software Factory: workshop slides
 
-The slides for the two-day workshop "Your Own Software Factory" (Die eigene Software Factory) are an HTML deck for presenting in the browser.
+The slides for the two-day workshop "Your Own Software Factory" (Die eigene Software Factory).
 
-**Live deck:** https://claude.ai/artifact/8TrqVPFzjo9cz2XPGCUcVC
+**Slides as PDF: [your-own-software-factory.pdf](your-own-software-factory.pdf)**
 
-The deck is private until it is shared from the page's Share menu.
+The PDF holds every slide of both days and the appendix, one page per slide, with every build step shown. The
+speaker notes and the hidden slides are not in it. The HTML files in `project/` are the source the PDF is made from.
 
 ## Presenting
 
-- Open the link and start the presentation. Arrow keys move between slides.
-- The speaker notes (German) live in each slide's `<aside>`. They show in the presenter view, not on the slides.
+- Open the PDF in full-screen mode. Arrow keys move between slides.
+- The speaker notes (German) live in each slide's `<aside>` in `project/slides/`. They are not in the PDF.
 - There are 17 sections, one per agenda block plus the case studies (three companies and a summary of fifteen more), so you can jump straight to a session.
 - Study results appear on the slides without company names. The sources, with names, are in the notes and on the trainer appendix slide "Sources". The exception is the case-study section "Factories in the field", which shows the company names.
 

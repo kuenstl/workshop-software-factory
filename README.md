@@ -7,8 +7,9 @@ specs, let an agent implement them and review the pull requests by risk.
 
 | What | Where |
 | --- | --- |
+| **Slides (PDF)**: all slides of both days | [your-own-software-factory.pdf](presentation/your-own-software-factory.pdf) |
 | **Attendee guide**: setup and every step from an idea to a merged pull request | [guide/](guide/README.md) |
-| Slides (HTML deck) | [presentation/](presentation/README.md) |
+| Slide source (HTML, for editing the deck) | [presentation/](presentation/README.md) |
 | The sample product the agents change | https://github.com/kuenstl/thermostat-demo |
 | The Software Factory | https://github.com/kuenstl/software-factory |
 
