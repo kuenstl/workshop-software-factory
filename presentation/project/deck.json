@@ -114,6 +114,7 @@
     "implprompts",
     "ex-impl",
     "wrapup",
+    "day2-cover",
     "day1-review",
     "agenda2-today",
     "d-morning",
@@ -263,6 +264,10 @@
       "description": "Day 1: Station 3, implementation and the first unattended runs",
       "start": "d-impl"
     },
+    "s7b": {
+      "description": "Day 2: intro, Day 1 in review and today's agenda",
+      "start": "day2-cover"
+    },
     "s8": {
       "description": "Day 2: joint retro of Day 1 and review of every run, day or night",
       "start": "d-morning"
@@ -274,10 +279,6 @@
     "s9b": {
       "description": "Day 2: safe refactoring lab: pin, prove, refactor, compare",
       "start": "d-refactor"
-    },
-    "s7b": {
-      "description": "Day 2: intro, Day 1 in review and today's agenda",
-      "start": "day1-review"
     }
   },
   "title": "Your Own Software Factory"
