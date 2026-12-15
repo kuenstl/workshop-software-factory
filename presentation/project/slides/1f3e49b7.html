@@ -1,0 +1,19 @@
+<section id="1f3e49b7">
+<p class="eyebrow">Station 5 · Noise rate</p>
+<h2>Measure noise, or people stop reading</h2>
+<div class="cols2" style="margin-top:0">
+<div class="rule"><p class="label">Comments that led to a fix</p>
+<div style="display:grid;grid-template-columns:260px 1fr;column-gap:28px;row-gap:36px;align-items:start;margin-top:24px">
+<p class="big ink" style="font-size:100px;margin:0">19%</p><div><p style="font-size:40px;line-height:1.2;margin:0;color:var(--ink)">AI review bots on GitHub</p><p style="font-size:32px;line-height:1.25;margin:6px 0 0">At best. Most of their comments were ignored.</p></div>
+<p class="big" style="font-size:100px;margin:0">60%</p><div><p style="font-size:40px;line-height:1.2;margin:0;color:var(--ink)">Human reviewers, same projects</p><p style="font-size:32px;line-height:1.25;margin:6px 0 0">The bar an AI reviewer has to reach.</p></div>
+</div></div>
+<div class="rule gr"><p class="label g">Time per pull request</p>
+<div style="display:grid;grid-template-columns:260px 1fr;column-gap:28px;row-gap:36px;align-items:start;margin-top:24px">
+<p class="big" style="font-size:100px;margin:0">−31%</p><div><p style="font-size:40px;line-height:1.2;margin:0;color:var(--ink)">Findings <b>filtered</b> first</p><p style="font-size:32px;line-height:1.25;margin:6px 0 0">A second model checks each one; about 2 comments per PR.</p></div>
+<p class="big ink" style="font-size:100px;margin:0">+42%</p><div><p style="font-size:40px;line-height:1.2;margin:0;color:var(--ink)">Everything posted</p><p style="font-size:32px;line-height:1.25;margin:6px 0 0">Almost 4 comments per PR, and a new review round after every fix.</p></div>
+</div></div>
+</div>
+<p class="note" style="font-family:var(--display);font-weight:700;font-size:38px;color:var(--ink)">Filter before posting. Track every AI comment: acted on, or ignored?</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Botschaft: Ein KI-Reviewer, der zu viel kommentiert, wird ignoriert. Deshalb messen wir die Rauschquote: Anteil der Kommentare, auf die keine Änderung folgt.<br><br>Links, Kommentare mit Folgen: In 16 KI-Review-Tools auf GitHub (22.326 Kommentare) führten nur 1 bis 19 % der Kommentare zu einer Änderung, bei menschlichen Reviewern rund 60 % (Sun et al., arXiv 2508.18771, 2026). Kommentare direkt am Hunk wirkten besser als pro Datei.<br><br>Rechts, Zeit pro PR, zwei Firmen im Vergleich:<br>• Atlassian (Rovo Dev, ICSE 2026, 1.900 Repos, ein Jahr, Herstellerstudie): Ein zweites Modell prüft jeden Befund, ein Klassifikator filtert nicht umsetzbare. Ergebnis: rund 2 Kommentare pro PR, 39 % führen zu einer Änderung, PR-Durchlaufzeit −31 %.<br>• Beko (Cihan et al., 2024, 4.335 PRs): KI-Reviewer ohne Filter, 3,7 Kommentare pro PR, nach jedem Fix eine neue Review-Runde. 74 % der Kommentare wurden als erledigt markiert, trotzdem dauerte ein PR 42 % länger (5:52 h auf 8:20 h).<br><br>Der Unterschied ist das Filtern vor dem Posten, nicht das Modell.<br>Maßstab: Googles Tricorder hält Analysatoren unter 10 % ignorierter Befunde (Sadowski et al., CACM 2018).<br>Vorsicht: unterschiedliche Tools und Definitionen von „umgesetzt“; die Zahlen zeigen Größenordnungen.<br>Für die Factory: Jeden KI-Kommentar tracken (umgesetzt oder ignoriert), Ziel setzen (z. B. höchstens 10 bis 20 % Rauschen), Prompts nachschärfen.</aside>
+</section>

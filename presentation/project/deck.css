@@ -158,3 +158,12 @@ table.compact td { padding-top: 6px; padding-bottom: 6px; } table.compact th { p
 .guide { margin-top: 28px; border-top: 6px solid var(--stone); padding-top: 14px; }
 .guide p { margin: 0; }
 .guide a { font-family: var(--mono); font-size: 28px; line-height: 1.35; color: var(--green); text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---- Sailboat result: four zones, 2 x 2 ---------------------------- */
+.sbgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 28px; }
+.sbres .rule { padding-top: 18px; }
+.sbres .rule .label { margin-bottom: 8px; font-size: 30px; }
+.sbres .rule ul { font-size: 28px; line-height: 1.25; }
+.sbres .rule ul > li { margin-bottom: 4px; padding-left: 30px; }
+.sbres .rule ul > li::before { width: 12px; height: 12px; }
+.sbtake { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.3; margin-top: auto; padding-top: 20px; }

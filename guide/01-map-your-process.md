@@ -23,6 +23,23 @@ gh pr list --state merged --limit 5 --json number,title,createdAt,mergedAt
 
 Flow efficiency = work time ÷ total time. Typical: 10 hours of work in 9 days, about 5 %.
 
+## Example of a finished map
+
+Five tickets of one team, from idea to release (made-up numbers, typical shape):
+
+| Step | Who · tool | Work | Wait before next step |
+| --- | --- | --- | --- |
+| Ticket | PO · Jira | 1 h | 3 days |
+| Refine | Team · Jira | 2 h | 2 days |
+| Code | Dev · IDE | 6 h | **4 days** |
+| Review | Dev · Bitbucket | 1 h | 2 days |
+| Test | QA · test env | 3 h | 3 days |
+| Release | Ops · pipeline | 1 h | |
+
+- Rework arrows: Review → Code, 2 of 5 tickets. Test → Refine, 1 of 5 (unclear acceptance criteria).
+- Lead time about 15 days, 14 hours of work: flow efficiency 14 h ÷ (15 × 24 h) ≈ 4 %.
+- Bottleneck: the 4-day wait for review, the longest wait in the stream. Circle it.
+
 ## Done when
 
 - [ ] One shared map with work and wait times, rework arrows and the bottleneck.

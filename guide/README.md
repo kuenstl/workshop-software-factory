@@ -29,7 +29,7 @@ Agents never hold a token and never push. The factory does, and the **Audit log*
 | 8 | [Reports and retrospective](08-reports-and-retro.md) | Tech-debt scan, retrospective, metrics, reset | 30 min |
 | 9 | [Run review](09-run-review.md) | One card per run | 45 min |
 | 10 | [Verification](10-verification.md) | Hidden scenarios, the patch guard, a cheat attempt | 20–30 min |
-| 11 | [Refactoring lab](11-refactoring-lab.md) | Day 2: pin and sort, then try Stryker and FsCheck | 30 min |
+| 11 | [Refactoring lab](11-refactoring-lab.md) | Pin and sort; try Stryker and FsCheck | 30 min |
 | 12 | [Prompt lab](12-prompt-lab.md) | Two prompt versions side by side; injection test | 75 min |
 | 13 | [Review lab](13-review-lab.md) | Plant three bugs, measure the noise | 60 min |
 | 14 | [End-to-end run](14-end-to-end.md) | A feature and a refactoring through all stages | 60 min |
