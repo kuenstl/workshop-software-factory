@@ -1,0 +1,14 @@
+<section id="fitness">
+<p class="eyebrow">Refactoring lab · Fitness functions</p>
+<h2>The architecture, written as a test</h2>
+<div class="cols2" style="margin-top:8px">
+<div class="rule gr"><p class="label g">Rules the agent can’t bend</p>
+<ul class="tight" style="font-size:36px;line-height:1.3"><li>Domain never references UI or database</li><li>No new calls into <b>Legacy*</b> code</li><li>No dependency cycles</li><li>Startup stays under 2 seconds</li></ul></div>
+<div class="rule"><p class="label">A unit test: NetArchTest</p>
+<div class="tintbox" style="padding:20px 24px"><p style="font-family:var(--mono);font-size:28px;line-height:1.45;color:var(--ink);margin:0">Types.InAssembly(domain)<br>&nbsp;&nbsp;.That().ResideInNamespace("Domain")<br>&nbsp;&nbsp;.ShouldNot().HaveDependencyOn("Ui")<br>&nbsp;&nbsp;.GetResult().IsSuccessful</p></div>
+<p style="font-size:32px;margin-top:14px">Runs in every build. Red means the agent took a shortcut.</p></div>
+</div>
+<p class="note" style="font-family:var(--display);font-weight:700;font-size:38px;color:var(--ink)">Tests protect behaviour. Fitness functions protect structure.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Fitness Functions (Ford, Parsons, Kua: Building Evolutionary Architectures, O'Reilly): automatische Prüfungen für Architektur-Eigenschaften statt für Verhalten.<br><br>Warum gerade mit Agents: Ein Agent optimiert auf „Tests grün“. Ein Abkürzer quer durch die Schichten kompiliert, besteht alle Tests und macht trotzdem die Architektur kaputt. Patch Guard schützt die Tests, Risikozonen schützen Pfade, aber nichts schützt die Struktur. Eine Fitness Function macht eine Architekturentscheidung zu einem Gate, mit dem der Agent nicht diskutieren kann: Code entscheidet, wie beim LLM-Judge.<br><br>Beispiele: Domain hängt nie von UI oder Datenbank ab; keine neuen Aufrufe in Legacy-Code (passt zur Würgefeige auf der vorigen Folie: so schrumpft der alte Teil sicher); keine Zyklen; Startzeit oder Speicher unter einer Grenze.<br><br>Werkzeuge: .NET: NetArchTest oder ArchUnitNET, ganz normale xUnit-Tests. C++: Abhängigkeiten der CMake-Targets prüfen oder eine eigene clang-tidy-Regel; leichtgewichtig auch ein Skript über die Include-Pfade.<br><br>Tipp: Klein anfangen, zwei bis drei Regeln, die das Team wirklich will. Jede Regel steht auch in den Agent-Anweisungen, damit der Agent sie vorher kennt; der Test ist das Netz, falls er sie trotzdem bricht.</aside>
+</section>

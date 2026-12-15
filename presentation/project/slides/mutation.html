@@ -1,4 +1,4 @@
-<section id="mutation">
+<section id="mutation" hidden>
 <p class="eyebrow">Refactoring lab · Mutation testing</p>
 <h2>Do the tests really check anything?</h2>
 <div class="cols2"><div class="rule"><p class="label">The idea</p><p>Change the code on purpose. If no test fails, the tests check nothing.</p></div><div class="rule gr"><p class="label g">Mutation-guided tests</p><p>In a large study, a model wrote code changes and the tests to catch them.</p><div style="display:flex;gap:80px;margin-top:24px"><div><p class="big" style="font-size:105px;line-height:1">73%</p><p class="small" style="margin-top:12px">of generated tests accepted</p></div><div><p class="big ink" style="font-size:105px;line-height:1">70%</p><p class="small" style="margin-top:12px">less review load</p></div></div></div></div><p class="note">Run it on the changed code only: <span class="g">dotnet stryker --since:main</span>.&nbsp;</p>

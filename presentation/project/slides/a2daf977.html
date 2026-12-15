@@ -1,4 +1,4 @@
-<section id="pbt">
+<section id="a2daf977">
 <p class="eyebrow">Refactoring lab · Property-based testing</p>
 <h2>Properties are harder to cheat than examples</h2>
 <div class="cols2"><div class="rule gr"><ul class="tight"><li>State a rule that is always true</li><li>The tool tries hundreds of inputs</li><li>Example: save a list as CSV, read the CSV back: you get the same list</li><li>Agents suggest rules from docs and callers, humans choose</li></ul></div><div class="rule"><p style="font-size:44px;line-height:1.25;font-family:var(--display);font-weight:700">An agent can fake one example. It cannot fake <span class="g">every input</span>.</p><p class="label" style="margin-top:40px">Round trip, written as a property</p><p class="code" style="font-size:30px">ReadCsv(WriteCsv(list)) == list</p><p class="small" style="margin-top:16px">Checked for hundreds of random lists: empty, very long, values with commas, quotes or umlauts.</p><p style="margin-top:24px">Tools: FsCheck or CsCheck for .NET</p></div></div>

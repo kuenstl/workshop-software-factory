@@ -1,0 +1,20 @@
+<section id="evidence">
+<p class="eyebrow">Station 5 · Evidence bundle</p>
+<h2>One sealed file per run: can we trust this PR?</h2>
+<div class="flow" style="margin-top:16px;align-items:stretch">
+<div class="box tint" style="width:350px"><p>Given</p><p class="s">Context bundle: ticket, spec, plan, prompt</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:52px;align-self:center"></x-shape>
+<div class="box" style="width:350px"><p>Produced</p><p class="s">Patch, run report, trajectory, tokens</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:52px;align-self:center"></x-shape>
+<div class="box tint" style="width:350px"><p>Verified</p><p class="s">Tests, hidden scenarios, mutation, patch guard</p></div>
+<x-shape kind="arrow-right" class="arr" style="width:52px;align-self:center"></x-shape>
+<div class="box on" style="width:350px"><p>Acted on</p><p class="s">Who approved, branch, PR, comments</p></div>
+</div>
+<div class="cols2" style="margin-top:48px">
+<div class="rule gr"><p class="label g">Sealed</p><p style="font-size:36px;color:var(--ink)">SHA-256 in the PR description. Anyone can check the zip <b>without the factory</b>.</p></div>
+<div class="rule"><p class="label">Checked</p><p style="font-size:36px;color:var(--ink)">Run page shows <b>Intact</b> or <b>Changed after it was written</b>.</p></div>
+</div>
+<p class="note" style="font-family:var(--display);font-weight:700;font-size:38px;color:var(--ink)">Review means judging evidence, not only reading the diff.</p>
+<div class="foot"><p>Your Own Software Factory</p><p class="pg"></p></div>
+<aside>Problem: Was ein Lauf bekommen hat, was er erzeugt hat, wie die Factory geprüft hat und wer gehandelt hat, liegt heute an fünf Stellen (Context Bundle auf der Platte, Patch, Run Report, Testausgabe und Gates in der Datenbank, Trajectory als Datei, Audit Log). Nur das Context Bundle ist mit SHA-256 versiegelt. Nach einem Vorfall oder bei einem Audit muss jemand alles von Hand zusammensuchen, und nichts zeigt, dass es danach nicht verändert wurde.<br><br>Lösung: Am Ende jedes Laufs (auch bei Fehlschlag, Abbruch, Timeout) schreibt die Factory eine Zip-Datei run-&lt;id&gt;-evidence.zip: context/ (das Context Bundle unverändert), result/ (Patch, Run Report, Trajectory, Token-Verbrauch), verification/ (Basis-Commit, Tests, Hidden-Scenario-Zahlen, Mutation, Patch-Guard-Befunde), audit.jsonl (alle Audit-Einträge zu Lauf, Ticket, Refinement, Plan), outbound.json (Branch, PR, Jira- und Bitbucket-Kommentare) und manifest.json (Prompt-Version, Factory-Version, Hash jeder Datei). Fehlt etwas, steht es mit Grund im Manifest.<br><br>Sicherheitsregeln: Vor dem Speichern läuft der Secret-Leak-Check; mit Geheimnis wird das Bundle nicht gespeichert. Hidden Scenarios stehen nur mit Namen und Zahlen drin, nie mit Text. Das Bundle wird genau einmal geschrieben, jeder Download ist auditiert. Kein Agent bekommt es je zu sehen.<br><br>Auf der Laufseite: Abschnitt „Evidence“ mit Hash, Größe, Download-Button und Prüfung „Intact“ oder in Rot „Changed after it was written“. Der Hash steht am Ende der PR-Beschreibung, das Review-Board zeigt die ersten 12 Zeichen.<br><br>Bezug: „Evidence bundle“ ist eines der zwölf Muster im Trust Stack vom Morgen; Kulturfolie „Review as judging evidence“.</aside>
+</section>
