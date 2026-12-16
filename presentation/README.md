@@ -4,15 +4,15 @@ The slides for the two-day workshop "Your Own Software Factory" (Die eigene Soft
 
 **Slides as PDF: [your-own-software-factory.pdf](your-own-software-factory.pdf)**
 
-The PDF holds every slide of both days and the appendix, one page per slide, with every build step shown. The
-speaker notes, the hidden slides and the sailboat clustering result are not in it. The HTML files in `project/` are the source the PDF is made from.
+The PDF holds every slide of both days, one page per slide, with every build step shown. The speaker notes are not
+in it. The HTML files in `project/` are the source the PDF is made from.
 
 ## Presenting
 
 - Open the PDF in full-screen mode. Arrow keys move between slides.
 - The speaker notes (German) live in each slide's `<aside>` in `project/slides/`. They are not in the PDF.
-- There are 17 sections, one per agenda block plus the case studies (three companies and a summary of fifteen more), so you can jump straight to a session.
-- Study results appear on the slides without company names. The sources, with names, are in the notes and on the trainer appendix slide "Sources". The exception is the case-study section "Factories in the field", which shows the company names.
+- There are 16 sections, one per agenda block plus the case studies (three companies and a summary of fifteen more), so you can jump straight to a session.
+- Study results appear on the slides without company names. The sources, with names, are in the notes and on the "Sources" slides. The exception is the case-study section, which shows the company names.
 
 ## Source
 
