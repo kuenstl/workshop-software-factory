@@ -7,4 +7,5 @@ An HTML slide deck (Claude Slides artifact) at https://claude.ai/artifact/8TrqVP
 - Speaker notes are plain German text in one `<aside>`, as the slide's last child.
 - To update the live deck, publish the changed files to the artifact URL with `root` set to this folder.
 - Do not reintroduce harness engineering as a topic.
-- `your-own-software-factory.pdf` is rendered from the live deck (176 visible slides, fragments shown, notes and hidden slides left out). Render it again when slides change, so the PDF and `project/` stay the same.
+- The repo keeps no hidden slides: the appendix and the sailboat clustering result (`sailboat-result`) were removed. The live deck may still hold them; do not copy them back.
+- `your-own-software-factory.pdf` is rendered from the live deck (one page per slide in `project/`, fragments shown, notes left out). Render it again when slides change, so the PDF and `project/` stay the same.

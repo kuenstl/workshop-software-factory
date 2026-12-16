@@ -44,7 +44,6 @@
     "delegation",
     "whatfactory",
     "levels",
-    "darklight",
     "constraint",
     "bottleneck",
     "team-load",
@@ -113,10 +112,8 @@
     "implprompts",
     "ex-impl",
     "day2-cover",
-    "agenda2-today",
     "day1-review",
     "sailboat-d2",
-    "sailboat-result",
     "trust-stack",
     "ex-stationwall",
     "d-verify",
@@ -166,6 +163,7 @@
     "estimates",
     "agentic10",
     "leastagency",
+    "observability",
     "d-discuss",
     "shift-map",
     "discuss",
@@ -176,30 +174,10 @@
     "trends",
     "triage",
     "outlook-ona",
+    "eu-llm",
     "sources",
     "sources-day2",
-    "contact",
-    "d-appendix",
-    "05191882",
-    "a545f2f9",
-    "85ff777a",
-    "2418b5d0",
-    "history",
-    "field",
-    "mutation",
-    "charact",
-    "ears-gherkin",
-    "paradox",
-    "a23efc08",
-    "88c7d3f5",
-    "25c6b59f",
-    "3a142809",
-    "7a2569e0",
-    "322139d9",
-    "51cd31a9",
-    "8b3a5740",
-    "c48e988a",
-    "59780071"
+    "contact"
   ],
   "sections": {
     "s0": {
@@ -241,10 +219,6 @@
     "s14": {
       "description": "Day 2: lessons learned and closing",
       "start": "d-close"
-    },
-    "s15": {
-      "description": "Appendix: background slides for questions, not presented",
-      "start": "d-appendix"
     },
     "s2": {
       "description": "Day 1: what a software factory is",
