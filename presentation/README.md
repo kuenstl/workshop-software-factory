@@ -5,7 +5,7 @@ The slides for the two-day workshop "Your Own Software Factory" (Die eigene Soft
 **Slides as PDF: [your-own-software-factory.pdf](your-own-software-factory.pdf)**
 
 The PDF holds every slide of both days and the appendix, one page per slide, with every build step shown. The
-speaker notes and the hidden slides are not in it. The HTML files in `project/` are the source the PDF is made from.
+speaker notes, the hidden slides and the sailboat clustering result are not in it. The HTML files in `project/` are the source the PDF is made from.
 
 ## Presenting
 
